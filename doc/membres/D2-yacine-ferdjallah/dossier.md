@@ -79,7 +79,7 @@ Cette assistance a porté sur la comparaison de pistes de conception, la génér
 
 Je reste responsable du périmètre, des choix retenus et de leur explication. Les résultats sont appuyés par les tests métier, les contrôles de couverture et de qualité ainsi que le parcours vérifié dans l’application. Le moteur livré fonctionne en Java, sans appel à une IA.
 
-L’usage est détaillé dans le bilan par compétence. Les validations techniques réalisées sont référencées ; la relecture d’un coéquipier sera consignée avec son nom, sa date et ses observations lorsqu’elle aura lieu.
+L’usage est détaillé dans le [bilan lisible par compétence](part-ia.md). Les validations techniques réalisées sont référencées ; la relecture d’un coéquipier sera consignée avec son nom, sa date et ses observations lorsqu’elle aura lieu.
 
 ## Références d'intégration
 
