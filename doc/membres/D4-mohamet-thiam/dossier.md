@@ -25,16 +25,16 @@ Un innocent dit la vérité. Le coupable ment quand la vérité l'accuse, sans c
 
 ## Vérifications
 
-- Tests backend : `mvn -f backend/pom.xml test` → résultat constaté : [À REMPLIR : ligne « Tests run: … » et BUILD SUCCESS]
-- Build front : `npm --prefix frontend run build` → résultat constaté : [À REMPLIR]
-- Démonstration : `mvn -f backend/pom.xml spring-boot:run` et `npm --prefix frontend run dev`, puis http://localhost:5173. Constat : [À REMPLIR, par exemple « nouvelle partie, preuve P2 révélée, Paul interrogé sur 21h00 : il répond le hall »]
+- Tests backend : `mvn -f backend/pom.xml clean test` → `Tests run: 24, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` (dont `SelecteurReponseTest` : 9 et `InterrogatoireControllerIntegrationTest` : 5). Un premier lancement sans `clean` échouait à cause d'anciennes classes compilées par VS Code dans `backend/target/`.
+- Build front : `npm.cmd --prefix frontend run build` → `30 modules transformed`, `built in 1.10s`, sans erreur.
+- Démonstration : `mvn -f backend/pom.xml spring-boot:run` et `npm.cmd --prefix frontend run dev`, puis http://localhost:5173. Partie `PARTIE-85535211`, preuve P2 révélée, questions sur 21h00 : Paul (coupable) répond « Hall » (mensonge cohérent avec la caméra du salon à 21h15), Marie répond « Cuisine » et Louis « Hall » (vérités).
 
 ## Usage de l'IA et validation humaine
 
-Le bilan détaillé se trouve dans [part-ia.json](part-ia.json). Revue humaine : [À REMPLIR : relecteur et lien de la PR].
+Le bilan détaillé se trouve dans [part-ia.json](part-ia.json). Revue humaine : à renseigner après la revue de la PR par un membre de l'équipe
 
 ## Références de livraison
 
 - Branche : `feature/d4-interrogatoire-v2` (repart de `main` pour suivre la structure Maven/React de D1 ; l'ancienne branche `feature/d4-interrogatoire` et sa PR #10, basées sur le template Gradle, sont abandonnées)
-- Pull request : [À REMPLIR]
+- Pull request : PR de `feature/d4-interrogatoire-v2` vers `main`
 - Limites et prochaine étape : remplacer l'enquête de démonstration par les enquêtes générées (D1) et les trajets calculés (D3) ; v0.2.0 : stratégie d'interrogatoire du détective (expectimax).

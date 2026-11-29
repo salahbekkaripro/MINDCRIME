@@ -6,7 +6,7 @@
   },
   "version": "v0.1.0",
   "feature": "Interroger les suspects de manière cohérente",
-  "statut": "Estimations proposées après implémentation de F4, à confirmer par le membre avant la livraison.",
+  "statut": "Estimations confirmées par le membre après implémentation et vérifications locales de F4.",
   "axes": [
     {
       "nom": "Code",
