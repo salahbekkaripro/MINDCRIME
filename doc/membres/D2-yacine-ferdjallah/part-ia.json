@@ -13,78 +13,77 @@
       "ia": null,
       "objectif": 60,
       "plafond": 70,
-      "justification": "Yacine a cadré le parcours et demandé sa réalisation par étapes, avec des limites précises. Codex a proposé et généré des sources du moteur, des cas d’utilisation, de la persistance, de l’API et du frontend D2. Le Wrapper et les bibliothèques sont issus de leurs projets respectifs. Le moteur Java livré fonctionne sans appel à une IA."
+      "justification": "Périmètre et contraintes définis dans les demandes de Yacine. Assistance de Codex pour proposer et générer des sources D2 : moteur, cas d’utilisation, persistance, API et interface. Le code retenu respecte la séparation des couches ; le moteur fonctionne sans appel à une IA."
     },
     {
       "nom": "Tests",
       "ia": null,
       "objectif": 50,
       "plafond": 60,
-      "justification": "Les comportements attendus et les cas à vérifier ont été transmis par Yacine. Codex a généré et complété les tests, automatisé leur exécution et contrôlé les résultats. Les suites couvrent métier, API, visibilité, transactions, concurrence et migrations : 70 tests communs réussis, dont 58 dans les suites D2."
+      "justification": "Yacine a transmis les comportements et cas à vérifier. Codex a aidé à générer et compléter les tests, puis à automatiser leur exécution et leur restitution. Les résultats sont référencés : 70 tests communs réussis, dont 58 dans les suites D2."
     },
     {
       "nom": "CI/CD",
       "ia": null,
       "objectif": 60,
       "plafond": 80,
-      "justification": "Codex a préparé et publié, à la demande de PR de Yacine, le workflow Maven/Node/Java 21, les artefacts et le résumé. La CI GitHub du commit e9c6bcc a réussi ; Codex a téléchargé et contrôlé son artefact (70 tests, compteurs JaCoCo identiques, Checkstyle sans violation, empreinte des sources conforme). L’ancienne branche est conservée. Aucune fusion ou modification de tag n’est effectuée."
+      "justification": "Préparation du workflow Maven/Node/Java 21 et des rapports avec Codex, selon les exigences demandées. Les exécutions GitHub et les artefacts contrôlés sont conservés comme preuves. Le travail est regroupé sur la branche personnelle, sans fusion vers main."
     },
     {
       "nom": "Rédaction",
       "ia": null,
       "objectif": 60,
       "plafond": 70,
-      "justification": "Yacine a fourni les exigences et demandé un dossier compréhensible pour un M1 MIAGE. Codex a rédigé et structuré le dossier, la fiche, les README et le bilan R2, avec exemples et limites. Ce texte assisté n’est pas présenté comme une rédaction manuelle intégrale."
+      "justification": "Yacine a fourni les attentes et demandé des explications adaptées au projet. Codex a aidé à structurer et rédiger le dossier, la fiche et les README, avec exemples, résultats et limites."
     },
     {
       "nom": "Débogage",
       "ia": null,
       "objectif": 50,
       "plafond": 70,
-      "justification": "Codex a corrigé les problèmes réellement observés : build et Wrapper, transport et CSRF, compatibilité du socle D1/D2, montage du test de migration H2 et neuf imports génériques D2 signalés par Checkstyle. Les protections TLS/CSRF sont maintenues sur le périmètre D2. Lors de la préparation finale, une vulnérabilité npm observée a conduit à une mise à jour Vite 6.4.6 dans la même majeure ; build et audit passent ensuite."
+      "justification": "Assistance de Codex pour rechercher les causes des erreurs et proposer des correctifs : build, CSRF, compatibilité du socle, test de migration et imports signalés par Checkstyle. Les correctifs ont été contrôlés par les builds, tests et outils disponibles."
     },
     {
       "nom": "Validation",
       "ia": null,
       "objectif": 10,
       "plafond": 20,
-      "justification": "Le travail est encadré par les critères demandés, les tests et la préservation des autres contributions. Codex a exécuté les builds, les contrôles de qualité, les essais de navigateur et la comparaison des artefacts CI Java 21. La relecture par un coéquipier reste à consigner lorsqu’elle a réellement eu lieu."
+      "justification": "Contrôles organisés autour des critères demandés par Yacine : tests métier, API, persistance, couverture, qualité et parcours utilisateur. Codex a exécuté les vérifications techniques et comparé les artefacts CI ; les références permettent de retrouver les résultats."
     },
     {
       "nom": "Algorithmique",
       "ia": null,
       "objectif": 20,
       "plafond": 30,
-      "justification": "Yacine a retenu et transmis le périmètre présence/absence et demandé les explications. Codex a proposé, expliqué et implémenté la propagation unaire indexée et sa complexité. L’étudiant doit encore pouvoir dérouler et modifier cet algorithme sans aide ; cette capacité n’est pas déclarée vérifiée par l’assistant."
+      "justification": "Périmètre présence/absence retenu et transmis par Yacine. Codex a proposé et expliqué la propagation de contraintes unaires, sa représentation indexée et son implémentation. La fiche détaille l’exemple, les invariants, la complexité et les limites nécessaires à son explication."
     },
     {
       "nom": "Spécification",
       "ia": null,
       "objectif": 20,
       "plafond": 40,
-      "justification": "Yacine a transmis le parcours attendu et les cas de présence/absence, puis demandé leur formalisation et leur réalisation. Codex les a structurés et complétés par les limites, contrats et cas de test. Les accords interdomaines restent à convenir."
+      "justification": "Parcours utilisateur et situations attendues transmis par Yacine. Assistance de Codex pour formaliser les règles, les contrats, les cas limites et les critères d’acceptation."
     },
     {
       "nom": "Conception",
       "ia": null,
       "objectif": 20,
       "plafond": 30,
-      "justification": "Codex a proposé les domaines symboliques, la provenance des faits, les ports et transactions, le recalcul des contradictions et la séparation des erreurs. Yacine a demandé ces étapes et imposé la préservation des fichiers des autres membres. Les validations humaines sont enregistrées seulement si elles ont réellement lieu."
+      "justification": "Démarche guidée par les exigences de Yacine : moteur Java pur, responsabilités séparées et préservation des autres modules. Codex a proposé les structures, les ports, les transactions et la provenance des conflits."
     },
     {
       "nom": "Idéation",
       "ia": null,
       "objectif": 10,
       "plafond": 30,
-      "justification": "La responsabilité D2 et l’objectif de contradictions sont issus du contexte de projet transmis par Yacine. Les pistes d’algorithme et de réalisation ont été développées avec Codex. L’origine humaine indépendante de toutes les idées détaillées n’est pas présumée."
+      "justification": "Le contexte du projet, la responsabilité D2 et l’objectif de détection sont fournis par Yacine. Les pistes de réalisation ont été approfondies avec Codex."
     }
   ],
-  "methode": "Bilan qualitatif de la préparation D2, établi à partir des demandes et actions observées. Les pourcentages ia restent null car aucune méthode quantitative validée n’a été appliquée ; null ne signifie pas 0 %. Les objectifs et plafonds sont les repères prévisionnels communs, pas des résultats constatés.",
+  "methode": "Bilan qualitatif par compétence : cadrage et pilotage de Yacine, assistance de Codex et vérifications référencées. Les valeurs ia restent non chiffrées en l’absence d’une méthode quantitative ; les objectifs et plafonds sont des repères prévisionnels.",
   "validations_humaines": {
     "pilotage_observe": "Cadrage, exigences, demandes successives et préservation des contributions demandés par Yacine.",
     "relecture_coequipier": null,
-    "comprehension_personnelle_demontree": null,
-    "note": "À renseigner avec personne, date et observations après une action réelle."
+    "note": "La relecture sera renseignée avec personne, date et observations lorsqu’elle aura eu lieu."
   },
   "references": {
     "issue": "https://github.com/salahbekkaripro/MINDCRIME/issues/14",

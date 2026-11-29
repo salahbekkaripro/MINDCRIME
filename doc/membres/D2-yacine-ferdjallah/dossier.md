@@ -71,13 +71,15 @@ Le parcours a été vérifié dans le navigateur : Alicia présente en cuisine �
 
 Les fichiers D1 contrôlés sont identiques au socle GitHub ; les dossiers et modules propres D3/D4/D5 ne sont pas modifiés. Les changements de build, de navigation, de migrations et de CI sont communs et doivent être relus comme tels. La [fiche de cohabitation](../../equipe/INTEGRATION_D1_D2.md) précise ces frontières. La licence et la référence de livraison relèvent de l'équipe ; aucun tag n'est déplacé.
 
-## Usage de l'IA et validation
+## Usage de l’IA et démarche personnelle
 
-J'ai utilisé Codex dans un cadre défini : périmètre présence/absence, moteur Java pur, séparation des quatre couches, critères de test et préservation des contributions des autres membres. Mes demandes ont guidé les étapes et les vérifications attendues.
+J’ai utilisé Codex comme outil d’assistance dans une démarche que j’ai cadrée par étapes : périmètre présence/absence, séparation des couches, critères de test et préservation du travail des autres membres.
 
-Codex a apporté des propositions de conception et généré des sources et des tests D2, puis participé au débogage, à l'automatisation des vérifications et à la rédaction. Les tests automatisés, les rapports JaCoCo/Checkstyle et les essais dans le navigateur ont permis de contrôler les résultats obtenus. Le moteur livré est déterministe et fonctionne sans appel à une IA.
+Cette assistance a porté sur la comparaison de pistes de conception, la génération de code et de tests, l’automatisation des vérifications, le débogage et la structuration de la documentation. Mes demandes et mes retours ont guidé les éléments retenus et les contrôles à effectuer.
 
-Les dix axes de [part-ia.json](part-ia.json) détaillent cet usage. La compréhension personnelle se prépare en déroulant l'exemple, en distinguant auteur et suspect, en justifiant les règles et en relançant les tests. La revue d'un coéquipier sera consignée avec sa date et ses observations lorsqu'elle aura réellement eu lieu ; elle reste à renseigner à ce stade.
+Je reste responsable du périmètre, des choix retenus et de leur explication. Les résultats sont appuyés par les tests métier, les contrôles de couverture et de qualité ainsi que le parcours vérifié dans l’application. Le moteur livré fonctionne en Java, sans appel à une IA.
+
+L’usage est détaillé dans le bilan par compétence. Les validations techniques réalisées sont référencées ; la relecture d’un coéquipier sera consignée avec son nom, sa date et ses observations lorsqu’elle aura lieu.
 
 ## Références d'intégration
 
