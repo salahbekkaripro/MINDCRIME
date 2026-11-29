@@ -31,7 +31,7 @@
     },
     {
       "nom": "Rédaction",
-      "ia": null,
+      "ia": 70,
       "objectif": 60,
       "plafond": 70,
       "justification": "Yacine a fourni les attentes et demandé des explications adaptées au projet. Codex a aidé à structurer le dossier, la fiche et les README, avec exemples, résultats et limites."
@@ -82,7 +82,7 @@
   "methode": "Bilan qualitatif par compétence : cadrage et pilotage de Yacine, assistance de Codex",
   "validations_humaines": {
     "pilotage_observe": "Cadrage, exigences, demandes successives et préservation des contributions demandés par Yacine.",
-    "relecture_coequipier": Yacine,
+    "relecture_coequipier": "Yacine, Salah"
     "note": "La relecture a été faite par Yacine et Salah en supplément"
   },
   "references": {
