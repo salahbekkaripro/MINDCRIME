@@ -50,7 +50,7 @@ Environnement local : JDK 23.0.2 avec cible 21, Node 22.13.1. La CI a aussi vali
 
 À la demande de Yacine, les adaptations sont proposées dans la [PR D2 #15](https://github.com/salahbekkaripro/MINDCRIME/pull/15), en brouillon, depuis une nouvelle branche fondée sur main. L’ancienne branche et son répertoire sont conservés. Le commit de code proposé est `e9c6bcc`. Aucune fusion ni aucun déplacement de tag ne sont réalisés. Le tag commun `v0.1.0` pointe encore sur `a1b28ad` et ne contient pas D2. La référence de livraison et la licence relèvent de l'équipe. Le PDF R1 n'est pas réécrit.
 
-Yacine a demandé la cohabitation puis la préservation stricte des fichiers de Mohamed et la préparation R2 de D2. Codex a comparé/repris les sources GitHub, retiré ses adaptations D1, adapté D2 et les fichiers communs, exécuté les tests et la démonstration et documenté les limites. Les sources D1 restent attribuées à Mohamed ; aucun travail manuel humain supplémentaire ni approbation n'est inventé.
+Le [bilan personnel D2 renseigné par Yacine](../membres/D2-yacine-ferdjallah/part-ia.md), issu de son JSON, présente les contributions et estimations d’assistance IA qu’il déclare. Il mentionne une relecture par Yacine et Salah, sans date ni observations détaillées. Les résultats techniques et les sources D1 restent documentés séparément ; cette déclaration ne constitue pas une approbation GitHub.
 
 ## État de publication après regroupement demandé par D2
 

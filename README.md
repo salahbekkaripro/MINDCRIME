@@ -123,6 +123,8 @@ Prérequis : Java 21 ou supérieur, Node 22.12+ et npm. Construire avec `npm --p
 
 Démonstration D2 : compte `demo / mindcrime-demo`, Alicia Morel présente en cuisine le 24 novembre 2026 à 20:00:00 UTC, puis présente au jardin au même instant ; deux déclarations et une incompatibilité doivent apparaître. Les saisies restent conservées. Les [commandes détaillées](backend/README.md) et le [bilan R2 individuel](doc/membres/D2-yacine-ferdjallah/R2.md) distinguent mesures locales, CI distante, licence et référence de livraison encore attendues.
 
+Le [bilan IA individuel renseigné par Yacine](doc/membres/D2-yacine-ferdjallah/part-ia.md) reprend les valeurs et justifications de son JSON D2. Ces estimations personnelles sont distinctes des mesures de couverture et des règles collectives du projet.
+
 ## Installation et exécution
 
 Le [README backend](backend/README.md) décrit les prérequis JDK/Node, la construction du frontend, la commande Maven Wrapper `verify` et le lancement du JAR commun D1/D2. Après démarrage depuis la racine, ouvrir `http://127.0.0.1:8080/` avec le compte local de démonstration `demo / mindcrime-demo`, puis choisir Génération ou Témoignages. Les enquêtes et les témoignages sont conservés sous `.data/`, ignoré par Git. Les deux fonctionnalités restent autonomes : leurs identifiants et leurs temps ne sont pas convertis implicitement. Les référentiels D2 et le compte sont provisoires ; ce parcours ne constitue pas encore un jeu complet ni l'intégration des cinq domaines. Aucun fichier Docker Compose n'est implémenté.

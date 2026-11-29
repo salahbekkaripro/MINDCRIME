@@ -1,48 +1,85 @@
-# Bilan IA — lecture simple
+# Bilan IA D2 — lecture simple
 
-**Yacine FERDJALLAH · D2 · v0.1.0**
+**Yacine FERDJALLAH · v0.1.0 · branche yacine_ferdjallah**
 
-Cette page présente le bilan sans avoir à lire le JSON. Elle reprend les dix compétences de [part-ia.json](part-ia.json).
+Cette page reprend le [bilan individuel renseigné par Yacine](part-ia.json). Les valeurs et attributions sont celles déclarées par l’auteur. Les résultats techniques des tests et de la CI restent documentés séparément.
 
-## Répartition des interventions
+## Parts IA déclarées, objectifs et plafonds
 
-| Compétence | Mon apport : cadrage et pilotage | Assistance de Codex |
-| --- | --- | --- |
-| Code | Demander un moteur Java pur et un parcours complet en quatre couches, avec des responsabilités séparées. | Proposer et générer des sources du moteur, des cas d’utilisation, de la persistance, de l’API et de l’interface. |
-| Tests | Transmettre les cas attendus : conflits, doublons, données manquantes, parties distinctes, ordre des déclarations et références retournées. | Générer et compléter les tests, automatiser leur exécution et restituer leurs résultats. |
-| CI/CD | Demander des mesures réelles de couverture et de qualité et l’exécution des tests dans la CI. | Préparer le workflow et les rapports, exécuter les contrôles et vérifier les artefacts. |
-| Rédaction | Préciser les documents attendus, demander des explications accessibles et des révisions de la présentation. | Structurer et rédiger des propositions de texte, exemples et comptes rendus techniques. |
-| Débogage | Demander un parcours fonctionnel et des corrections compatibles avec le socle et les autres contributions. | Identifier les causes techniques observées et proposer/appliquer des correctifs, puis les contrôler. |
-| Validation | Fixer les critères de fin et demander la préservation des fichiers et données des autres membres. | Exécuter les builds, tests, mesures et essais de navigateur, puis comparer les résultats CI. |
-| Algorithmique | Retenir le périmètre présence/absence et demander l’explication des domaines, de la provenance, de l’ordre et de la complexité. | Proposer, expliquer et implémenter la propagation de contraintes unaires indexée. |
-| Spécification | Transmettre le parcours utilisateur, les règles et les situations à couvrir. | Formaliser les contrats, les limites et les critères d’acceptation. |
-| Conception | Demander une architecture séparée et des contrats explicites avec les autres domaines. | Proposer les structures, ports, transactions et formats de résultats. |
-| Idéation | Apporter le contexte du projet et l’objectif D2 de détection de contradictions. | Approfondir les pistes de réalisation et les exemples. |
+Les pourcentages « part IA » sont des estimations personnelles saisies dans le JSON. Les objectifs et plafonds sont des repères prévisionnels. Aucun taux moyen collectif n’est calculé.
 
-## Comment lire les pourcentages
+| Compétence | Part IA déclarée | Objectif prévu | Plafond prévu |
+| --- | ---: | ---: | ---: |
+| Code | 65 % | 60 % | 70 % |
+| Tests | 45 % | 50 % | 60 % |
+| CI/CD | 57 % | 60 % | 80 % |
+| Rédaction | 70 % | 60 % | 70 % |
+| Débogage | 65 % | 50 % | 70 % |
+| Validation | 5 % | 10 % | 20 % |
+| Algorithmique | Non renseignée | 20 % | 30 % |
+| Spécification | 30 % | 20 % | 40 % |
+| Conception | Non renseignée | 20 % | 30 % |
+| Idéation | 10 % | 10 % | 30 % |
 
-Les objectifs et plafonds ci-dessous sont des repères prévisionnels du projet. La part réelle n’est pas chiffrée dans le JSON : « non renseignée » ne veut pas dire 0 %. Les taux JaCoCo de couverture Java sont une autre mesure.
+**Algorithmique** et **Conception** restent non renseignées : une valeur absente ne signifie pas 0 %. Les taux JaCoCo de couverture Java ne sont pas des parts IA.
 
-| Compétence | Objectif prévu | Plafond prévu | Part réelle |
-| --- | ---: | ---: | --- |
-| Code | 60 % | 70 % | Non chiffrée |
-| Tests | 50 % | 60 % | Non chiffrée |
-| CI/CD | 60 % | 80 % | Non chiffrée |
-| Rédaction | 60 % | 70 % | Non chiffrée |
-| Débogage | 50 % | 70 % | Non chiffrée |
-| Validation | 10 % | 20 % | Non chiffrée |
-| Algorithmique | 20 % | 30 % | Non chiffrée |
-| Spécification | 20 % | 40 % | Non chiffrée |
-| Conception | 20 % | 30 % | Non chiffrée |
-| Idéation | 10 % | 30 % | Non chiffrée |
+## Contributions et assistance décrites dans le bilan
 
-## Vérifications disponibles
+Les justifications ci-dessous sont reprises du JSON de référence.
 
-- 70 tests communs réussis, dont 58 dans les suites D2.
-- Mesures de couverture Java et contrôles Checkstyle : [preuves R2](preuves/r2/r2-d2.md).
+### Code
+
+Périmètre et contraintes définis dans les demandes de Yacine. Assistance de Codex pour proposer et générer des sources D2 : moteur, cas d’utilisation, persistance, API et interface. Le code retenu respecte la séparation des couches ; le moteur fonctionne sans appel à une IA.
+
+### Tests
+
+Yacine a transmis les comportements, cas à vérifié et à générer quelques tests. Codex a aidé à automatiser leur exécution et leur restitution. Les résultats sont référencés : 70 tests communs réussis, dont 58 dans les suites D2.
+
+### CI/CD
+
+Préparation du workflow Maven/Node/Java 21 et des rapports avec Codex, selon les exigences demandées. Les exécutions GitHub et les artefacts contrôlés sont conservés comme preuves. Le travail est regroupé sur la branche personnelle, sans fusion vers main.
+
+### Rédaction
+
+Yacine a fourni les attentes et demandé des explications adaptées au projet. Codex a aidé à structurer le dossier, la fiche et les README, avec exemples, résultats et limites.
+
+### Débogage
+
+Assistance de Codex pour rechercher les causes des erreurs.
+
+### Validation
+
+Contrôles organisés autour des critères : tests métier, API, persistance, couverture, qualité et parcours utilisateur. Codex a exécuté les vérifications techniques et comparé les artefacts CI ; les références permettent de retrouver les résultats.
+
+### Algorithmique
+
+Périmètre présence/absence retenu et transmis par Yacine. Yacine a proposé et expliqué la propagation de contraintes unaires, sa représentation indexée et son implémentation. Codex détaille l’exemple, les invariants, la complexité et les limites nécessaires à son explication.
+
+### Spécification
+
+Parcours utilisateur et situations attendues transmis par Yacine. Assistance de Codex pour formaliser les règles, les contrats, les cas limites et les critères d’acceptation.
+
+### Conception
+
+Démarche guidée par les exigences de Yacine : moteur Java pur, responsabilités séparées et préservation des autres modules
+
+### Idéation
+
+Le contexte du projet, la responsabilité D2 et l’objectif de détection sont fournis par Yacine. Les pistes de réalisation ont été approfondies avec Codex.
+
+## Relecture renseignée par l’auteur
+
+- Personnes indiquées : **Yacine, Salah**.
+- Déclaration : La relecture a été faite par Yacine et Salah en supplément
+- Date, observations détaillées et référence de compte rendu : non renseignées dans le JSON.
+- Cette rubrique reprend une déclaration du bilan ; elle n’atteste pas une approbation GitHub.
+
+## Vérifications techniques séparées
+
+- 70 tests communs réussis, dont 58 dans les suites D2, dans les exécutions référencées.
+- Couverture Java et Checkstyle : [preuves R2](preuves/r2/r2-d2.md).
 - CI Java 21 : [preuve détaillée](preuves/r2/ci-e9c6bcc.json).
-- Relecture par un coéquipier : à renseigner avec son nom, la date et ses observations.
 
-## Où ouvrir cette page
+## Ouvrir cette page sans le code
 
-Sur GitHub, ouvrir **part-ia.md** dans la branche **yacine_ferdjallah** : le tableau est affiché directement. Dans VS Code, ouvrir ce fichier puis utiliser **Ctrl + Maj + V** pour l’aperçu Markdown.
+Sur GitHub, ouvrir **part-ia.md** dans **yacine_ferdjallah** et choisir **Preview / Aperçu**. Dans VS Code, ouvrir ce fichier puis utiliser **Ctrl + Maj + V**. Le fichier `part-ia.json` reste la source des données.

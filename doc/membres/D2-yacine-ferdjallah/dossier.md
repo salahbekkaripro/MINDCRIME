@@ -73,13 +73,15 @@ Les fichiers D1 contrôlés sont identiques au socle GitHub ; les dossiers et mo
 
 ## Usage de l’IA et démarche personnelle
 
-J’ai utilisé Codex comme outil d’assistance dans une démarche que j’ai cadrée par étapes : périmètre présence/absence, séparation des couches, critères de test et préservation du travail des autres membres.
+Le bilan individuel de référence est [part-ia.json](part-ia.json), renseigné par Yacine sur sa branche. Les contributions et pourcentages ci-dessous reprennent ses déclarations ; ils ne sont pas calculés à partir des tests ou des commits. Le [bilan lisible](part-ia.md) présente les dix axes et leurs justifications.
 
-Cette assistance a porté sur la comparaison de pistes de conception, la génération de code et de tests, l’automatisation des vérifications, le débogage et la structuration de la documentation. Mes demandes et mes retours ont guidé les éléments retenus et les contrôles à effectuer.
+Parts IA déclarées : **Code 65 %**, **Tests 45 %**, **CI/CD 57 %**, **Rédaction 70 %**, **Débogage 65 %**, **Validation 5 %**, **Spécification 30 %** et **Idéation 10 %**. Les valeurs **Algorithmique** et **Conception** ne sont pas renseignées ; elles ne valent pas 0 % par défaut. Objectifs, plafonds et estimations personnelles restent distincts.
 
-Je reste responsable du périmètre, des choix retenus et de leur explication. Les résultats sont appuyés par les tests métier, les contrôles de couverture et de qualité ainsi que le parcours vérifié dans l’application. Le moteur livré fonctionne en Java, sans appel à une IA.
+Dans ce bilan, Yacine indique avoir défini le périmètre et les contraintes, préparé des cas et certains tests, proposé et expliqué l’algorithme, puis utilisé Codex pour des propositions et générations de sources, l’automatisation des vérifications, les explications et la structuration documentaire. Les justifications détaillées sont conservées dans le fichier de référence.
 
-L’usage est détaillé dans le [bilan lisible par compétence](part-ia.md). Les validations techniques réalisées sont référencées ; la relecture d’un coéquipier sera consignée avec son nom, sa date et ses observations lorsqu’elle aura lieu.
+Relecture renseignée dans le bilan : **Yacine et Salah**. La date et les observations détaillées ne sont pas précisées. Cette déclaration de relecture est distincte des exécutions techniques référencées et ne constitue pas une approbation GitHub de la PR.
+
+Les résultats des tests, les compteurs JaCoCo et les contrôles Checkstyle restent des preuves techniques séparées : leurs pourcentages ne mesurent pas la part d’IA.
 
 ## Références d'intégration
 
