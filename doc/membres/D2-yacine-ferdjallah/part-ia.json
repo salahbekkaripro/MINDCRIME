@@ -87,7 +87,7 @@
   },
   "references": {
     "issue": "https://github.com/salahbekkaripro/MINDCRIME/issues/14",
-    "pr": "https://github.com/salahbekkaripro/MINDCRIME/pull/15",
+    "pr": "https://github.com/salahbekkaripro/MINDCRIME/pull/16",
     "branche": "yacine_ferdjallah",
     "base_commune": "c8e934fa158511da38cbb2c501095f243c1f2708",
     "ancienne_contribution": "7f3b626c2602151cf946986a5e8e99d80b5f3270",
@@ -95,7 +95,8 @@
     "commit_integre": null,
     "ci": "https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414",
     "preuve_ci": "preuves/r2/ci-e9c6bcc.json",
-    "pr_statut": "fermée sans fusion ; préparation historique",
-    "regroupement": "Historique et travaux conservés sur la branche personnelle ; aucune fusion vers main."
+    "pr_statut": "ouverte vers develop, non fusionnée",
+    "regroupement": "Historique et travaux conservés sur la branche personnelle ; aucune fusion vers main.",
+    "pr_base": "develop"
   }
 }

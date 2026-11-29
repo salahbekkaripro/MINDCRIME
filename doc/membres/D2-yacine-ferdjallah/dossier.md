@@ -88,6 +88,7 @@ Les résultats des tests, les compteurs JaCoCo et les contrôles Checkstyle rest
 - Issue de suivi : [#14 — D2/R2 contradictions](https://github.com/salahbekkaripro/MINDCRIME/issues/14).
 - Branche de travail et de publication : `yacine_ferdjallah`. L’historique initial et les commits de préparation sont réunis sur cette branche, sans modifier main.
 - Ancienne contribution : [`7f3b626`](https://github.com/salahbekkaripro/MINDCRIME/commit/7f3b626c2602151cf946986a5e8e99d80b5f3270), conservée dans l’historique de `yacine_ferdjallah`. Les anciennes modifications locales sont sauvegardées avant regroupement.
+- PR courante : [#16 — intégration dans develop](https://github.com/salahbekkaripro/MINDCRIME/pull/16), source `yacine_ferdjallah`, ouverte, non fusionnée.
 - Ancienne PR de préparation : [#15](https://github.com/salahbekkaripro/MINDCRIME/pull/15), fermée sans fusion à la demande de regroupement. Une éventuelle PR d’intégration devra partir de `yacine_ferdjallah`.
 - Commit de code proposé : [`e9c6bcc`](https://github.com/salahbekkaripro/MINDCRIME/commit/e9c6bcc40e0094d650e7dc00843be48fdd08c232).
 - Commit intégré dans `main` : **non disponible avant fusion effective**. Le commit proposé dans la PR ne sera pas présenté comme déjà intégré.
