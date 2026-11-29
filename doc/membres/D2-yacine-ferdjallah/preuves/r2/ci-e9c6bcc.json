@@ -1,0 +1,117 @@
+{
+  "measured_at_utc": "2026-11-29T13:56:41+00:00",
+  "git_head": "e9c6bcc40e0094d650e7dc00843be48fdd08c232",
+  "working_tree_dirty": false,
+  "d2_sources_sha256": "2c4e417854889f69914a230a2df61110d83f1b6d40b8186c6778450cae0531bc",
+  "sources": [
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/AnalyseReponse.java",
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/NouveauTemoignage.java",
+    "backend/src/main/java/fr/miage/mindcrime/api/rest/ErreursApi.java",
+    "backend/src/main/java/fr/miage/mindcrime/api/rest/TemoignagesControleur.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/AnalyserTemoignages.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/CommandeTemoignage.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/ConsulterTemoignages.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/ContexteInaccessible.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/SoumettreTemoignage.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/TemoignageSoumis.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/IdentiteLecteur.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/PortDeclarations.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/PortDossierTemoignages.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/ReferenceDossier.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/ReferentielDossier.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/ConfigurationApplication.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/ConfigurationSecurite.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/DonneesDemonstration.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/demo/DemonstrationContraintes.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/memoire/DepotDeclarationsEnMemoire.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/persistence/DepotTemoignagesJdbc.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/AnalyseurContraintesUnaires.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CleFait.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CleVariable.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CompletudeAnalyse.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Conflit.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Declaration.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationNonExploitable.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DomainePresence.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ErreurContratAnalyse.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/FaitNormalise.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneDeclarations.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/LimiteAnalyseDepassee.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/MotifConflit.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/NatureDeclaration.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatAnalyse.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerdictAnalyse.java"
+  ],
+  "tests_total": 70,
+  "tests_suites_d2": 58,
+  "checkstyle": {
+    "files": 37,
+    "violations": 0
+  },
+  "coverage_d2": {
+    "INSTRUCTION": {
+      "covered": 2074,
+      "missed": 391
+    },
+    "BRANCH": {
+      "covered": 76,
+      "missed": 26
+    },
+    "LINE": {
+      "covered": 294,
+      "missed": 52
+    },
+    "COMPLEXITY": {
+      "covered": 129,
+      "missed": 34
+    },
+    "METHOD": {
+      "covered": 102,
+      "missed": 10
+    },
+    "CLASS": {
+      "covered": 40,
+      "missed": 3
+    }
+  },
+  "coverage_moteur_d2": {
+    "INSTRUCTION": {
+      "covered": 746,
+      "missed": 35
+    },
+    "BRANCH": {
+      "covered": 53,
+      "missed": 13
+    },
+    "LINE": {
+      "covered": 127,
+      "missed": 6
+    },
+    "COMPLEXITY": {
+      "covered": 45,
+      "missed": 13
+    },
+    "METHOD": {
+      "covered": 25,
+      "missed": 0
+    },
+    "CLASS": {
+      "covered": 16,
+      "missed": 0
+    }
+  },
+  "report_hashes": {
+    "site/jacoco-d2/jacoco.xml": "866e7c41204a3c0db7688d1b16e698f511a36641713e01d542dce0b113c97deb",
+    "checkstyle-result.xml": "b269f247fdb75ecf1ea4561235d52db0feb26bb4fe8a946d44c3f79d04e5f613"
+  },
+  "execution_ci": {
+    "run_id": 46270033414,
+    "url": "https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414",
+    "conclusion": "success",
+    "java": "Temurin 21",
+    "systeme": "ubuntu-24.04",
+    "artifact_id": 15313064966,
+    "artifact_zip_sha256": "4c79891d4dac8acf5c7e303b2d8cffd2a430629fc42e070a9be4ea9dc6ba1e92",
+    "controle_utc": "2026-11-29T13:59:05+00:00"
+  }
+}

@@ -65,7 +65,7 @@ Le parcours a été vérifié dans le navigateur : Alicia présente en cuisine �
 - Les témoignages sont structurés ; il n'y a pas d'analyse automatique d'un texte libre.
 - Ni trajet, ni culpabilité, ni groupe incompatible minimal, ni proposition de correction ne sont calculés ici.
 - Le compte et le référentiel fixes sont des adaptateurs de démonstration, pas le module multijoueur D4.
-- PostgreSQL réel et le runtime Java 21 exact restent à vérifier localement ; les tests locaux utilisent JDK 23.0.2 avec cible Java 21. La CI est configurée sous Java 21.
+- PostgreSQL réel reste à tester. Les tests locaux utilisent JDK 23.0.2 avec cible Java 21 ; la CI a aussi réussi sous Temurin 21.
 - Une absence de contradiction ne garantit ni la vérité des déclarations ni un contrôle complet du jeu.
 - Les identifiants texte/créneaux D1 et les UUID/instants D2 restent distincts. Une correspondance doit être convenue avant une passerelle.
 
@@ -86,6 +86,7 @@ Pour préparer l'explication, je dois pouvoir refaire l'exemple ci-dessus, disti
 - Issue de suivi : [#14 — D2/R2 contradictions](https://github.com/salahbekkaripro/MINDCRIME/issues/14).
 - Branche préparée : `codex/d2-r2-contradictions`, fondée sur `main` au commit `c8e934f`.
 - Ancienne contribution : [`7f3b626`](https://github.com/salahbekkaripro/MINDCRIME/commit/7f3b626c2602151cf946986a5e8e99d80b5f3270), conservée sur `yacine_ferdjallah` ; son répertoire de travail est conservé séparément.
-- PR : lien à renseigner après sa création ; elle restera en brouillon tant que la revue humaine n'a pas eu lieu.
+- PR : [#15 — contradictions D2](https://github.com/salahbekkaripro/MINDCRIME/pull/15), ouverte en brouillon, non fusionnée.
+- Commit de code proposé : [`e9c6bcc`](https://github.com/salahbekkaripro/MINDCRIME/commit/e9c6bcc40e0094d650e7dc00843be48fdd08c232).
 - Commit intégré dans `main` : **non disponible avant fusion effective**. Le commit proposé dans la PR ne sera pas présenté comme déjà intégré.
-- CI : résultat du nouveau SHA à renseigner après exécution GitHub Actions ; les mesures locales ne sont pas présentées comme un succès distant.
+- CI du commit de code proposé : [exécution réussie sous Java 21](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414), artefact contrôlé : 70 tests, mêmes compteurs JaCoCo et même empreinte D2, zéro violation Checkstyle. [Preuve JSON](preuves/r2/ci-e9c6bcc.json).

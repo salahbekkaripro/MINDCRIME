@@ -6,7 +6,7 @@
   },
   "version": "v0.1.0",
   "feature": "Détecter les contradictions de témoignages",
-  "statut": "Contribution D2 vérifiée sur une nouvelle branche fondée sur main ; ancienne branche conservée. 70 tests locaux, mesures JaCoCo et Checkstyle réels ; PR en cours de publication. Relecture humaine et fusion encore attendues.",
+  "statut": "Contribution D2 publiée dans la PR #15 en brouillon depuis main ; ancienne branche et répertoire conservés. 70 tests, JaCoCo et Checkstyle validés localement et par CI Temurin 21 sur e9c6bcc. Relecture humaine, maîtrise personnelle démontrée et fusion restent à renseigner sur preuves.",
   "axes": [
     {
       "nom": "Code",
@@ -27,7 +27,7 @@
       "ia": null,
       "objectif": 60,
       "plafond": 80,
-      "justification": "Codex a préparé le workflow Maven/Node/Java 21, les rapports et leur restitution à la demande de Yacine. La nouvelle branche est destinée à une PR ; la réussite d’une exécution distante et son SHA ne seront renseignés qu’après vérification. Aucun secret, déploiement, fusion ou tag n’est créé pour simuler la livraison."
+      "justification": "Codex a préparé et publié, à la demande de PR de Yacine, le workflow Maven/Node/Java 21, les artefacts et le résumé. La CI GitHub du commit e9c6bcc a réussi ; Codex a téléchargé et contrôlé son artefact (70 tests, compteurs JaCoCo identiques, Checkstyle sans violation, empreinte des sources conforme). L’ancienne branche est conservée. Aucune fusion ou modification de tag n’est effectuée."
     },
     {
       "nom": "Rédaction",
@@ -48,7 +48,7 @@
       "ia": null,
       "objectif": 10,
       "plafond": 20,
-      "justification": "Les builds, les 70 tests, les mesures et le parcours navigateur ont été exécutés par Codex. Yacine a piloté les critères et demandé la préservation des autres contributions. Aucune relecture de coéquipier ni maîtrise personnelle démontrée n’est déduite de ces contrôles automatiques."
+      "justification": "Les builds, les 70 tests, les mesures et le parcours navigateur ont été exécutés par Codex. Yacine a piloté les critères et demandé la préservation des autres contributions. Aucune relecture de coéquipier ni maîtrise personnelle démontrée n’est déduite de ces contrôles automatiques. La CI sous Temurin 21 a ensuite réussi sur e9c6bcc ; l’artefact a été comparé aux mesures locales. Cette vérification technique ne remplace pas une relecture humaine."
     },
     {
       "nom": "Algorithmique",
@@ -88,11 +88,13 @@
   },
   "references": {
     "issue": "https://github.com/salahbekkaripro/MINDCRIME/issues/14",
-    "pr": null,
+    "pr": "https://github.com/salahbekkaripro/MINDCRIME/pull/15",
     "branche": "codex/d2-r2-contradictions",
     "base_commune": "c8e934fa158511da38cbb2c501095f243c1f2708",
     "ancienne_contribution": "7f3b626c2602151cf946986a5e8e99d80b5f3270",
-    "commit_propose": null,
-    "commit_integre": null
+    "commit_propose": "e9c6bcc40e0094d650e7dc00843be48fdd08c232",
+    "commit_integre": null,
+    "ci": "https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414",
+    "preuve_ci": "preuves/r2/ci-e9c6bcc.json"
   }
 }

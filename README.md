@@ -2,7 +2,7 @@
 
 [![Tag commun v0.1.0](https://img.shields.io/badge/tag_commun-v0.1.0-blue)](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.0)
 ![Licence à définir](https://img.shields.io/badge/licence-à_définir-lightgrey)
-[![CI proposée localement](https://img.shields.io/badge/CI-proposée_localement-lightgrey)](.github/workflows/ci.yml)
+[![CI branche D2](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml/badge.svg?branch=codex%2Fd2-r2-contradictions)](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml?query=branch%3Acodex%2Fd2-r2-contradictions)
 [![Couverture D2 — mesure locale](doc/membres/D2-yacine-ferdjallah/preuves/r2/couverture-d2.svg)](doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md)
 [![Checkstyle D2 — mesure locale](doc/membres/D2-yacine-ferdjallah/preuves/r2/qualite-d2.svg)](doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md)
 
@@ -78,7 +78,7 @@ La démarche suivra l’ordre **idéation → back → tests → API REST → fr
 | --- | --- |
 | Dossier Markdown/PDF, construction `make -C doc` | Disponible et vérifié localement ; quatre pages A4 |
 | Araignée IA, dix axes, dans le dossier et par livraison | Bilan R1 dans `doc/equipe/part-ia.json` ; bilan individuel dans chaque `doc/membres/<membre>/part-ia.json` ; assemblage par release |
-| CI, couverture et qualité | Mesures locales JaCoCo/Checkstyle D2 réelles ; workflow Maven proposé, exécution GitHub D2 encore à vérifier |
+| CI, couverture et qualité | Mesures locales et CI Java 21 de la contribution D2 vérifiées ; rapports et périmètre dans le bilan R2 |
 | Documentation construite en CI, jointe aux releases avec le JAR | À implémenter ; aucune release automatique disponible |
 | Page de projet publiée | À créer et publier ; adresse cible `https://salahbekkaripro.github.io/MINDCRIME/`, non annoncée comme active |
 | Conteneurisation en v0.2.0 | Prévue ; PostgreSQL sous Compose envisagé dès v0.1.0 |
@@ -155,4 +155,4 @@ Le détail de la mise en place prévue et des responsabilités figure dans [ARCH
 
 **Développement assisté par IA avec conception, revue et validation humaines systématiques.** Le guide autorise l’IA sans l’imposer. ChatGPT, Codex et GitHub Copilot sont envisagés pour proposer des solutions, générer du texte ou du code, aider au débogage et suggérer des tests. Les étudiants fournissent les idées, les contenus et les consignes, puis pilotent la génération. Ils relisent chaque proposition, corrigent, optimisent et peuvent coder des parties à la main. L’IA pourra aussi aider à concevoir et implémenter les algorithmes dans le périmètre autorisé ; les étudiants devront en maîtriser le fonctionnement, la complexité et les limites. Chaque contribution devra être comprise, revue, testée puis validée par des humains ; les usages significatifs seront documentés. Chaque étudiant devra pouvoir expliquer son code. Les algorithmes métier devront fonctionner en Java sans dépendance obligatoire à une API d'IA.
 
-Ce protocole décrit l’organisation prévue de l’équipe. Aucun usage ne devra dépasser les autorisations pédagogiques applicables. Les badges D2 renvoient à une mesure locale datée et à son périmètre ; ils ne prouvent pas un succès GitHub Actions. La proposition CI reste à publier et vérifier. Le badge du tag commun indique une référence existante qui ne contient pas encore D2 ; il ne déclare pas la contribution livrée. La licence reste à définir collectivement.
+Ce protocole décrit l’organisation prévue de l’équipe. Aucun usage ne devra dépasser les autorisations pédagogiques applicables. Les badges D2 renvoient à une mesure locale datée et à son périmètre ; ils ne prouvent pas un succès GitHub Actions. La CI Java 21 de la branche D2 est vérifiée et liée dans le bilan R2 ; cela ne constitue pas encore une livraison commune. Le badge du tag commun indique une référence existante qui ne contient pas encore D2 ; il ne déclare pas la contribution livrée. La licence reste à définir collectivement.

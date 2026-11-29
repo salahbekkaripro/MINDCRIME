@@ -41,13 +41,13 @@ $env:MAVEN_OPTS = '-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.t
 
 Cette option est propre à Windows et n'est pas nécessaire si votre JDK reconnaît déjà les certificats de votre environnement.
 
-## Mesures R2 et workflow proposé
+## Mesures R2 et CI de la contribution
 
 `verify` exécute les 70 tests communs, JaCoCo 0.8.13 et Checkstyle Maven 3.6.0 (moteur 9.3). Le rapport complet est dans `backend/target/site/jacoco/index.html` ; le rapport individuel est dans `backend/target/site/jacoco-d2/index.html`. Le manifeste `config/qualite/d2-sources.txt` liste les 37 sources Java D2, y compris les adaptateurs provisoires et la configuration ; seule la classe de démarrage commune est exclue du bilan individuel. Le contrôle Checkstyle porte sur ces mêmes 37 fichiers, pas sur les fichiers des autres membres. Les 14 règles proposées sont dans `backend/config/checkstyle-d2.xml` ; leur réussite n’est pas une note SonarCloud. Aucun seuil collectif de couverture n’est imposé.
 
 Après `clean verify`, lancer `python scripts/qualite/rapport_r2.py`. Le script échoue si la couverture manque, si les périmètres diffèrent, si Checkstyle signale une violation ou si des tests sont en échec/ignorés. Il produit JSON, Markdown et badges datés dans `backend/target/`. Les [preuves locales R2](../doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md) donnent les compteurs et empreintes exacts. Les résultats ne mesurent pas la couverture frontend.
 
-La proposition `.github/workflows/ci.yml` construit les deux pages avec Node 22, lance Maven sous Java 21, ajoute les mesures au résumé et conserve les rapports par commit. Elle ne demande aucun secret Codecov/Sonar et ne publie rien. Le workflow D4 observé sur GitHub utilise un autre socle Gradle ; cette proposition Maven reste à coordonner avant intégration commune. Un succès local ne valide pas cette exécution distante.
+La proposition `.github/workflows/ci.yml` construit les deux pages avec Node 22, lance Maven sous Java 21, ajoute les mesures au résumé et conserve les rapports par commit. Elle ne demande aucun secret Codecov/Sonar et ne publie rien. Le workflow D4 observé sur GitHub utilise un autre socle Gradle ; cette proposition Maven reste à coordonner avant intégration commune. La [CI de la PR D2](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414) a depuis réussi sous Temurin 21 ; son artefact a été contrôlé (70 tests, compteurs JaCoCo identiques, zéro violation Checkstyle). Les preuves R2 conservent son SHA. La PR reste en brouillon et ne constitue pas une intégration des cinq domaines.
 
 Le socle est aligné sur Spring Boot 3.5.0 de `main` pour conserver les fichiers et les tests D1 intacts. H2 2.4.240 et Flyway 11.14.1 restent explicitement fixés afin de préserver le format des anciennes bases D2. Les tests Spring sans URL explicite reçoivent une base mémoire par Surefire et n’ouvrent jamais `.data/mindcrime.mv.db`. Les deux pages séparées isolent les styles sans modifier le CSS de Mohamed.
 
