@@ -1,38 +1,91 @@
-# Contribution D2 — Yacine FERDJALLAH
+# D2 — Yacine Ferdjallah : contradictions de témoignages
 
-- Compte GitHub : [yaciiine78](https://github.com/yaciiine78)
-- Domaine : Satisfaction et propagation de contraintes
-- Version en préparation : v0.1.0
-- Statut : conception à compléter ; aucune réalisation déclarée dans ce dossier.
+Version préparée : v0.1.0 / rendu R2. Compte : [yaciiine78](https://github.com/yaciiine78).
 
-## Feature portée
+## Mon objectif pour cette version
 
-Détecter les contradictions de témoignages. La fiche détaillée doit être créée dans `features/` à partir de [l'exemple commun](../../modeles/feature.md).
+Ma contribution porte sur une question précise : deux témoignages accessibles peuvent-ils être vrais en même temps ? Le joueur renseigne une présence ou une absence, puis l'application affiche les incompatibilités et les déclarations concernées. Un conflit ne permet pas de désigner un menteur ou un coupable.
 
-## Conception et algorithme
+Pour garder un périmètre démontrable, je me limite au même suspect et au même instant. Je ne vérifie pas encore les déplacements entre deux heures. Je distingue l'auteur d'un témoignage du suspect dont il parle : Camille peut déclarer qu'Alicia était en cuisine.
 
-À compléter avec l'algorithme, les structures de données, les invariants, la complexité, les alternatives, les limites et un exemple reproductible.
+## Ce qui est réalisé
 
-## Réalisation dans les quatre couches
+| Couche | Réalisation D2 |
+| --- | --- |
+| BD | Témoignages rattachés à un dossier, un auteur, un suspect, un lieu, un instant et une visibilité ; migration Flyway ; clés étrangères composées ; H2 sur disque pour la démonstration. |
+| Backend | Moteur de contraintes en Java pur, objets immuables, cas d'utilisation, ports et adaptateur JDBC transactionnel. |
+| API REST | Soumission, lecture des déclarations accessibles et analyse sous `/api/v1`. Une contradiction reste une analyse réussie : l'enregistrement retourne 201. |
+| Frontend | Formulaire présence/absence, affichage du verdict, des lieux et des références. Le navigateur ne refait pas le calcul Java. |
 
-| Couche | Travail réalisé | Fichiers ou contrats |
+Les contradictions sont recalculées à partir des témoignages conservés. Cela évite de stocker un résultat devenu faux après une nouvelle déclaration. Une erreur technique annule l'insertion ; un conflit métier ne l'annule pas.
+
+Les contrats et détails de conception sont dans la [fiche F2](features/v0.1.0-F2-contradictions.md). Le [bilan R2](R2.md) sépare mes preuves des décisions communes de livraison.
+
+## Comment fonctionne l'algorithme
+
+Le moteur réalise une propagation de contraintes unaires sur des domaines de lieux, représentés de manière symbolique. Une variable correspond au triplet `(partie, suspect concerné, instant)`.
+
+Pour chaque variable, il regroupe les présences et les absences par lieu. Chaque fait garde les identifiants des témoignages qui l'affirment. Cette indexation évite qu'une répétition crée plusieurs conflits identiques, tout en conservant ses sources.
+
+Exemple pour Alicia le 24 novembre à 20:00:00 UTC :
+
+| Déclaration ajoutée | Effet | Verdict |
 | --- | --- | --- |
-| BD | À renseigner | À renseigner |
-| Backend | À renseigner | À renseigner |
-| API REST | À renseigner | À renseigner |
-| Frontend | À renseigner | À renseigner |
+| Absente du jardin | Le jardin est exclu ; d'autres lieux restent possibles. | Pas de conflit. |
+| Présente en cuisine | La présence impose la cuisine. | Pas de conflit avec l'absence du jardin. |
+| Présente au salon | La présence impose aussi un lieu différent au même instant. | Conflit entre cuisine et salon, avec leurs références. |
 
-## Vérifications
+Le moteur détecte deux cas : deux présences dans des lieux distincts, ou une présence et une absence au même lieu. Il garde une possibilité « autre lieu » implicite : des absences dans tous les lieux connus ne prouvent donc pas une contradiction.
 
-À compléter uniquement avec les commandes exécutées et les résultats réellement observés.
+Le verdict ne dépend pas de l'ordre des déclarations. Le regroupement des mêmes contraintes et l'intersection des contraintes de présence/absence donnent les mêmes incompatibilités dans les deux sens. Les doublons changent la liste des sources, pas le nombre de faits ou le verdict.
 
-## Usage de l'IA et validation humaine
+Avec `T` occurrences et `K` conflits restitués, le coût attendu est **O(T + K)** en temps et en mémoire, sous les hypothèses usuelles des tables de hachage. `K` peut être quadratique si beaucoup de lieux de présence distincts sont affirmés pour une variable. La fiche explique les structures et les limites ; ce n'est pas une mesure de performance.
 
-Le bilan détaillé de cette contribution se trouve dans [part-ia.json](part-ia.json). Les estimations sont encore absentes. La revue humaine et son auteur doivent être renseignés lorsqu'elles ont réellement eu lieu.
+## Tests et démonstration
 
-## Références de livraison
+Le socle commun et D2 passent **70 tests Java**, sans échec, erreur ou test ignoré. Les cinq suites D2 contiennent 58 tests, dont deux scénarios de cohabitation avec D1 ; les dix tests D1 sont inchangés et deux autres tests vérifient les migrations. Les 120 permutations et les 2 801 séquences sont chacune explorées à l'intérieur d'un test JUnit.
 
-- Issue : à créer ou renseigner
-- Pull request : à créer ou renseigner
-- Commit retenu : à déterminer
-- Limites et prochaine étape : compléter la conception et faire relire la fiche avant le développement
+Les tests couvrent notamment les deux types de conflit, les instants ou suspects différents, la liste vide, les doublons, les données invalides ou insuffisantes, l'isolation des dossiers, les références, le contrôle d'accès, les transactions, la concurrence et la fermeture/réouverture de la base. Une donnée invalide ne devient pas une contradiction métier.
+
+La [mesure JaCoCo](preuves/r2/r2-d2.md) couvre les 37 sources Java D2, y compris configuration et adaptateurs provisoires : **84,97 % des lignes et 74,51 % des branches**. Le moteur seul atteint 95,49 % des lignes. Checkstyle passe sans violation sur ces mêmes fichiers après correction de neuf imports génériques. La couverture frontend et une note de qualité globale ne sont pas mesurées. Le build frontend et l’audit npm passent aussi après mise à jour compatible de Vite vers 6.4.6, avec zéro vulnérabilité signalée.
+
+Commandes et prérequis détaillés : [backend](../../../backend/README.md), [frontend](../../../frontend/README.md).
+
+```powershell
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify
+python scripts/qualite/rapport_r2.py
+```
+
+Le parcours a été vérifié dans le navigateur : Alicia présente en cuisine à 20:00 UTC, puis présente au jardin au même instant ; l'écran affiche deux témoignages et une incompatibilité avec leurs références. Le test utilise une base séparée et ne remplace pas les saisies personnelles.
+
+## Limites et liens avec le groupe
+
+- Les témoignages sont structurés ; il n'y a pas d'analyse automatique d'un texte libre.
+- Ni trajet, ni culpabilité, ni groupe incompatible minimal, ni proposition de correction ne sont calculés ici.
+- Le compte et le référentiel fixes sont des adaptateurs de démonstration, pas le module multijoueur D4.
+- PostgreSQL réel et le runtime Java 21 exact restent à vérifier localement ; les tests locaux utilisent JDK 23.0.2 avec cible Java 21. La CI est configurée sous Java 21.
+- Une absence de contradiction ne garantit ni la vérité des déclarations ni un contrôle complet du jeu.
+- Les identifiants texte/créneaux D1 et les UUID/instants D2 restent distincts. Une correspondance doit être convenue avant une passerelle.
+
+Les fichiers D1 contrôlés sont identiques au socle GitHub ; les dossiers et modules propres D3/D4/D5 ne sont pas modifiés. Les changements de build, de navigation, de migrations et de CI sont communs et doivent être relus comme tels. La [fiche de cohabitation](../../equipe/INTEGRATION_D1_D2.md) précise ces frontières. La licence et la référence de livraison relèvent de l'équipe ; aucun tag n'est déplacé.
+
+## Usage réel de l'IA et validation
+
+J'ai utilisé Codex à partir du périmètre et des étapes transmis dans les échanges : présence/absence, quatre couches, tests et démonstration. Mon pilotage constaté comprend ces demandes, les critères à vérifier et l'exigence de préserver les contributions des autres membres.
+
+L'assistance a été importante : Codex a proposé la conception, généré le moteur, les adaptateurs, l'API, l'écran et les tests, puis aidé au débogage, aux mesures et à la préparation de la PR. Elle ne se limite donc pas à l'automatisation d'un test. Le Wrapper et les bibliothèques proviennent de leurs projets respectifs. Les détails par compétence figurent dans [part-ia.json](part-ia.json), avec les dix axes communs et sans pourcentage artificiel.
+
+Les tests et les manipulations de navigateur sont des vérifications techniques exécutées par l'assistant. Ils ne prouvent pas, à eux seuls, ma compréhension personnelle ni une validation humaine. Aucune relecture par un coéquipier n'est enregistrée pour D2 à ce stade ; elle sera renseignée avec son auteur et sa date lorsqu'elle aura eu lieu.
+
+Pour préparer l'explication, je dois pouvoir refaire l'exemple ci-dessus, distinguer auteur/suspect, montrer pourquoi les deux présences sont incompatibles et expliquer pourquoi deux heures différentes ou des absences seules ne suffisent pas. Les questions de préparation sont dans la fiche F2 ; elles ne sont pas cochées comme un examen déjà réussi.
+
+## Références d'intégration
+
+- Issue de suivi : [#14 — D2/R2 contradictions](https://github.com/salahbekkaripro/MINDCRIME/issues/14).
+- Branche préparée : `codex/d2-r2-contradictions`, fondée sur `main` au commit `c8e934f`.
+- Ancienne contribution : [`7f3b626`](https://github.com/salahbekkaripro/MINDCRIME/commit/7f3b626c2602151cf946986a5e8e99d80b5f3270), conservée sur `yacine_ferdjallah` ; son répertoire de travail est conservé séparément.
+- PR : lien à renseigner après sa création ; elle restera en brouillon tant que la revue humaine n'a pas eu lieu.
+- Commit intégré dans `main` : **non disponible avant fusion effective**. Le commit proposé dans la PR ne sera pas présenté comme déjà intégré.
+- CI : résultat du nouveau SHA à renseigner après exécution GitHub Actions ; les mesures locales ne sont pas présentées comme un succès distant.
