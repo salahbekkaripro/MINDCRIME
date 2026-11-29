@@ -1,6 +1,6 @@
-# Backend métier MINDCRIME — D2
+# Backend métier MINDCRIME — D1 et D2
 
-Ce module fournit le parcours D2 : saisie React/TypeScript → API REST Spring Boot 4.0.8 → cas d'utilisation → moteur Java pur → stockage JDBC. Le profil local `demo` utilise une base H2 sur disque ; un profil PostgreSQL est fourni mais n'a pas été exécuté sur ce poste. Les contrats D2 et les référentiels de démonstration restent à rapprocher du modèle commun D1/D4. Le moteur ne dépend toujours pas de Spring ou du stockage.
+Ce module fournit deux parcours autonomes : génération d'enquête D1 avec stockage JPA et contradictions D2 avec stockage JDBC. Ils partagent le serveur Spring Boot 3.5.0 et les migrations Flyway ; l’authentification et la protection CSRF restent propres aux routes D2, tout en gardant leurs moteurs Java purs et leurs données distinctes. Le profil `demo` utilise H2 sur disque ; le profil PostgreSQL reste à tester réellement. Les identifiants D1, les UUID D2 et leurs temps ne sont pas convertis implicitement. Les choix, sources GitHub et limites sont détaillés dans la [fiche de cohabitation D1/D2](../doc/equipe/INTEGRATION_D1_D2.md).
 
 ## Prérequis et vérification
 
@@ -29,9 +29,9 @@ sh backend/mvnw -f backend/pom.xml verify
 
 Construire le frontend avant le JAR : Maven copie `frontend/dist/` dans les ressources statiques. Puis ouvrir **http://127.0.0.1:8080/** et utiliser le compte local **demo / mindcrime-demo**, déjà indiqué dans l'écran. Le serveur écoute par défaut uniquement sur la boucle locale. Arrêter avec Ctrl+C ; les données restent dans `.data/mindcrime.mv.db`, relativement au dossier depuis lequel le serveur a été lancé. Les commandes ci-dessus supposent la racine du dépôt.
 
-La commande `verify` compile les sources, exécute les tests et produit le JAR serveur avec ses dépendances. Elle échoue si aucun test n'est découvert. Les rapports se trouvent dans `backend/target/surefire-reports/`. Cette configuration ne mesure pas la couverture et ne constitue pas une CI distante. Pour l'ancienne démonstration console, après compilation : `java -cp backend/target/classes fr.miage.mindcrime.infrastructure.demo.DemonstrationContraintes`.
+La commande `verify` compile les sources, exécute les tests et produit le JAR serveur avec ses dépendances. Elle échoue si aucun test n'est découvert. Les rapports se trouvent dans `backend/target/surefire-reports/`. Elle produit désormais les rapports JaCoCo commun et D2 ainsi que le contrôle Checkstyle ciblé D2 ; son succès local ne constitue pas un succès CI distant. Pour l'ancienne démonstration console, après compilation : `java -cp backend/target/classes fr.miage.mindcrime.infrastructure.demo.DemonstrationContraintes`.
 
-L'étape 5 avait exécuté 43 tests. L'étape 6 porte la suite à **56 tests** : 21 moteur, 16 contrats, 6 lecture/analyse, 12 tests HTTP réels et 1 fermeture/réouverture de base sur disque. Les tests HTTP vérifient notamment 201 malgré un conflit, les erreurs de requête, l'auteur non falsifiable, le contrôle CSRF, la visibilité et sa révision, la concurrence et les rollbacks. Les 120 permutations et les 2 801 séquences restent chacune dans un seul test JUnit. Le détail des exécutions et limites figure dans la fiche F2 de D2.
+La vérification de cohabitation du 29 novembre 2026 réussit avec **70 tests** : les 56 tests D2 antérieurs, les 10 tests D1, deux tests de mise à jour des bases existantes et deux tests HTTP de cohabitation. Les tests D2 vérifient notamment 201 malgré un conflit, les erreurs de requête, l'auteur non falsifiable, le contrôle CSRF, la visibilité et sa révision, la concurrence et les rollbacks. Les 120 permutations et les 2 801 séquences restent chacune dans un seul test JUnit. Les résultats historiques et limites figurent dans la fiche F2 ; la fiche de cohabitation décrit les nouveaux tests.
 
 Sur ce poste, la vérification a utilisé le JDK 23.0.2 avec `--release 21`. Le magasin Java ne reconnaissait pas la chaîne de certificats utilisée pour Maven Central ; l'option suivante a permis d'utiliser les certificats Windows pour ce processus, sans désactiver TLS ni modifier le système :
 
@@ -40,6 +40,16 @@ $env:MAVEN_OPTS = '-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.t
 ```
 
 Cette option est propre à Windows et n'est pas nécessaire si votre JDK reconnaît déjà les certificats de votre environnement.
+
+## Mesures R2 et CI de la contribution
+
+`verify` exécute les 70 tests communs, JaCoCo 0.8.13 et Checkstyle Maven 3.6.0 (moteur 9.3). Le rapport complet est dans `backend/target/site/jacoco/index.html` ; le rapport individuel est dans `backend/target/site/jacoco-d2/index.html`. Le manifeste `config/qualite/d2-sources.txt` liste les 37 sources Java D2, y compris les adaptateurs provisoires et la configuration ; seule la classe de démarrage commune est exclue du bilan individuel. Le contrôle Checkstyle porte sur ces mêmes 37 fichiers, pas sur les fichiers des autres membres. Les 14 règles proposées sont dans `backend/config/checkstyle-d2.xml` ; leur réussite n’est pas une note SonarCloud. Aucun seuil collectif de couverture n’est imposé.
+
+Après `clean verify`, lancer `python scripts/qualite/rapport_r2.py`. Le script échoue si la couverture manque, si les périmètres diffèrent, si Checkstyle signale une violation ou si des tests sont en échec/ignorés. Il produit JSON, Markdown et badges datés dans `backend/target/`. Les [preuves locales R2](../doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md) donnent les compteurs et empreintes exacts. Les résultats ne mesurent pas la couverture frontend.
+
+La proposition `.github/workflows/ci.yml` construit les deux pages avec Node 22, lance Maven sous Java 21, ajoute les mesures au résumé et conserve les rapports par commit. Elle ne demande aucun secret Codecov/Sonar et ne publie rien. Le workflow D4 observé sur GitHub utilise un autre socle Gradle ; cette proposition Maven reste à coordonner avant intégration commune. La [CI de la PR D2](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414) a depuis réussi sous Temurin 21 ; son artefact a été contrôlé (70 tests, compteurs JaCoCo identiques, zéro violation Checkstyle). Les preuves R2 conservent son SHA. La PR reste en brouillon et ne constitue pas une intégration des cinq domaines.
+
+Le socle est aligné sur Spring Boot 3.5.0 de `main` pour conserver les fichiers et les tests D1 intacts. H2 2.4.240 et Flyway 11.14.1 restent explicitement fixés afin de préserver le format des anciennes bases D2. Les tests Spring sans URL explicite reçoivent une base mémoire par Surefire et n’ouvrent jamais `.data/mindcrime.mv.db`. Les deux pages séparées isolent les styles sans modifier le CSS de Mohamed.
 
 ## Organisation et limites
 
@@ -60,7 +70,7 @@ Les instantanés sont immuables et les index de calcul locaux. Le port garantit 
 
 Les témoignages conservent partie, auteur, suspect concerné, lieu, instant, nature et visibilité. Les contradictions sont **recalculées**, pour éviter des résultats stockés devenus périmés. Les occurrences identiques sont conservées avec leur provenance ; leur regroupement est réalisé par le moteur.
 
-Flyway utilise le dossier module `db/migration/contraintes/`. La migration locale `V2026112401__d2_temoignages.sql` crée les tables préfixées `d2_` et des clés étrangères composées pour empêcher les références entre parties. Ce numéro et les référentiels provisoires n'ont pas été coordonnés avec les autres membres : les vérifier avant une PR commune. Aucune migration publiée n'a été réécrite.
+Flyway explore récursivement `db/migration/` : la V1 D1 crée ses tables d'enquête et `contraintes/V2026112401__d2_temoignages.sql` crée les tables `d2_` et leurs références composées. Les deux migrations publiées sont conservées à l'identique. Le mode `out-of-order=true` permet d'ajouter la V1 D1 à une ancienne base D2 sans renuméroter son historique ni perdre ses données. Les tests couvrent également une base D1 existante recevant D2. Les prochaines migrations et les référentiels communs restent à coordonner avec l'équipe.
 
 La soumission verrouille la ligne du dossier avec `SELECT ... FOR UPDATE`, contrôle les références, insère et analyse le nouvel ensemble dans une même transaction. Une contradiction ne provoque pas de rollback ; une erreur technique ou la limite dépassée annule l'insertion. Toutes les futures voies d'écriture communes devront respecter ce verrou pour conserver la garantie sous concurrence.
 
@@ -70,6 +80,9 @@ Pour PostgreSQL, fournir les variables `MINDCRIME_DB_URL` (URL JDBC), `MINDCRIME
 
 | Opération | Réponse |
 | --- | --- |
+| `POST /api/v1/parties` | Partie D1 créée, identifiant texte |
+| `POST /api/v1/parties/{partieId}/enquetes` | Enquête D1 générée à partir de `seed` et `nombreSuspects`, sans données cachées |
+| `GET /api/v1/parties/{partieId}/enquetes/{enqueteId}` | Enquête D1 visible conservée en base |
 | `GET /api/v1/session` | Identité du compte local, dossier de démonstration et jeton CSRF |
 | `GET /api/v1/parties/{id}/referentiel` | Suspects, lieux et référence temporelle accessibles |
 | `GET /api/v1/parties/{id}/temoignages` | Objet contenant `revision` et `declarations` |
@@ -77,7 +90,7 @@ Pour PostgreSQL, fournir les variables `MINDCRIME_DB_URL` (URL JDBC), `MINDCRIME
 | `GET /api/v1/parties/{id}/contradictions` | Analyse calculée par Java, faits et sources des conflits |
 | `POST /api/v1/parties/{id}/temoignages` | 201, `Location` consultable, déclaration créée et analyse, même en cas de contradiction |
 
-Corps POST : `suspectConcerneId`, `lieuId`, `instant` complet UTC à la seconde, `nature` PRESENCE/ABSENCE. L'auteur est fourni par le contexte serveur. Les champs inconnus, notamment `auteurId` ou `visibilite`, sont rejetés. Les nouvelles déclarations sont publiques dans ce périmètre ; l'API n'offre pas d'édition des droits.
+Les routes D2 utilisent des UUID ; les routes D1 utilisent les identifiants texte du générateur. Corps POST D2 : `suspectConcerneId`, `lieuId`, `instant` complet UTC à la seconde, `nature` PRESENCE/ABSENCE. L'auteur est fourni par le contexte serveur. Les champs inconnus, notamment `auteurId` ou `visibilite`, sont rejetés. Les nouvelles déclarations sont publiques dans ce périmètre ; l'API n'offre pas d'édition des droits. Les gestionnaires d'erreurs sont limités à leur contrôleur : la validation D1 reste en 400, les données D2 manquantes restent en 422.
 
 Authentification HTTP Basic pour l'adaptateur local, jeton anti-CSRF transmis dans `X-XSRF-TOKEN` et cookie associé. Les identifiants restent en mémoire de l'interface ; aucune identité n'est acceptée d'un simple en-tête UUID. La stratégie stateless garde le jeton entre les requêtes Basic successives, tout en validant le jeton à chaque écriture. Les erreurs sont en `application/problem+json` : 400 pour un corps illisible ou des valeurs/champs inconnus, 422 pour données manquantes, précision temporelle invalide ou limite dépassée, 401 sans authentification, 403 sans jeton CSRF valide, 404 pour ressource absente ou non accessible, 503 pour indisponibilité SQL. Aucun détail SQL n'est retourné.
 
@@ -85,7 +98,7 @@ Authentification HTTP Basic pour l'adaptateur local, jeton anti-CSRF transmis da
 
 Sur une base de démonstration initialement vide (les saisies déjà réalisées sont conservées au redémarrage) :
 
-1. Ouvrir le dossier avec le compte de démonstration.
+1. Choisir « Témoignages · D2 » et ouvrir le dossier avec le compte de démonstration.
 2. Sélectionner Alicia Morel, Présence, Cuisine, le 24 novembre 2026 à 20:00:00 UTC ; enregistrer.
 3. Conserver le suspect et l'instant, sélectionner Jardin, puis enregistrer.
 4. Observer deux témoignages et une incompatibilité, avec les lieux et les références des déclarations.
@@ -93,6 +106,8 @@ Sur une base de démonstration initialement vide (les saisies déjà réalisées
 
 Le frontend consomme les résultats Java ; il ne calcule pas les contradictions. Il compare les révisions des lectures pour éviter d'afficher une liste et une analyse de versions différentes. L'auteur et le suspect concerné sont affichés séparément. Les référentiels sont des données fictives fixes, pas le générateur D1 ou les comportements D4.
 
+Pour D1, choisir « Génération · D1 », générer une enquête avec la graine et le nombre de suspects proposés. Le bouton de consultation relit l'enquête sauvegardée. Aucune saisie D2 n'est nécessaire. Les fichiers frontend et API D1 sont identiques à GitHub, avec leur accès public local existant. D2 conserve Basic/CSRF sur ses propres routes. Les positions secrètes et le coupable ne sont pas retournés à l’interface.
+
 Références techniques consultées : [modules Spring Boot 4](https://docs.spring.io/spring-boot/4.0/reference/using/build-systems.html), [protection CSRF](https://docs.spring.io/spring-security/reference/7.0/servlet/exploits/csrf.html).
 
-Le build minimal est ajouté parce qu'aucun backend n'était présent sur la branche de départ. Il est destiné à être rapproché du socle commun, sans importer le travail métier des autres domaines. Le Wrapper et son JAR proviennent de la distribution Apache officielle `org.apache.maven.wrapper:maven-wrapper-distribution:3.3.4:bin`. Le script Windows est adapté pour rechercher `.mvn` à partir de son propre dossier, comme le script POSIX, afin de fonctionner depuis la racine du dépôt. Le code D2 et les tests sont générés avec Codex à la demande de Yacine ; la traçabilité détaillée est dans sa fiche F2.
+Le build minimal D2 initial est maintenant rapproché du parcours D1 repris de GitHub, sans modifier leurs moteurs. Le Wrapper et son JAR proviennent de la distribution Apache officielle `org.apache.maven.wrapper:maven-wrapper-distribution:3.3.4:bin`. Le script Windows recherche `.mvn` à partir de son propre dossier pour fonctionner depuis la racine du dépôt. Le code D2 et les tests ont été générés avec Codex à la demande de Yacine ; la fiche F2 et la fiche de cohabitation décrivent cette assistance. Les sources D1 restent attribuées à Mohamed.

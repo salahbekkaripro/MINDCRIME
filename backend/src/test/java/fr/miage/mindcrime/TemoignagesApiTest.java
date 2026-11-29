@@ -10,8 +10,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import java.net.CookieManager;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -61,7 +61,9 @@ class TemoignagesApiTest {
                 + "\",\"instant\":\"2026-11-24T20:00:00Z\",\"nature\":\"PRESENCE\"}";
     }
     private int nombre() { return jdbc.queryForObject("SELECT COUNT(*) FROM d2_temoignage", Integer.class); }
-    private JsonNode arbre(HttpResponse<String> reponse) { return json.readTree(reponse.body()); }
+    private JsonNode arbre(HttpResponse<String> reponse) throws com.fasterxml.jackson.core.JsonProcessingException {
+        return json.readTree(reponse.body());
+    }
 
     @Test void deuxSoumissionsSontConserveesEtLeConflitEstUnSucces201() throws Exception {
         var premiere = post(BASE + "/temoignages", corps(5));
@@ -178,5 +180,33 @@ class TemoignagesApiTest {
                 INSERT INTO d2_temoignage(id,partie_id,auteur_id,suspect_id,lieu_id,instant,nature,visibilite)
                 VALUES (?,?,?,?,?,TIMESTAMP WITH TIME ZONE '2026-11-24 20:00:00+00','PRESENCE',?)
                 """, id, PARTIE, auteur, new UUID(0, 4), new UUID(0, lieu), visibilite);
+    }
+
+    @Test void generationD1EtContradictionsD2FonctionnentSurLeMemeServeur() throws Exception {
+        var creation = post("/api/v1/parties", "{}");
+        assertEquals(201, creation.statusCode(), creation.body());
+        var partieD1 = arbre(creation).get("partieId").asText();
+        var generation = post("/api/v1/parties/" + partieD1 + "/enquetes", "{\"seed\":42,\"nombreSuspects\":5}");
+        assertEquals(201, generation.statusCode(), generation.body());
+        assertEquals("COUPABLE_UNIQUE", arbre(generation).get("statutUnicite").asText());
+        assertFalse(generation.body().contains("coupable"));
+        assertFalse(generation.body().contains("veriteTerrain"));
+        var urlD1 = "/api/v1/parties/" + partieD1 + "/enquetes/" + arbre(generation).get("id").asText();
+        var avant = arbre(get(urlD1));
+
+        assertEquals(201, post(BASE + "/temoignages", corps(5)).statusCode());
+        var contradiction = post(BASE + "/temoignages", corps(6));
+        assertEquals(201, contradiction.statusCode());
+        assertEquals("CONTRADICTION", arbre(contradiction).at("/analyse/verdict").asText());
+        assertEquals(avant, arbre(get(urlD1)));
+    }
+
+    @Test void lesGestionnairesDErreurRespectentLesDeuxContrats() throws Exception {
+        var creation = post("/api/v1/parties", "{}");
+        assertEquals(201, creation.statusCode(), creation.body());
+        var partieD1 = arbre(creation).get("partieId").asText();
+        var invalideD1 = post("/api/v1/parties/" + partieD1 + "/enquetes", "{\"seed\":42,\"nombreSuspects\":2}");
+        assertEquals(400, invalideD1.statusCode(), invalideD1.body());
+        assertEquals(422, post(BASE + "/temoignages", "{}").statusCode());
     }
 }

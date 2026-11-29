@@ -1,6 +1,11 @@
 package fr.miage.mindcrime.api.dto;
 
-import fr.miage.mindcrime.moteur.contraintes.*;
+import fr.miage.mindcrime.moteur.contraintes.CompletudeAnalyse;
+import fr.miage.mindcrime.moteur.contraintes.DeclarationNonExploitable;
+import fr.miage.mindcrime.moteur.contraintes.MotifConflit;
+import fr.miage.mindcrime.moteur.contraintes.NatureDeclaration;
+import fr.miage.mindcrime.moteur.contraintes.ResultatAnalyse;
+import fr.miage.mindcrime.moteur.contraintes.VerdictAnalyse;
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;

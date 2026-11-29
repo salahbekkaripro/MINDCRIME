@@ -53,11 +53,11 @@ backend/src/main/java/fr/miage/mindcrime/
 │   ├── agents/                  D4
 │   └── deduction/               D5
 └── infrastructure/              persistance et configuration Spring
-frontend/                        écran React/TypeScript D2 ; autres parcours à intégrer
+frontend/                        écrans React/TypeScript D1 et D2 ; autres parcours à intégrer
 doc/                             conception, dossier et suivi des livraisons
 ```
 
-Ce découpage est une cible : vérifier quels répertoires existent réellement. **Partie** est l'entité pivot. D2 fournit la cohérence logique, D3 la faisabilité temporelle et D5 la recherche et les explications ; les cas d'utilisation coordonnent leurs échanges. D1 utilise cette vérification commune pour ses enquêtes. D4 porte les règles de parties et d'agents.
+Ce découpage est une cible : vérifier quels répertoires existent réellement. **Partie** est l'entité pivot visée. D2 fournit la cohérence logique, D3 la faisabilité temporelle et D5 la recherche et les explications ; les cas d'utilisation pourront coordonner leurs échanges par des contrats explicites. Les premières features restent démontrables de façon autonome : D1 dispose de son contrôle d'unicité et D2 de ses déclarations, sans dépendre des résultats des autres modules. D4 porte les règles de parties et d'agents.
 
 REST est prévu sous `/api/v1`, avec OpenAPI et erreurs `problem+json`. WebSocket complète les notifications ; le frontend ne doit contenir aucun algorithme métier. PostgreSQL, JPA, Flyway et les outils qualité sont prévus, mais ne doivent pas être présentés comme opérationnels sans inspection.
 
@@ -67,7 +67,9 @@ REST est prévu sous `/api/v1`, avec OpenAPI et erreurs `problem+json`. WebSocke
 - Le dossier R1 historique est [doc/equipe/dossier.md](doc/equipe/dossier.md), compilé en [doc/equipe/dossier.pdf](doc/equipe/dossier.pdf), de quatre pages A4. Les contributions courantes sont séparées dans `doc/membres/` et seront assemblées sous `doc/releases/<version>/` après intégration.
 - Un **socle backend non web** est préparé sur la branche D5 : Java 21, Spring Boot 4.0.8, Maven Wrapper 3.3.4 utilisant Maven 3.9.11. Il compile, produit un JAR et initialise le contexte Spring ; il ne fournit pas encore de serveur REST ou de partie jouable.
 - Les sources fournissent désormais le parcours D2 : moteur de contradictions Java pur, cas d'utilisation, stockage JDBC, migrations Flyway, API REST Spring Boot et écran React/TypeScript. Le profil local utilise H2 sur disque ; PostgreSQL reste un profil à tester réellement. Le compte et les référentiels de démonstration sont des adaptateurs provisoires, pas le travail de D1 ou D4. La cible Java reste 21 ; les types et le numéro de migration D2 ne sont pas des contrats communs approuvés. Voir `backend/README.md` et la fiche F2 de D2 pour les commandes, résultats vérifiés et limites.
+- Les sources D1 de `main` sont rapprochées de D2 : génération, persistance JPA, API et écran dans le même serveur et la même interface. Le socle actuel est aligné sur Boot 3.5 de `main`, avec React 19 commun, pour garder les fichiers et tests D1 strictement identiques à GitHub. Les pages sont séparées et la sécurité D2 est limitée à ses routes. Les deux SQL publiés sont inchangés ; Flyway recherche la racine des migrations et accepte la V1 D1 hors ordre sur une ancienne base D2. Les 70 tests de cohabitation et les frontières identifiants/temps sont décrits dans [INTEGRATION_D1_D2.md](doc/equipe/INTEGRATION_D1_D2.md). Aucune passerelle entre enquête D1 et dossier D2 ni intégration des cinq domaines n'est déclarée réalisée. Vérifier Git pour savoir si ces adaptations sont locales ou publiées.
 - La fiche D5-A, lorsqu'elle est présente sur une branche de travail, appartient à `doc/membres/D5-salah-eddine-bekkari/features/`. Sa revue par un autre membre ne doit pas être déclarée effectuée sans preuve. Les fiches des autres domaines appartiennent aux dossiers de leurs membres.
+- La préparation R2 D2 ajoute JaCoCo, Checkstyle ciblé sur 37 sources D2 et une proposition de workflow Maven sous Java 21. Les mesures locales et les points encore collectifs sont dans [le bilan D2](doc/membres/D2-yacine-ferdjallah/R2.md). Le workflow Gradle observé sur une branche D4 ne valide pas cette copie ; ne pas annoncer un succès distant sans exécution du commit correspondant.
 - Les ajouts présents dans un répertoire de travail ne sont pas nécessairement commités, publiés ou disponibles sur les branches des autres membres. Toujours vérifier.
 
 Les réglages GitHub et invitations peuvent évoluer indépendamment du code. Ils ne se déduisent pas de ce fichier : ne pas affirmer leur état sans vérification si la tâche porte dessus.

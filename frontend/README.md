@@ -1,6 +1,8 @@
-# Interface D2 — témoignages
+# Interface MINDCRIME — génération et témoignages
 
-Interface React 19 / TypeScript / Vite. Elle permet de sélectionner le suspect concerné, la présence ou l'absence, le lieu et l'instant, puis d'afficher l'analyse calculée par Java et ses déclarations sources. Elle ne contient aucun solveur de contraintes.
+Interface React 19 / TypeScript / Vite, avec navigation entre deux parcours autonomes. « Témoignages · D2 » conserve la saisie du suspect concerné, de la présence ou l'absence, du lieu et de l'instant, puis l'affichage de l'analyse Java et de ses sources. « Génération · D1 » reprend l'écran de Mohamed : génération à partir d'une graine et d'un nombre de suspects, puis consultation de l'enquête sauvegardée. Aucun algorithme métier n'est exécuté dans l'interface.
+
+Les deux pages sont construites séparément : `/` pour D2, `/generation.html` pour D1. Le composant, le client API, les types et le CSS D1 sont repris à l’identique de GitHub ; leur page ne charge pas les styles D2. Le client D2 conserve l’authentification Basic et le jeton CSRF. Le fichier `.env` ne contient qu’une URL publique vide pour utiliser le proxy ou la même origine, sans modifier le client D1. Les données restent distinctes ; aucune correspondance entre identifiants ou références temporelles n’est inventée. Voir la [fiche de cohabitation](../doc/equipe/INTEGRATION_D1_D2.md). Le changement de page réinitialise son état en mémoire ; les données sauvegardées restent en base.
 
 ## Développement local
 

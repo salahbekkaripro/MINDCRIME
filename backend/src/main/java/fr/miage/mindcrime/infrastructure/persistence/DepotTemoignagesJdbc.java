@@ -1,8 +1,14 @@
 package fr.miage.mindcrime.infrastructure.persistence;
 
 import fr.miage.mindcrime.application.alibi.ContexteInaccessible;
-import fr.miage.mindcrime.application.port.*;
-import fr.miage.mindcrime.moteur.contraintes.*;
+import fr.miage.mindcrime.application.port.PortDeclarations;
+import fr.miage.mindcrime.application.port.PortDossierTemoignages;
+import fr.miage.mindcrime.application.port.ReferenceDossier;
+import fr.miage.mindcrime.application.port.ReferentielDossier;
+import fr.miage.mindcrime.moteur.contraintes.Declaration;
+import fr.miage.mindcrime.moteur.contraintes.ErreurContratAnalyse;
+import fr.miage.mindcrime.moteur.contraintes.InstantaneDeclarations;
+import fr.miage.mindcrime.moteur.contraintes.NatureDeclaration;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
 import java.nio.charset.StandardCharsets;

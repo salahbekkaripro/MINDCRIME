@@ -1,6 +1,8 @@
 package fr.miage.mindcrime.infrastructure.configuration;
 
-import fr.miage.mindcrime.application.alibi.*;
+import fr.miage.mindcrime.application.alibi.AnalyserTemoignages;
+import fr.miage.mindcrime.application.alibi.ConsulterTemoignages;
+import fr.miage.mindcrime.application.alibi.SoumettreTemoignage;
 import fr.miage.mindcrime.application.port.PortDossierTemoignages;
 import fr.miage.mindcrime.application.port.IdentiteLecteur;
 import fr.miage.mindcrime.infrastructure.persistence.DepotTemoignagesJdbc;

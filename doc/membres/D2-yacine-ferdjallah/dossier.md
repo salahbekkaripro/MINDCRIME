@@ -1,72 +1,90 @@
-# Contribution D2 — Yacine FERDJALLAH
+# D2 — Yacine Ferdjallah : contradictions de témoignages
 
-- Compte GitHub : [yaciiine78](https://github.com/yaciiine78)
-- Domaine : Satisfaction et propagation de contraintes
-- Version en préparation : v0.1.0
-- Statut : parcours local complet de saisie et détection : moteur Java pur, persistance JDBC/H2, migration Flyway, API REST et interface React/TypeScript. 56 tests réussis, parcours Edge et redémarrage vérifiés. PostgreSQL et intégration commune restent à valider.
+Version préparée : v0.1.0 / rendu R2. Compte : [yaciiine78](https://github.com/yaciiine78).
 
-## Feature portée
+## Mon objectif pour cette version
 
-Détecter les contradictions de présence et d'absence à un instant précis. Le périmètre, les cas attendus et les limites sont décrits dans la [fiche F2](features/v0.1.0-F2-contradictions.md), préparée à partir du [modèle commun](../../modeles/feature.md).
+Ma contribution porte sur une question précise : deux témoignages accessibles peuvent-ils être vrais en même temps ? Le joueur renseigne une présence ou une absence, puis l'application affiche les incompatibilités et les déclarations concernées. Un conflit ne permet pas de désigner un menteur ou un coupable.
 
-Le contrôle cible deux conflits : la présence d'un même suspect dans deux lieux distincts au même instant, et sa présence et son absence simultanées au même lieu. Les données manquantes ne prouvent pas une contradiction. Les déplacements relèvent de D3 ; les groupes minimaux incompatibles et les corrections restent prévus pour les versions suivantes.
+Pour garder un périmètre démontrable, je me limite au même suspect et au même instant. Je ne vérifie pas encore les déplacements entre deux heures. Je distingue l'auteur d'un témoignage du suspect dont il parle : Camille peut déclarer qu'Alicia était en cuisine.
 
-## Conception et algorithme
+## Ce qui est réalisé
 
-La fiche propose une propagation de contraintes unaires sur des domaines de lieux représentés symboliquement. L'indexation regroupe les faits identiques, conserve leurs sources et restitue les conflits directs sans multiplication par les doublons. Une possibilité AUTRE_LIEU évite de considérer les lieux connus comme exhaustifs. Le coût attendu est O(T + K) en temps et mémoire, pour T occurrences et K conflits, qui peuvent être quadratiques ; les hypothèses sont détaillées dans la fiche.
+| Couche | Réalisation D2 |
+| --- | --- |
+| BD | Témoignages rattachés à un dossier, un auteur, un suspect, un lieu, un instant et une visibilité ; migration Flyway ; clés étrangères composées ; H2 sur disque pour la démonstration. |
+| Backend | Moteur de contraintes en Java pur, objets immuables, cas d'utilisation, ports et adaptateur JDBC transactionnel. |
+| API REST | Soumission, lecture des déclarations accessibles et analyse sous `/api/v1`. Une contradiction reste une analyse réussie : l'enregistrement retourne 201. |
+| Frontend | Formulaire présence/absence, affichage du verdict, des lieux et des références. Le navigateur ne refait pas le calcul Java. |
 
-L'étape 3 précise les structures des domaines, le pseudo-code de référence, l'application successive des contraintes et la justification par l'associativité, la commutativité et l'idempotence de l'intersection. L'étape 4 les implémente dans `AnalyseurContraintesUnaires` et `DomainePresence`. Les sources sont conservées sans promettre un groupe incompatible minimal. Les complexités sont des analyses théoriques, pas des mesures de performance.
+Les contradictions sont recalculées à partir des témoignages conservés. Cela évite de stocker un résultat devenu faux après une nouvelle déclaration. Une erreur technique annule l'insertion ; un conflit métier ne l'annule pas.
 
-Les contrats proposés précisent les identifiants, l'auteur distinct du suspect concerné, les instants, les résultats, la complétude, les erreurs et les frontières de visibilité. Les impacts BD/backend/API/frontend et les tests sont décrits. Aucun accord des autres domaines n'est déclaré obtenu.
+Les contrats et détails de conception sont dans la [fiche F2](features/v0.1.0-F2-contradictions.md). Le [bilan R2](R2.md) sépare mes preuves des décisions communes de livraison.
 
-## Réalisation dans les quatre couches
+## Comment fonctionne l'algorithme
 
-| Couche | Travail réalisé | Fichiers ou contrats |
+Le moteur réalise une propagation de contraintes unaires sur des domaines de lieux, représentés de manière symbolique. Une variable correspond au triplet `(partie, suspect concerné, instant)`.
+
+Pour chaque variable, il regroupe les présences et les absences par lieu. Chaque fait garde les identifiants des témoignages qui l'affirment. Cette indexation évite qu'une répétition crée plusieurs conflits identiques, tout en conservant ses sources.
+
+Exemple pour Alicia le 24 novembre à 20:00:00 UTC :
+
+| Déclaration ajoutée | Effet | Verdict |
 | --- | --- | --- |
-| BD | H2 sur disque, migration Flyway D2, références composées, verrou de partie et rollback ; profil PostgreSQL non testé | `db/migration/contraintes/`, `infrastructure/persistence/DepotTemoignagesJdbc` |
-| Backend | Moteur, contrats provisoires immuables, ports, consultation, soumission et analyse | `moteur/contraintes/`, `application/alibi/`, `application/port/` |
-| API REST | Soumission, liste, déclaration accessible, référentiel et analyse ; erreurs problem+json, compte local et CSRF | `api/rest/`, `api/dto/`, configuration Spring |
-| Frontend | Saisie, verdict Java, déclarations sources et erreurs ; aucun solveur dans le navigateur | `frontend/src/` |
+| Absente du jardin | Le jardin est exclu ; d'autres lieux restent possibles. | Pas de conflit. |
+| Présente en cuisine | La présence impose la cuisine. | Pas de conflit avec l'absence du jardin. |
+| Présente au salon | La présence impose aussi un lieu différent au même instant. | Conflit entre cuisine et salon, avec leurs références. |
 
-Les instructions d'exécution sont dans le [README backend](../../../backend/README.md) et le [README frontend](../../../frontend/README.md). Le build initial est complété par Spring Boot 4.0.8, JDBC, Flyway et le frontend embarqué. Le rapprochement avec le travail commun reste à faire, sans prétendre que les référentiels et le numéro de migration proposés ont déjà été approuvés. Les contradictions sont recalculées à partir des témoignages conservés ; aucune table de résultats périmés n'est entretenue.
+Le moteur détecte deux cas : deux présences dans des lieux distincts, ou une présence et une absence au même lieu. Il garde une possibilité « autre lieu » implicite : des absences dans tous les lieux connus ne prouvent donc pas une contradiction.
 
-## Vérifications — historique des étapes
+Le verdict ne dépend pas de l'ordre des déclarations. Le regroupement des mêmes contraintes et l'intersection des contraintes de présence/absence donnent les mêmes incompatibilités dans les deux sens. Les doublons changent la liste des sources, pas le nombre de faits ou le verdict.
 
-Le 24 novembre 2026, après sélection du JDK 23.0.2 dans le processus de commande, `.\backend\mvnw.cmd -f backend/pom.xml verify` réussit : **32 tests, zéro échec, zéro erreur, aucun ignoré**, JAR produit. Le compilateur utilise `--release 21` ; le format des classes Java 21 (65) est confirmé. Aucun JDK 21 n'a été identifié parmi les installations inspectées et l'exécution sur ce runtime précis n'a pas été vérifiée.
+Avec `T` occurrences et `K` conflits restitués, le coût attendu est **O(T + K)** en temps et en mémoire, sous les hypothèses usuelles des tables de hachage. `K` peut être quadratique si beaucoup de lieux de présence distincts sont affirmés pour une variable. La fiche explique les structures et les limites ; ce n'est pas une mesure de performance.
 
-Les tests comprennent C01 à C10, provenance et doublons, erreurs d'identité/partie, données incomplètes, immutabilité, réutilisation du moteur, orchestration et isolation des ensembles visibles préparés. Un test Java compare 2 801 séquences à une intersection de domaines explicites et à un oracle par paires ; il prolonge l'expérience Python de conception des étapes précédentes.
+## Tests et démonstration
 
-La démonstration `java -jar backend/target/mindcrime-backend-0.1.0-SNAPSHOT.jar`, lancée avec le JDK 23, produit le verdict attendu puis un seul conflit pour deux présences incompatibles avec une répétition, et restitue les trois sources. `jdeps --print-module-deps` ne signale que `java.base`. Il s'agit d'une démonstration console, sans API ni frontend.
+Le socle commun et D2 passent **70 tests Java**, sans échec, erreur ou test ignoré. Les cinq suites D2 contiennent 58 tests, dont deux scénarios de cohabitation avec D1 ; les dix tests D1 sont inchangés et deux autres tests vérifient les migrations. Les 120 permutations et les 2 801 séquences sont chacune explorées à l'intérieur d'un test JUnit.
 
-Le premier lancement a révélé un chemin de base incorrect dans le Wrapper Windows ; le script a été adapté pour fonctionner depuis la racine. Le téléchargement Maven a ensuite rencontré un certificat non reconnu par le magasin Java ; l'option de processus `-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE` a permis d'utiliser les certificats Windows sans désactiver TLS ni modifier le Java système. Voir le README backend.
+Les tests couvrent notamment les deux types de conflit, les instants ou suspects différents, la liste vide, les doublons, les données invalides ou insuffisantes, l'isolation des dossiers, les références, le contrôle d'accès, les transactions, la concurrence et la fermeture/réouverture de la base. Une donnée invalide ne devient pas une contradiction métier.
 
-Contrôles documentaires : `git diff --check`, liens relatifs et JSON individuel à dix axes. Aucun PDF collectif ou dossier de release régénéré. Aucun taux de couverture, résultat qualité distant ou exécution de CI n'est annoncé.
+La [mesure JaCoCo](preuves/r2/r2-d2.md) couvre les 37 sources Java D2, y compris configuration et adaptateurs provisoires : **84,97 % des lignes et 74,51 % des branches**. Le moteur seul atteint 95,49 % des lignes. Checkstyle passe sans violation sur ces mêmes fichiers après correction de neuf imports génériques. La couverture frontend et une note de qualité globale ne sont pas mesurées. Le build frontend et l’audit npm passent aussi après mise à jour compatible de Vite vers 6.4.6, avec zéro vulnérabilité signalée.
 
-À l'étape 5, nouvelle exécution de `.\backend\mvnw.cmd -B -ntp -f backend/pom.xml verify` après renforcement des tests : **43 tests, zéro échec, zéro erreur, aucun ignoré ; BUILD SUCCESS** (21 moteur, 16 contrats, 6 application). Les sept champs obligatoires manquants sont testés individuellement ; les motifs et sources de chaque famille de conflit sont vérifiés exactement ; les 120 permutations d'un jeu de cinq déclarations conservent les résultats. Les 2 801 séquences comparées à des domaines explicites et à un oracle sont toujours vérifiées dans un test JUnit distinct. La matrice complète des exigences et les limites figurent dans la fiche F2. Aucun code de production modifié à cette étape.
+Commandes et prérequis détaillés : [backend](../../../backend/README.md), [frontend](../../../frontend/README.md).
 
-Java et `JAVA_HOME` ont été contrôlés de nouveau : Java 8 par défaut, vérification avec JDK 23.0.2 et cible de compilation Java 21. Une tentative de récupération du JDK 21 auprès d'Adoptium a échoué sur HTTP 403 ; aucun runtime 21 exact n'a donc été testé ni installé. Les rapports Surefire sont générés sous `backend/target/`, ignoré par Git.
+```powershell
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify
+python scripts/qualite/rapport_r2.py
+```
 
-À l'étape 6, `npm.cmd run build` réussit, puis `.\backend\mvnw.cmd -B -ntp -f backend/pom.xml verify` réussit avec **56 tests, zéro échec, zéro erreur, aucun ignoré** : les 43 tests précédents, 12 tests HTTP et 1 test de fermeture/réouverture de base sur disque. Les vérifications comprennent les erreurs REST, la conservation des contradictions avec 201, la confidentialité de la liste et du verdict jusque dans la révision visible, la consultation de la ressource créée, la concurrence et les rollbacks. Le moteur reste indépendant de Spring.
+Le parcours a été vérifié dans le navigateur : Alicia présente en cuisine à 20:00 UTC, puis présente au jardin au même instant ; l'écran affiche deux témoignages et une incompatibilité avec leurs références. Le test utilise une base séparée et ne remplace pas les saisies personnelles.
 
-Le parcours est réellement exécuté dans Edge : Alicia Morel est déclarée présente en cuisine puis au jardin à 20:00:00 UTC le 24 novembre 2026. L'écran affiche deux témoignages et une incompatibilité, les lieux et leurs références. Après arrêt et redémarrage du serveur, les lectures HTTP confirment les mêmes données et la même révision. Les deux saisies restent dans `.data/`, ignoré par Git. Les détails et limites sont consignés dans la fiche F2.
+## Limites et liens avec le groupe
 
-PostgreSQL n'est pas présent parmi les outils identifiés et Docker n'a pas été trouvé ; le profil PostgreSQL est fourni sans prétendre être testé. La migration D2 locale `V2026112401` reste à coordonner avant intégration. Le compte et les référentiels fixes sont des adaptateurs provisoires, pas des fonctionnalités D1/D4. La vérification a utilisé le JDK 23.0.2 ciblant Java 21 et Node 22.13.1. Aucun test mobile automatisé, taux de couverture, publication ou CI distante n'est annoncé.
+- Les témoignages sont structurés ; il n'y a pas d'analyse automatique d'un texte libre.
+- Ni trajet, ni culpabilité, ni groupe incompatible minimal, ni proposition de correction ne sont calculés ici.
+- Le compte et le référentiel fixes sont des adaptateurs de démonstration, pas le module multijoueur D4.
+- PostgreSQL réel reste à tester. Les tests locaux utilisent JDK 23.0.2 avec cible Java 21 ; la CI a aussi réussi sous Temurin 21.
+- Une absence de contradiction ne garantit ni la vérité des déclarations ni un contrôle complet du jeu.
+- Les identifiants texte/créneaux D1 et les UUID/instants D2 restent distincts. Une correspondance doit être convenue avant une passerelle.
 
-## Usage de l'IA et validation humaine
+Les fichiers D1 contrôlés sont identiques au socle GitHub ; les dossiers et modules propres D3/D4/D5 ne sont pas modifiés. Les changements de build, de navigation, de migrations et de CI sont communs et doivent être relus comme tels. La [fiche de cohabitation](../../equipe/INTEGRATION_D1_D2.md) précise ces frontières. La licence et la référence de livraison relèvent de l'équipe ; aucun tag n'est déplacé.
 
-Le bilan détaillé de cette contribution se trouve dans [part-ia.json](part-ia.json). Le 24 novembre 2026, Codex a formalisé le périmètre à partir des situations fournies par Yacine, puis rédigé la proposition de conception et effectué une revue technique à sa demande. Cette revue du même assistant n'est pas une revue indépendante ni une relecture humaine par un coéquipier. Les pourcentages restent non renseignés ; les accords d'équipe et la revue humaine restent à renseigner lorsqu'ils auront réellement eu lieu.
+## Usage de l'IA et validation
 
-Apports constatés de Yacine : cadrage de la demande sur sa partie D2, périmètre et cas retenus dans les échanges, pilotage des étapes et demande d'explications sur le fonctionnement et les limites. Assistance déléguée à Codex : rédaction et structuration des documents, propositions techniques, pseudo-code et contrôles automatiques. Les propositions et explications algorithmiques générées restent attribuées à l'assistant ; aucune contribution manuelle ou validation humaine supplémentaire n'est inventée.
+J'ai utilisé Codex dans un cadre défini : périmètre présence/absence, moteur Java pur, séparation des quatre couches, critères de test et préservation des contributions des autres membres. Mes demandes ont guidé les étapes et les vérifications attendues.
 
-Pour l'étape 4, Yacine a demandé la réalisation du backend métier indépendant et des adaptateurs provisoires. Codex a généré les sources Java, les tests et la démonstration, mis en place le build, repris le Wrapper Apache officiel et corrigé son lancement Windows, puis exécuté le build et les vérifications rapportés. L'usage est tracé sans attribuer cette génération à une saisie manuelle de Yacine.
+Codex a apporté des propositions de conception et généré des sources et des tests D2, puis participé au débogage, à l'automatisation des vérifications et à la rédaction. Les tests automatisés, les rapports JaCoCo/Checkstyle et les essais dans le navigateur ont permis de contrôler les résultats obtenus. Le moteur livré est déterministe et fonctionne sans appel à une IA.
 
-Pour l'étape 5, Codex a complété les tests à partir de la liste d'exigences transmise par Yacine, exécuté la suite et documenté les résultats réels et les limites d'environnement. Aucun accord ou travail manuel supplémentaire d'un coéquipier n'est présumé.
+Les dix axes de [part-ia.json](part-ia.json) détaillent cet usage. La compréhension personnelle se prépare en déroulant l'exemple, en distinguant auteur et suspect, en justifiant les règles et en relançant les tests. La revue d'un coéquipier sera consignée avec sa date et ses observations lorsqu'elle aura réellement eu lieu ; elle reste à renseigner à ce stade.
 
-Pour l'étape 6, Yacine a demandé le parcours persistant de bout en bout. Codex a généré le SQL, l'adaptateur JDBC, l'API, le compte local provisoire, l'interface et les tests supplémentaires, corrigé les problèmes révélés par les tests et vérifié les builds, les saisies dans Edge et le redémarrage. Les fonctionnalités ne sont pas présentées comme une saisie manuelle de Yacine ou comme une intégration approuvée par les autres membres.
+## Références d'intégration
 
-## Références de livraison
-
-- Issue : à créer ou renseigner
-- Pull request : à créer ou renseigner
-- Commit de contribution : `feat(d2): ajouter le parcours de contradictions de temoignages` ; hash communiqué après création. Le commit de release commun reste à convenir avec l'équipe.
-- Limites et prochaine étape : revue et intégration des référentiels/participants D1/D4, temps D3, résultats D5, numéro de migration et verrou de partie ; vérification sur PostgreSQL réel ; contribution aux exigences communes README/badges/CI. Le compte local ne constitue pas une gestion des participants multijoueurs. Contrats communs encore proposés et revue humaine non effectuée ; Yacine a demandé la vérification technique par Codex. Contribution préparée pour un commit local sur `yacine_ferdjallah` à sa demande ; aucun push ni changement du tag v0.1.0.
+- Issue de suivi : [#14 — D2/R2 contradictions](https://github.com/salahbekkaripro/MINDCRIME/issues/14).
+- Branche de travail et de publication : `yacine_ferdjallah`. L’historique initial et les commits de préparation sont réunis sur cette branche, sans modifier main.
+- Ancienne contribution : [`7f3b626`](https://github.com/salahbekkaripro/MINDCRIME/commit/7f3b626c2602151cf946986a5e8e99d80b5f3270), conservée dans l’historique de `yacine_ferdjallah`. Les anciennes modifications locales sont sauvegardées avant regroupement.
+- Ancienne PR de préparation : [#15](https://github.com/salahbekkaripro/MINDCRIME/pull/15), fermée sans fusion à la demande de regroupement. Une éventuelle PR d’intégration devra partir de `yacine_ferdjallah`.
+- Commit de code proposé : [`e9c6bcc`](https://github.com/salahbekkaripro/MINDCRIME/commit/e9c6bcc40e0094d650e7dc00843be48fdd08c232).
+- Commit intégré dans `main` : **non disponible avant fusion effective**. Le commit proposé dans la PR ne sera pas présenté comme déjà intégré.
+- CI du commit de code proposé : [exécution réussie sous Java 21](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414), artefact contrôlé : 70 tests, mêmes compteurs JaCoCo et même empreinte D2, zéro violation Checkstyle. [Preuve JSON](preuves/r2/ci-e9c6bcc.json).

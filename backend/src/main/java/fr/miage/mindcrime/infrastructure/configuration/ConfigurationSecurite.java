@@ -25,7 +25,11 @@ public class ConfigurationSecurite {
                 .password("{bcrypt}" + new BCryptPasswordEncoder().encode(motDePasse)).roles("JOUEUR").build());
     }
     @Bean SecurityFilterChain securite(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(acces -> acces.requestMatchers("/api/**").authenticated().anyRequest().permitAll())
+        // Protéger le parcours D2, sans changer le contrat public existant de D1.
+        http.securityMatcher("/api/v1/session", "/api/v1/parties/*/referentiel",
+                        "/api/v1/parties/*/temoignages", "/api/v1/parties/*/temoignages/**",
+                        "/api/v1/parties/*/contradictions")
+                .authorizeHttpRequests(acces -> acces.anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(csrf -> csrf.csrfTokenRepository(new CookieCsrfTokenRepository())

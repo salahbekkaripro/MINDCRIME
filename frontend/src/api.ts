@@ -1,20 +1,7 @@
 import type { Session, Referentiel, Liste, Analyse, Nature } from './types';
+import { ClientApi } from './http/ClientApi';
 
-export class DossierApi {
-  constructor(private authorization: string) {}
-
-  private async requete<T>(url: string, options: RequestInit = {}): Promise<T> {
-    const reponse = await fetch(url, {
-      ...options, credentials: 'same-origin', cache: 'no-store',
-      headers: { Authorization: this.authorization, ...options.headers },
-    });
-    const corps = await reponse.json();
-    if (!reponse.ok) throw new Error(reponse.status === 401
-      ? 'Identifiant ou mot de passe incorrect.'
-      : corps.detail ?? corps.title ?? 'Le dossier est momentanément indisponible.');
-    return corps as T;
-  }
-  session() { return this.requete<Session>('/api/v1/session'); }
+export class DossierApi extends ClientApi {
   referentiel(id: string) { return this.requete<Referentiel>(`/api/v1/parties/${id}/referentiel`); }
   async etat(id: string) {
     for (let tentative = 0; tentative < 3; tentative++) {

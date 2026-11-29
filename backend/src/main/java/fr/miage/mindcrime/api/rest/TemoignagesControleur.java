@@ -1,14 +1,23 @@
 package fr.miage.mindcrime.api.rest;
 
-import fr.miage.mindcrime.api.dto.*;
-import fr.miage.mindcrime.application.alibi.*;
-import fr.miage.mindcrime.application.port.*;
+import fr.miage.mindcrime.api.dto.AnalyseReponse;
+import fr.miage.mindcrime.api.dto.NouveauTemoignage;
+import fr.miage.mindcrime.application.alibi.AnalyserTemoignages;
+import fr.miage.mindcrime.application.alibi.ConsulterTemoignages;
+import fr.miage.mindcrime.application.alibi.SoumettreTemoignage;
+import fr.miage.mindcrime.application.port.IdentiteLecteur;
+import fr.miage.mindcrime.application.port.ReferentielDossier;
 import fr.miage.mindcrime.moteur.contraintes.Declaration;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.web.csrf.CsrfToken;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import java.net.URI;
 import java.util.List;
 import java.util.UUID;
