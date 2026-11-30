@@ -12,6 +12,7 @@ import fr.miage.mindcrime.moteur.interrogatoire.SuspectInterroge;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -44,30 +45,40 @@ public class InterrogerSuspectUseCase {
         if (!scenario.instantValide(instant)) {
             throw new IllegalArgumentException("Instant hors de l'enquete : " + instant);
         }
-        Set<String> idsRevelees = preuvesRevelees == null ? Set.of() : Set.copyOf(preuvesRevelees);
         Set<String> idsConnues = scenario.preuves().stream().map(Preuve::id).collect(Collectors.toSet());
-        for (String id : idsRevelees) {
-            if (!idsConnues.contains(id)) {
+        Collection<String> demande = preuvesRevelees == null ? List.of() : preuvesRevelees;
+        for (String id : demande) {
+            if (id == null || !idsConnues.contains(id)) {
                 throw new IllegalArgumentException("Preuve inconnue : " + id);
             }
         }
+        Set<String> nouvelles = Set.copyOf(demande);
+        return declarations.dansTransaction(partieId, () -> {
+            Set<String> idsRevelees = new HashSet<>(declarations.preuvesRevelees(partieId));
+            idsRevelees.addAll(nouvelles);
+            declarations.revelerPreuves(partieId, nouvelles);
+            return repondre(partieId, suspect, instant, idsRevelees);
+        });
+    }
 
+    private DeclarationEnregistree repondre(String partieId, SuspectInterroge suspect,
+                                           int instant, Set<String> idsRevelees) {
         // Faits connus : preuves révélées sur ce suspect + ses déclarations passées (hors oublis).
         List<Fait> faits = new ArrayList<>();
-        for (Preuve preuve : scenario.preuvesSur(suspectId)) {
+        for (Preuve preuve : scenario.preuvesSur(suspect.id())) {
             if (idsRevelees.contains(preuve.id())) {
                 faits.add(preuve.enFait());
             }
         }
         for (DeclarationEnregistree passee : declarations.listerParPartie(partieId)) {
-            if (passee.suspectId().equals(suspectId) && passee.lieu() != null) {
+            if (passee.suspectId().equals(suspect.id()) && passee.lieu() != null) {
                 faits.add(new Fait(passee.lieu(), passee.instant()));
             }
         }
 
         Reponse reponse = selecteur.choisir(scenario, suspect, instant, faits);
         return declarations.enregistrer(partieId,
-                new DeclarationEnregistree(suspectId, instant, reponse.lieu(), reponse.mensonge()));
+                new DeclarationEnregistree(suspect.id(), instant, reponse.lieu(), reponse.mensonge()));
     }
 
     public List<DeclarationEnregistree> declarations(String partieId) {

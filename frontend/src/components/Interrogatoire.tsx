@@ -10,6 +10,7 @@ export function Interrogatoire() {
   const [suspectId, setSuspectId] = useState<string>("");
   const [instant, setInstant] = useState<number>(0);
   const [preuvesRevelees, setPreuvesRevelees] = useState<string[]>([]);
+  const [preuvesTransmises, setPreuvesTransmises] = useState<string[]>([]);
   const [declarations, setDeclarations] = useState<DeclarationDto[]>([]);
   const [erreur, setErreur] = useState<string | null>(null);
   const [chargement, setChargement] = useState<boolean>(false);
@@ -32,6 +33,7 @@ export function Interrogatoire() {
       setPartieId(partie.partieId);
       setDeclarations([]);
       setPreuvesRevelees([]);
+      setPreuvesTransmises([]);
     } catch (e) {
       setErreur(e instanceof Error ? e.message : "Erreur inconnue");
     } finally {
@@ -47,6 +49,7 @@ export function Interrogatoire() {
     setChargement(true);
     try {
       await poserQuestion(partieId, { suspectId, instant, preuvesRevelees });
+      setPreuvesTransmises(actuelles => [...new Set([...actuelles, ...preuvesRevelees])]);
       setDeclarations(await listerDeclarations(partieId));
     } catch (e) {
       setErreur(e instanceof Error ? e.message : "Erreur inconnue");
@@ -123,12 +126,14 @@ export function Interrogatoire() {
 
       <section className="panel">
         <h2>Preuves a reveler au suspect</h2>
+        <p>Une preuve transmise reste révélée pour toute cette partie.</p>
         <div className="indice-list">
           {scenario.preuves.map((p) => (
             <label key={p.id} className="indice-item">
               <input
                 type="checkbox"
                 checked={preuvesRevelees.includes(p.id)}
+                disabled={preuvesTransmises.includes(p.id)}
                 onChange={() => basculerPreuve(p.id)}
               />{" "}
               <strong>{p.id}</strong> ({nomSuspect(p.suspectId)}) — {p.description}

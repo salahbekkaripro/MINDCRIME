@@ -1,4 +1,10 @@
-
-backend/target/
-frontend/node_modules/
+.tools/
+**/target/
+*.class
+.idea/
+*.iml
+.data/
+**/node_modules/
 frontend/dist/
+*.tsbuildinfo
+.DS_Store
