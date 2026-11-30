@@ -46,7 +46,7 @@ class MigrationsCommunesTest {
         depot.dansTransaction(partie, auteur, ecriture -> { ecriture.enregistrer(declaration); return true; });
         var avant = depot.chargerAccessibles(partie, auteur);
 
-        assertEquals(1, commun(source).migrate().migrationsExecuted);
+        assertEquals(2, commun(source).migrate().migrationsExecuted);
         assertEquals(avant, depot.chargerAccessibles(partie, auteur));
         assertEquals(List.of(declaration), depot.chargerAccessibles(partie, auteur).declarations());
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM partie", Integer.class));
@@ -68,7 +68,7 @@ class MigrationsCommunesTest {
                 VALUES ('ENQ-EXISTANTE','PARTIE-EXISTANTE',42,'L1',0,'20h','S1','COUPABLE_UNIQUE')
                 """);
 
-        assertEquals(1, commun(source).migrate().migrationsExecuted);
+        assertEquals(2, commun(source).migrate().migrationsExecuted);
         assertEquals("PARTIE-EXISTANTE", jdbc.queryForObject("SELECT partie_id FROM enquete WHERE id='ENQ-EXISTANTE'", String.class));
         assertEquals(42L, jdbc.queryForObject("SELECT seed FROM enquete WHERE id='ENQ-EXISTANTE'", Long.class));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM d2_temoignage", Integer.class));

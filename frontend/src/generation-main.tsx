@@ -10,6 +10,7 @@ createRoot(document.getElementById('root')!).render(<React.StrictMode>
     <span>MINDCRIME</span>
     <a href="/">Témoignages · D2</a>
     <a href="/generation.html" aria-current="page">Génération · D1</a>
+      <a href="/chronologies.html">Déplacements · D3</a>
   </nav>
   <App />
 </React.StrictMode>);

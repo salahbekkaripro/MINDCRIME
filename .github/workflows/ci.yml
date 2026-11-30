@@ -14,14 +14,13 @@ concurrency:
 
 jobs:
   verification:
-    name: Java 21, interface et contrôles D2
+    name: Java 21, interfaces et contrôles communs
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
@@ -48,7 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: rapports-r2-${{ github.event.pull_request.head.sha || github.sha }}
+          name: rapports-r2-${{ github.sha }}
           if-no-files-found: warn
           retention-days: 30
           path: |

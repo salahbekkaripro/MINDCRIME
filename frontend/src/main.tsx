@@ -10,6 +10,7 @@ function App() {
       <span>MINDCRIME</span>
       <a href="/" aria-current="page">Témoignages · D2</a>
       <a href="/generation.html">Génération · D1</a>
+      <a href="/chronologies.html">Déplacements · D3</a>
     </nav>
     <TemoignagesApp />
   </>;
