@@ -124,3 +124,22 @@ JUnit 5, AssertJ et Mockito : algorithmes, invariants, cas limites et services ;
 Docker Compose est prévu pour PostgreSQL dès v0.1.0, puis pour l’application en v0.2.0. La CI devra construire le logiciel et la documentation ; les releases devront joindre le JAR et le dossier PDF. Une page de projet sera publiée sur GitHub Pages. La préparation R2 D2 ajoute un workflow Maven local à publier et vérifier ; le résultat distant D2 n’est pas encore attesté. Les rapports locaux JaCoCo/Checkstyle et leur périmètre sont décrits dans le bilan R2 individuel D2 ; ils ne constituent pas une mesure des cinq domaines.
 
 L’organisation propre à MINDCRIME conserve l’architecture front → API REST → back Java → BD et les exigences de traçabilité individuelles décrites par le [guide du professeur](https://github.com/pascalpoizat/template-projet-m1-miage/blob/main/documentation.md), consulté le 20 octobre 2026 (commit `3a11a780f5912bb3876e7ed7902b5cd8f377eb8e`). Le choix d’un découpage par moteur métier et cas d’utilisation remplace l’arborescence générique du modèle. Aucun code applicatif n’est créé par cette documentation.
+
+
+## Déduction D5 : cohabitation et frontière de raccordement
+
+D5 suit le même découpage : `moteur/deduction` en Java pur, cas d’utilisation et
+port `SourcePartieDeduction` dans `application/deduction`, stockage JPA séparé,
+contrôleur REST et page `deductions.html`. Le socle effectif reste Boot 3.5/Jackson 2 ;
+les choix de frameworks cités plus haut décrivent la cible et les états historiques.
+
+Le port fournit une entrée figée, ses indices accessibles, sa visibilité et des
+évaluateurs optionnels. L’absence d’un vérificateur maintient les hypothèses non
+résolues. Une incompatibilité partielle doit valoir pour toutes ses extensions ;
+une explication qui référence un indice caché est refusée. Un budget de nœuds rend
+l’énumération explicite sans annoncer d’unicité après interruption.
+
+Le profil demo fournit des scénarios fictifs autonomes. Le remplacement de cette
+source est testé ; aucun alignement implicite des identifiants, des dates, des
+révisions ou des droits D1/D2/D3/D4 n’est supposé réalisé. La migration D5 est
+additive et les SQL publiés D1–D4 restent inchangés. Voir la fiche D5 pour le détail.

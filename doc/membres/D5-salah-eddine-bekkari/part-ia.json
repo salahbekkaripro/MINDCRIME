@@ -6,77 +6,77 @@
   },
   "version": "v0.1.0",
   "feature": "Éliminer les scénarios impossibles et expliquer les déductions",
-  "statut": "Estimations individuelles à compléter à partir du travail réellement effectué.",
+  "statut": "Travail D5 repris du stash et adapté au socle commun ; relecture par un autre membre à effectuer. Estimations individuelles non renseignées, sans les remplacer par 0 %.",
   "axes": [
     {
       "nom": "Code",
       "ia": null,
       "objectif": 60,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Codex a repris le moteur du prototype issu d'une génération assistée et écrit le raccordement, l'API, la persistance et l'écran sur cette branche. Reprise du 30 novembre : Reprise du stash, adaptation Boot 3.5/Jackson 2, source fictive remplaçable, erreurs problem+json et intégration multipage par Codex."
     },
     {
       "nom": "Tests",
       "ia": null,
       "objectif": 50,
       "plafond": 60,
-      "justification": "À renseigner."
+      "justification": "Codex a repris les 19 tests du moteur et ajouté quatre tests couvrant les parcours HTTP, la visibilité des analyses et la lecture des anciens résultats. Reprise du 30 novembre : Tests du moteur et de parcours repris ; Codex ajoute cohabitation, source remplaçable, migration et erreur de persistance. Résultats réels dans la fiche."
     },
     {
       "nom": "CI/CD",
       "ia": null,
       "objectif": 60,
       "plafond": 80,
-      "justification": "À renseigner."
+      "justification": "Build Maven et npm local. Aucune CI modifiée pendant cette session. Reprise du 30 novembre : La CI Maven commune est réutilisée sans désactiver ses contrôles. Résultats distants à renseigner après publication."
     },
     {
       "nom": "Rédaction",
       "ia": null,
       "objectif": 60,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Codex a rédigé la fiche D5, les instructions de branchement et le bilan local. Reprise du 30 novembre : Fiche, dossier, documentation de cohabitation et trace IA mis à jour par Codex. PDF R1 préservé."
     },
     {
       "nom": "Débogage",
       "ia": null,
       "objectif": 50,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Aucune estimation de débogage individuel communiquée. Reprise du 30 novembre : Adaptation des exceptions contrôlées et des API Jackson/Boot ; build propre pour produire le rapport Checkstyle complet, sans assouplir son périmètre."
     },
     {
       "nom": "Validation",
       "ia": null,
       "objectif": 10,
       "plafond": 20,
-      "justification": "À renseigner."
+      "justification": "Codex a contrôlé le build, les tests et le parcours Chromium. Salah-Eddine a confirmé la relecture de conception. Reprise du 30 novembre : Tests et essais exécutés par Codex ; pas de nouvelle revue humaine affirmée. Relecture par un autre membre requise avant fusion."
     },
     {
       "nom": "Algorithmique",
       "ia": null,
       "objectif": 20,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "Recherche en profondeur avec élagage reprise du prototype MINDCRIME-demo, dont le README documente l'origine assistée."
     },
     {
       "nom": "Spécification",
       "ia": null,
       "objectif": 20,
       "plafond": 40,
-      "justification": "À renseigner."
+      "justification": "L'équipe avait défini la feature D5. Codex a détaillé le contrat de visibilité, les résultats et les cas limites."
     },
     {
       "nom": "Conception",
       "ia": null,
       "objectif": 20,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "Salah-Eddine a demandé un module indépendant à raccorder aux autres domaines. Codex a proposé les ports et les adaptateurs."
     },
     {
       "nom": "Idéation",
       "ia": null,
       "objectif": 10,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "La capacité de déduction expliquée provient du plan universitaire de l'équipe."
     }
   ],
   "methode": "Estimation individuelle à justifier à partir des tâches réellement effectuées ; null signifie non renseigné ou non applicable, jamais 0 % par défaut."

@@ -13,6 +13,7 @@ createRoot(document.getElementById('root')!).render(<React.StrictMode>
     <a href="/generation.html" aria-current="page">Génération · D1</a>
     <a href="/chronologies.html">Déplacements · D3</a>
     <a href="/generation.html#interrogatoire">Interrogatoire · D4</a>
+    <a href="/deductions.html">Hypothèses · D5</a>
   </nav>
   <App />
   <section id="interrogatoire"><Interrogatoire /></section>

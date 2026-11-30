@@ -1,4 +1,4 @@
-# Backend métier MINDCRIME — D1 à D4
+# Backend métier MINDCRIME — parcours D1 à D5
 
 Le socle D1/D2 fournit deux parcours autonomes : génération d'enquête D1 avec stockage JPA et contradictions D2 avec stockage JDBC. Ils partagent le serveur Spring Boot 3.5.0 et les migrations Flyway ; l’authentification et la protection CSRF restent propres aux routes D2, tout en gardant leurs moteurs Java purs et leurs données distinctes. Le profil `demo` utilise H2 sur disque ; le profil PostgreSQL reste à tester réellement. Les identifiants D1, les UUID D2 et leurs temps ne sont pas convertis implicitement. Les choix, sources GitHub et limites sont détaillés dans la [fiche de cohabitation D1/D2](../doc/equipe/INTEGRATION_D1_D2.md).
 
@@ -134,3 +134,44 @@ Le [rapport de simulation](../doc/equipe/INTEGRATION_PR_2026-11-30.md) donne les
 réels, les références exactes et les limites. Les résultats D1/D2 plus haut sont historiques ;
 ils ne représentent pas la totalité des tests de cette simulation. Aucun fichier Docker
 n’est fourni par les contributions examinées. Aucune fusion distante n’est effectuée.
+
+
+## D5 — Hypothèses et déductions expliquées
+
+Le moteur D5 effectue une recherche en profondeur avec retour arrière, élagage
+certain et budget de nœuds. Il distingue scénarios compatibles, non résolus et
+éliminations expliquées ; une recherche incomplète ne prouve jamais l’unicité.
+Les motifs ne peuvent référencer que les indices visibles du contexte.
+
+Après le build commun décrit plus haut, ouvrir `/deductions.html` avec le profil
+`demo` par défaut. Les trois exemples sont fictifs, publics et autonomes :
+
+| Partie | Résultat |
+| --- | --- |
+| `exemple` | Alice reste possible ; I-02 justifie l’élimination de Bruno |
+| `sans-horaire` | Bruno reste à vérifier : heure de départ inconnue |
+| `sans-d3` | Vérificateur temporel manquant : résultat indéterminé |
+
+Les boutons d’interrogatoire présentent trois vues prédéfinies d’une même partie
+fictive : avant la révélation, après I-02, et un second lecteur qui ne connaît
+pas I-02. Il s’agit d’une démonstration de visibilité, pas du parcours D4 ni d’un
+système d’authentification multijoueur.
+
+- `POST /api/v1/parties/{id}/deduction` calcule et mémorise l’analyse autorisée.
+- `GET` sur cette ressource retourne 200 avec la dernière analyse de la révision
+  et visibilité courantes, ou 204 si elle n’existe pas. Partie inaccessible :
+  404 ; source absente ou résultat stocké illisible : 503 `problem+json`.
+- `SourcePartieDeduction` construit le contexte, la révision, la visibilité et les
+  évaluateurs. Les deux évaluateurs sont optionnels ; leur absence conserve
+  l’incertitude. Un bean réel peut remplacer la source d’exemple, ce qui est testé.
+- Les exemples ne sont actifs que sous `demo` ou `d5-exemple`. Le profil postgres
+  seul exige un fournisseur réel ; pour les essais fictifs sur PostgreSQL, activer
+  explicitement `demo,postgres` avec les variables de test.
+- `V2026113002__d5_analyses.sql` crée la table dédiée et son index, sans réécrire
+  les cinq migrations existantes. Les bases personnelles ne sont pas ouvertes par
+  les tests. Une ancienne base autonome D5 issue de la V1 sauvegardée exige une
+  reprise explicite de son historique ; aucun repair ou effacement automatique.
+
+Voir la [fiche D5](../doc/membres/D5-salah-eddine-bekkari/features/v0.1.0-F5-hypotheses-expliquees.md)
+et le [bilan D5](../doc/membres/D5-salah-eddine-bekkari/dossier.md) pour les tests,
+l’origine assistée du code, la revue encore attendue et les limites de raccordement.

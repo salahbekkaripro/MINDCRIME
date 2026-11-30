@@ -158,3 +158,14 @@ Le détail de la mise en place prévue et des responsabilités figure dans [ARCH
 **Développement assisté par IA avec conception, revue et validation humaines systématiques.** Le guide autorise l’IA sans l’imposer. ChatGPT, Codex et GitHub Copilot sont envisagés pour proposer des solutions, générer du texte ou du code, aider au débogage et suggérer des tests. Les étudiants fournissent les idées, les contenus et les consignes, puis pilotent la génération. Ils relisent chaque proposition, corrigent, optimisent et peuvent coder des parties à la main. L’IA pourra aussi aider à concevoir et implémenter les algorithmes dans le périmètre autorisé ; les étudiants devront en maîtriser le fonctionnement, la complexité et les limites. Chaque contribution devra être comprise, revue, testée puis validée par des humains ; les usages significatifs seront documentés. Chaque étudiant devra pouvoir expliquer son code. Les algorithmes métier devront fonctionner en Java sans dépendance obligatoire à une API d'IA.
 
 Ce protocole décrit l’organisation prévue de l’équipe. Aucun usage ne devra dépasser les autorisations pédagogiques applicables. Les badges D2 renvoient à une mesure locale datée et à son périmètre ; ils ne prouvent pas un succès GitHub Actions. La CI Java 21 de la branche D2 est vérifiée et liée dans le bilan R2 ; cela ne constitue pas encore une livraison commune. Le badge du tag commun indique une référence existante qui ne contient pas encore D2 ; il ne déclare pas la contribution livrée. La licence reste à définir collectivement.
+
+
+## Parcours D5 — hypothèses expliquées
+
+La contribution D5 ajoute `/deductions.html` aux parcours autonomes D1–D4. Le moteur
+Java recherche les scénarios, conserve l’incertitude et explique les éliminations
+avec les seuls indices visibles. Les analyses sont enregistrées par partie,
+révision et visibilité. Le profil `demo` fournit des scénarios fictifs identifiés ;
+les contrats de raccordement aux vraies parties restent à confirmer.
+Voir la [fiche et les critères D5](doc/membres/D5-salah-eddine-bekkari/features/v0.1.0-F5-hypotheses-expliquees.md)
+et le [bilan de contribution](doc/membres/D5-salah-eddine-bekkari/dossier.md).

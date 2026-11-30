@@ -9,6 +9,7 @@ export default defineConfig({
         temoignages: 'index.html',
         generation: 'generation.html',
         chronologies: 'chronologies.html',
+        deductions: 'deductions.html',
       },
     },
   },
