@@ -1,15 +1,25 @@
 # MINDCRIME
 
-![Version initiale 0.0.1](https://img.shields.io/badge/version-0.0.1-blue)
+[![Tag commun v0.1.0](https://img.shields.io/badge/tag_commun-v0.1.0-blue)](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.0)
 ![Licence à définir](https://img.shields.io/badge/licence-à_définir-lightgrey)
-![GitHub Actions à configurer](https://img.shields.io/badge/GitHub_Actions-à_configurer-lightgrey)
-![JaCoCo à configurer](https://img.shields.io/badge/JaCoCo-à_configurer-lightgrey)
-![Checkstyle à configurer](https://img.shields.io/badge/Checkstyle-à_configurer-lightgrey)
+[![CI branche D2](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml/badge.svg?branch=yacine_ferdjallah)](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml?query=branch%3Ayacine_ferdjallah)
+[![Couverture D2 — mesure locale](doc/membres/D2-yacine-ferdjallah/preuves/r2/couverture-d2.svg)](doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md)
+[![Checkstyle D2 — mesure locale](doc/membres/D2-yacine-ferdjallah/preuves/r2/qualite-d2.svg)](doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md)
 
 Projet universitaire **M1 MIAGE Apprentissage — Université Paris Nanterre**.
 Version initiale : **0.0.1**. Dépôt : [salahbekkaripro/MINDCRIME](https://github.com/salahbekkaripro/MINDCRIME).
 
-MINDCRIME est un projet de jeu d'enquête interactif reposant sur un moteur de raisonnement algorithmique en Java. Au lancement R1, le dépôt contient la documentation de conception ; les fonctionnalités, technologies et livraisons ci-dessous constituent des objectifs prévisionnels. Aucune application, suite de tests ou chaîne CI/CD n'est encore implémentée.
+MINDCRIME est un jeu d’enquête à moteur algorithmique Java. L’accueil propose
+un parcours commun : générer une enquête, interroger ses suspects, confronter les
+témoignages, vérifier les déplacements et analyser les hypothèses. Ces étapes
+utilisent les mêmes parties, lieux, horaires et données visibles, avec les moteurs
+D1 à D5. Les anciens parcours autonomes restent disponibles depuis l’accueil.
+
+Le serveur utilise Java 21 / Spring Boot 3.5, React 19 / TypeScript / Vite et les
+migrations Flyway. Le profil local demo utilise H2 sur disque et le compte
+`demo / mindcrime-demo`. Les règles et limites du raccordement sont dans
+[INTEGRATION_PARCOURS.md](doc/equipe/INTEGRATION_PARCOURS.md). La cible multijoueur,
+l’authentification complète et les futures features restent à développer.
 
 ## Deux modes de jeu prévus
 
@@ -78,7 +88,7 @@ La démarche suivra l’ordre **idéation → back → tests → API REST → fr
 | --- | --- |
 | Dossier Markdown/PDF, construction `make -C doc` | Disponible et vérifié localement ; quatre pages A4 |
 | Araignée IA, dix axes, dans le dossier et par livraison | Bilan R1 dans `doc/equipe/part-ia.json` ; bilan individuel dans chaque `doc/membres/<membre>/part-ia.json` ; assemblage par release |
-| CI, couverture et qualité | À implémenter ; aucun résultat annoncé |
+| CI, couverture et qualité | Mesures locales et CI Java 21 de la contribution D2 vérifiées ; rapports et périmètre dans le bilan R2 |
 | Documentation construite en CI, jointe aux releases avec le JAR | À implémenter ; aucune release automatique disponible |
 | Page de projet publiée | À créer et publier ; adresse cible `https://salahbekkaripro.github.io/MINDCRIME/`, non annoncée comme active |
 | Conteneurisation en v0.2.0 | Prévue ; PostgreSQL sous Compose envisagé dès v0.1.0 |
@@ -115,9 +125,19 @@ Chaque rendu est individuel et demande l’**URL du commit exact**. Premier éta
 
 Coefficients : R1 10 %, R2 20 %, R3 20 %, R4 25 %, R5 25 %. Le dossier est limité à quatre pages pour R1 ; il évoluera ensuite sans limite de pages pour R2/R3.
 
+## Contribution D2 pour R2
+
+Le joueur saisit une présence ou une absence ; le backend compare les déclarations accessibles et affiche les incompatibilités avec leurs références. L’algorithme est une propagation de contraintes unaires sur des domaines symboliques indexés, expliquée dans la [fiche F2](doc/membres/D2-yacine-ferdjallah/features/v0.1.0-F2-contradictions.md). Auteur et suspect concerné sont distincts. Les déplacements, la culpabilité et les groupes incompatibles minimaux sont hors périmètre.
+
+Prérequis : Java 21 ou supérieur, Node 22.12+ et npm. Construire avec `npm --prefix frontend ci`, `npm --prefix frontend run build`, puis `sh backend/mvnw -B -ntp -f backend/pom.xml clean verify` (PowerShell : `.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify`). Exécuter `python scripts/qualite/rapport_r2.py` pour contrôler et résumer les rapports réels.
+
+Démonstration D2 : compte `demo / mindcrime-demo`, Alicia Morel présente en cuisine le 24 novembre 2026 à 20:00:00 UTC, puis présente au jardin au même instant ; deux déclarations et une incompatibilité doivent apparaître. Les saisies restent conservées. Les [commandes détaillées](backend/README.md) et le [bilan R2 individuel](doc/membres/D2-yacine-ferdjallah/R2.md) distinguent mesures locales, CI distante, licence et référence de livraison encore attendues.
+
+Le [bilan IA individuel renseigné par Yacine](doc/membres/D2-yacine-ferdjallah/part-ia.md) reprend les valeurs et justifications de son JSON D2. Ces estimations personnelles sont distinctes des mesures de couverture et des règles collectives du projet.
+
 ## Installation et exécution
 
-Il n'existe pas encore d'instructions d'installation applicative : aucun backend, frontend, manifeste de dépendances ou fichier Docker Compose n'est présent au lancement. Les commandes de lancement et de test seront documentées lors de leur implémentation.
+Le [README backend](backend/README.md) décrit les prérequis JDK/Node, la construction du frontend, la commande Maven Wrapper `verify` et le lancement du JAR commun D1/D2. Après démarrage depuis la racine, ouvrir `http://127.0.0.1:8080/` avec le compte local de démonstration `demo / mindcrime-demo`, puis choisir Génération ou Témoignages. Les enquêtes et les témoignages sont conservés sous `.data/`, ignoré par Git. Les deux fonctionnalités restent autonomes : leurs identifiants et leurs temps ne sont pas convertis implicitement. Les référentiels D2 et le compte sont provisoires ; ce parcours ne constitue pas encore un jeu complet ni l'intégration des cinq domaines. Aucun fichier Docker Compose n'est implémenté.
 
 Pour régénérer uniquement le dossier PDF, utiliser Python 3 et ReportLab (déjà disponible dans l'environnement de rédaction) :
 
@@ -147,4 +167,15 @@ Le détail de la mise en place prévue et des responsabilités figure dans [ARCH
 
 **Développement assisté par IA avec conception, revue et validation humaines systématiques.** Le guide autorise l’IA sans l’imposer. ChatGPT, Codex et GitHub Copilot sont envisagés pour proposer des solutions, générer du texte ou du code, aider au débogage et suggérer des tests. Les étudiants fournissent les idées, les contenus et les consignes, puis pilotent la génération. Ils relisent chaque proposition, corrigent, optimisent et peuvent coder des parties à la main. L’IA pourra aussi aider à concevoir et implémenter les algorithmes dans le périmètre autorisé ; les étudiants devront en maîtriser le fonctionnement, la complexité et les limites. Chaque contribution devra être comprise, revue, testée puis validée par des humains ; les usages significatifs seront documentés. Chaque étudiant devra pouvoir expliquer son code. Les algorithmes métier devront fonctionner en Java sans dépendance obligatoire à une API d'IA.
 
-Ce protocole décrit l’organisation prévue de l’équipe. Aucun usage ne devra dépasser les autorisations pédagogiques applicables. Les badges affichent des intentions et des états à configurer, sans attester de résultats de tests, de couverture ou de qualité. La licence reste à définir.
+Ce protocole décrit l’organisation prévue de l’équipe. Aucun usage ne devra dépasser les autorisations pédagogiques applicables. Les badges D2 renvoient à une mesure locale datée et à son périmètre ; ils ne prouvent pas un succès GitHub Actions. La CI Java 21 de la branche D2 est vérifiée et liée dans le bilan R2 ; cela ne constitue pas encore une livraison commune. Le badge du tag commun indique une référence existante qui ne contient pas encore D2 ; il ne déclare pas la contribution livrée. La licence reste à définir collectivement.
+
+
+## Parcours D5 — hypothèses expliquées
+
+La contribution D5 ajoute `/deductions.html` aux parcours autonomes D1–D4. Le moteur
+Java recherche les scénarios, conserve l’incertitude et explique les éliminations
+avec les seuls indices visibles. Les analyses sont enregistrées par partie,
+révision et visibilité. Le profil `demo` fournit des scénarios fictifs identifiés ;
+les contrats de raccordement aux vraies parties restent à confirmer.
+Voir la [fiche et les critères D5](doc/membres/D5-salah-eddine-bekkari/features/v0.1.0-F5-hypotheses-expliquees.md)
+et le [bilan de contribution](doc/membres/D5-salah-eddine-bekkari/dossier.md).

@@ -1,6 +1,8 @@
 # Architecture MINDCRIME
 
-Cette documentation décrit l’architecture prévue du projet. Le dépôt contient la documentation et son outillage PDF ; aucun backend, frontend, schéma de base de données ou test applicatif n’est encore implémenté.
+Cette documentation décrit l’architecture cible du projet. Le parcours D2 dispose désormais d'un moteur Java pur, de cas d'utilisation, d'un adaptateur JDBC transactionnel, d'une migration Flyway, d'une API REST Spring Boot et d'un écran React/TypeScript. La démonstration locale utilise H2 sur disque ; le profil PostgreSQL n'a pas encore été exécuté sur une instance réelle. Le [README backend](../../backend/README.md) précise les commandes et limites. Les référentiels et le compte local sont provisoires ; le modèle commun reste à convenir avec l'équipe. L'adaptateur JDBC D2 peut être remplacé par JPA via ses ports, sans modifier le moteur.
+
+La [cohabitation D1/D2](INTEGRATION_D1_D2.md) ajoute la génération D1 et son stockage JPA au même serveur Boot 3.5 et à deux pages React 19 séparées, en conservant tous les fichiers D1 identiques à GitHub. Les deux features sont autonomes. Les migrations publiées restent inchangées ; JDBC et JPA partagent le DataSource. Les identifiants texte/créneaux D1 et les UUID/instants D2 restent distincts, en attente d'un contrat de correspondance explicite. Les diagrammes suivants décrivent la cible d'orchestration future, pas les dépendances obligatoires des premières features.
 
 ## Vue d’ensemble
 
@@ -69,7 +71,7 @@ flowchart TD
     J --> BD[(PostgreSQL)]
 ```
 
-Le graphe représente les appels des cas d’utilisation ; les dépendances de code restent dirigées vers les contrats et le moteur. La vérification commune est une orchestration des capacités D2, D3 et D5 dans la couche application ; ce n’est pas un second solveur. Elle sera utilisée après une génération et après un nouveau témoignage. Le générateur ne dépendra pas directement de JPA ou des contrôleurs : l’application pilotera la génération et la vérification, puis acceptera ou rejettera le candidat.
+Le graphe représente une intégration future optionnelle des cas d’utilisation ; les dépendances de code restent dirigées vers les contrats et le moteur. La vérification commune pourra orchestrer les capacités D2, D3 et D5 dans la couche application, avec des contrats explicites. Elle ne remplace pas l'autonomie des features : la génération D1 actuelle utilise son propre contrôle d'unicité, et l'analyse D2 ne requiert aucune sortie D1/D3/D5. Le générateur ne dépend pas directement de JPA ou des contrôleurs.
 
 La chronologie proposera les contraintes de présence et de déplacement ; le module de contraintes vérifiera la cohérence logique des déclarations ; la déduction explorera et expliquera les hypothèses à l’aide de ces résultats, sans confier au module D3 la désignation du coupable. Pour D3-A et D3-B, un petit réseau fixe et entièrement défini sera fourni dès v0.1.0, indépendamment de la carte générée par D1 en v1.0.0. Le périmètre initial suppose des durées de trajet fixes et non négatives : D3-A vérifie un déplacement, D3-B une suite d'événements ordonnés avec fenêtres horaires et attente possible. Une information manquante mène à un résultat non vérifiable ; une impossibilité n'est conclue que dans le réseau déclaré complet. Les détails des contrats Java restent à concevoir. Les cycles entre modules seront évités en faisant coordonner les échanges par les cas d’utilisation et en partageant uniquement des modèles métier et des interfaces explicites.
 
@@ -117,8 +119,27 @@ Chaque algorithme, modèle, cas d’utilisation ou contrôleur aura des fichiers
 
 ## Tests et livraison prévus
 
-JUnit 5, AssertJ et Mockito : algorithmes, invariants, cas limites et services ; ArchUnit : absence de dépendances techniques dans le moteur et respect des frontières ; tests d’intégration : persistance, API et scénarios. JaCoCo et Checkstyle suivront couverture et règles de style. Codecov, SonarCloud et GitHub Actions sont envisagés, sans résultat annoncé.
+JUnit 5, AssertJ et Mockito : algorithmes, invariants, cas limites et services ; ArchUnit : absence de dépendances techniques dans le moteur et respect des frontières ; tests d’intégration : persistance, API et scénarios. JaCoCo produit désormais un rapport commun et un rapport individuel D2 ; Checkstyle contrôle les 37 sources D2 avec les règles proposées. Les résultats et limites sont dans le [bilan R2 D2](../membres/D2-yacine-ferdjallah/R2.md). Codecov, SonarCloud et GitHub Actions sont envisagés, sans résultat annoncé.
 
-Docker Compose est prévu pour PostgreSQL dès v0.1.0, puis pour l’application en v0.2.0. La CI devra construire le logiciel et la documentation ; les releases devront joindre le JAR et le dossier PDF. Une page de projet sera publiée sur GitHub Pages. Seule la compilation documentaire locale `make -C doc` est disponible actuellement.
+Docker Compose est prévu pour PostgreSQL dès v0.1.0, puis pour l’application en v0.2.0. La CI devra construire le logiciel et la documentation ; les releases devront joindre le JAR et le dossier PDF. Une page de projet sera publiée sur GitHub Pages. La préparation R2 D2 ajoute un workflow Maven local à publier et vérifier ; le résultat distant D2 n’est pas encore attesté. Les rapports locaux JaCoCo/Checkstyle et leur périmètre sont décrits dans le bilan R2 individuel D2 ; ils ne constituent pas une mesure des cinq domaines.
 
 L’organisation propre à MINDCRIME conserve l’architecture front → API REST → back Java → BD et les exigences de traçabilité individuelles décrites par le [guide du professeur](https://github.com/pascalpoizat/template-projet-m1-miage/blob/main/documentation.md), consulté le 20 octobre 2026 (commit `3a11a780f5912bb3876e7ed7902b5cd8f377eb8e`). Le choix d’un découpage par moteur métier et cas d’utilisation remplace l’arborescence générique du modèle. Aucun code applicatif n’est créé par cette documentation.
+
+
+## Déduction D5 : cohabitation et frontière de raccordement
+
+D5 suit le même découpage : `moteur/deduction` en Java pur, cas d’utilisation et
+port `SourcePartieDeduction` dans `application/deduction`, stockage JPA séparé,
+contrôleur REST et page `deductions.html`. Le socle effectif reste Boot 3.5/Jackson 2 ;
+les choix de frameworks cités plus haut décrivent la cible et les états historiques.
+
+Le port fournit une entrée figée, ses indices accessibles, sa visibilité et des
+évaluateurs optionnels. L’absence d’un vérificateur maintient les hypothèses non
+résolues. Une incompatibilité partielle doit valoir pour toutes ses extensions ;
+une explication qui référence un indice caché est refusée. Un budget de nœuds rend
+l’énumération explicite sans annoncer d’unicité après interruption.
+
+Le profil demo fournit des scénarios fictifs autonomes. Le remplacement de cette
+source est testé ; aucun alignement implicite des identifiants, des dates, des
+révisions ou des droits D1/D2/D3/D4 n’est supposé réalisé. La migration D5 est
+additive et les SQL publiés D1–D4 restent inchangés. Voir la fiche D5 pour le détail.

@@ -6,78 +6,78 @@
   },
   "version": "v0.1.0",
   "feature": "Vérifier la faisabilité d'un alibi et des déplacements",
-  "statut": "Estimations individuelles à compléter à partir du travail réellement effectué.",
+  "statut": "Estimations individuelles de la contribution de l'IA.",
   "axes": [
     {
       "nom": "Code",
-      "ia": null,
+      "ia": 40,
       "objectif": 60,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Une grande partie du code a été développée personnellement. L'IA a été utilisée ponctuellement pour simplifier certaines tâches et optimiser certaines portions du code."
     },
     {
       "nom": "Tests",
-      "ia": null,
+      "ia": 15,
       "objectif": 50,
       "plafond": 60,
-      "justification": "À renseigner."
+      "justification": "Assistance ponctuelle de l'IA pour la rédaction et la correction de certains tests."
     },
     {
       "nom": "CI/CD",
-      "ia": null,
+      "ia": 0,
       "objectif": 60,
       "plafond": 80,
-      "justification": "À renseigner."
+      "justification": "Aucune assistance de l'IA. Les commits, la gestion de la branche et la création de la pull request ont été réalisés de manière autonome. Aucune configuration spécifique de pipeline CI/CD n'a été nécessaire."
     },
     {
       "nom": "Rédaction",
-      "ia": null,
+      "ia": 40,
       "objectif": 60,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Utilisation de l'IA pour faciliter la reformulation, la structuration et la rédaction de certaines parties de la documentation."
     },
     {
       "nom": "Débogage",
-      "ia": null,
+      "ia": 50,
       "objectif": 50,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Utilisation de l'IA pour identifier certaines erreurs et proposer des pistes de correction."
     },
     {
       "nom": "Validation",
-      "ia": null,
+      "ia": 0,
       "objectif": 10,
       "plafond": 20,
-      "justification": "À renseigner."
+      "justification": "Les vérifications effectuées et l'exécution des commandes ont été réalisées personnellement."
     },
     {
       "nom": "Algorithmique",
-      "ia": null,
+      "ia": 20,
       "objectif": 20,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "L'IA a été utilisée ponctuellement pour proposer des pistes d'amélioration et simplifier certains raisonnements algorithmiques."
     },
     {
       "nom": "Spécification",
-      "ia": null,
+      "ia": 20,
       "objectif": 20,
       "plafond": 40,
-      "justification": "À renseigner."
+      "justification": "Analyse personnelle des attendus du projet, avec une aide ponctuelle de l'IA pour clarifier certains éléments."
     },
     {
       "nom": "Conception",
-      "ia": null,
+      "ia": 20,
       "objectif": 20,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "La conception de la fonctionnalité a été principalement réalisée personnellement, avec quelques suggestions techniques de l'IA."
     },
     {
       "nom": "Idéation",
-      "ia": null,
-      "objectif": 10,
+      "ia": 5,
+      "objectif": 20,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "Les idées principales ont été développées personnellement. L'IA a uniquement servi de support à la réflexion."
     }
   ],
-  "methode": "Estimation individuelle à justifier à partir des tâches réellement effectuées ; null signifie non renseigné ou non applicable, jamais 0 % par défaut."
+  "methode": "Estimation individuelle fondée sur la contribution réelle de l'IA. Celle-ci a principalement été utilisée comme outil d'assistance ponctuelle pour simplifier certaines tâches, sans remplacer le travail personnel. Une valeur de 0 indique une absence de contribution de l'IA."
 }

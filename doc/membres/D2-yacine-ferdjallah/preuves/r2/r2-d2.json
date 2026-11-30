@@ -1,0 +1,107 @@
+{
+  "measured_at_utc": "2026-11-29T13:53:47+00:00",
+  "git_head": "c8e934fa158511da38cbb2c501095f243c1f2708",
+  "working_tree_dirty": true,
+  "d2_sources_sha256": "2c4e417854889f69914a230a2df61110d83f1b6d40b8186c6778450cae0531bc",
+  "sources": [
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/AnalyseReponse.java",
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/NouveauTemoignage.java",
+    "backend/src/main/java/fr/miage/mindcrime/api/rest/ErreursApi.java",
+    "backend/src/main/java/fr/miage/mindcrime/api/rest/TemoignagesControleur.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/AnalyserTemoignages.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/CommandeTemoignage.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/ConsulterTemoignages.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/ContexteInaccessible.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/SoumettreTemoignage.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/TemoignageSoumis.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/IdentiteLecteur.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/PortDeclarations.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/PortDossierTemoignages.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/ReferenceDossier.java",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/ReferentielDossier.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/ConfigurationApplication.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/ConfigurationSecurite.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/DonneesDemonstration.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/demo/DemonstrationContraintes.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/memoire/DepotDeclarationsEnMemoire.java",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/persistence/DepotTemoignagesJdbc.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/AnalyseurContraintesUnaires.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CleFait.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CleVariable.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CompletudeAnalyse.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Conflit.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Declaration.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationNonExploitable.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DomainePresence.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ErreurContratAnalyse.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/FaitNormalise.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneDeclarations.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/LimiteAnalyseDepassee.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/MotifConflit.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/NatureDeclaration.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatAnalyse.java",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerdictAnalyse.java"
+  ],
+  "tests_total": 70,
+  "tests_suites_d2": 58,
+  "checkstyle": {
+    "files": 37,
+    "violations": 0
+  },
+  "coverage_d2": {
+    "INSTRUCTION": {
+      "covered": 2074,
+      "missed": 391
+    },
+    "BRANCH": {
+      "covered": 76,
+      "missed": 26
+    },
+    "LINE": {
+      "covered": 294,
+      "missed": 52
+    },
+    "COMPLEXITY": {
+      "covered": 129,
+      "missed": 34
+    },
+    "METHOD": {
+      "covered": 102,
+      "missed": 10
+    },
+    "CLASS": {
+      "covered": 40,
+      "missed": 3
+    }
+  },
+  "coverage_moteur_d2": {
+    "INSTRUCTION": {
+      "covered": 746,
+      "missed": 35
+    },
+    "BRANCH": {
+      "covered": 53,
+      "missed": 13
+    },
+    "LINE": {
+      "covered": 127,
+      "missed": 6
+    },
+    "COMPLEXITY": {
+      "covered": 45,
+      "missed": 13
+    },
+    "METHOD": {
+      "covered": 25,
+      "missed": 0
+    },
+    "CLASS": {
+      "covered": 16,
+      "missed": 0
+    }
+  },
+  "report_hashes": {
+    "site/jacoco-d2/jacoco.xml": "c1828f7f52e0ee448b5f7e8ce0c5804b0c1b687b5343196f33881bb13d58cd25",
+    "checkstyle-result.xml": "82d80e10e4af8f3d20e7e85f5618710a8ee962843180a6313651434c6d1f4cc4"
+  }
+}
