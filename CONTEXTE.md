@@ -108,3 +108,15 @@ Le protocole détaillé est [doc/equipe/AI_USAGE.md](doc/equipe/AI_USAGE.md). La
 ## Mise à jour de ce contexte
 
 Après un changement réel du projet, actualiser les rubriques concernées avec le périmètre et les vérifications disponibles. Ne pas inscrire comme terminé un travail seulement planifié. Pour une reprise de session, noter dans la fiche de feature le travail réalisé, les décisions, les tests exécutés et les étapes restantes ; garder ce fichier commun à l'équipe, sans journal privé ni secret.
+
+
+## Parcours D5 dans le socle commun
+
+Le parcours D5 est documenté dans sa fiche individuelle et `backend/README.md`.
+Il utilise le même socle Boot 3.5/Jackson 2 et une page Vite séparée,
+`deductions.html`, sans remplacer les parcours D1 à D4. La source d’exemple du
+profil demo est fictive et remplaçable ; elle n’est pas un branchement réel aux
+contraintes D2 ou aux déplacements D3. Une recherche interrompue et les informations
+manquantes conservent l’incertitude. Les résultats sont stockés par partie,
+révision et visibilité. L’état de publication et les revues doivent être lus dans
+Git/GitHub et la fiche, sans déduire une approbation humaine du seul succès des tests.

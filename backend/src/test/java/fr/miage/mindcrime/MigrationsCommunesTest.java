@@ -46,10 +46,29 @@ class MigrationsCommunesTest {
         depot.dansTransaction(partie, auteur, ecriture -> { ecriture.enregistrer(declaration); return true; });
         var avant = depot.chargerAccessibles(partie, auteur);
 
-        assertEquals(4, commun(source).migrate().migrationsExecuted);
+        assertEquals(5, commun(source).migrate().migrationsExecuted);
         assertEquals(avant, depot.chargerAccessibles(partie, auteur));
         assertEquals(List.of(declaration), depot.chargerAccessibles(partie, auteur).declarations());
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM partie", Integer.class));
+        assertEquals(0, commun(source).migrate().migrationsExecuted);
+    }
+
+    @Test void ajouteD5SurLesCinqMigrationsIntegreesSansModifierLesDeclarationsD4() {
+        var source = source();
+        Flyway.configure().dataSource(source).locations("classpath:db/migration")
+                .target("2026113001").load().migrate();
+        var jdbc = new JdbcTemplate(source);
+        jdbc.update("INSERT INTO partie(id) VALUES ('PARTIE-AVANT-D5')");
+        jdbc.update("""
+                INSERT INTO interrogatoire_declaration(partie_id,suspect_id,instant_minutes,lieu,mensonge,cree_le)
+                VALUES ('PARTIE-AVANT-D5','paul',1260,'hall',TRUE,CURRENT_TIMESTAMP)
+                """);
+        jdbc.update("INSERT INTO interrogatoire_preuve_revelee(partie_id,preuve_id) VALUES ('PARTIE-AVANT-D5','P2')");
+
+        assertEquals(1, commun(source).migrate().migrationsExecuted);
+        assertEquals("hall", jdbc.queryForObject("SELECT lieu FROM interrogatoire_declaration", String.class));
+        assertEquals("P2", jdbc.queryForObject("SELECT preuve_id FROM interrogatoire_preuve_revelee", String.class));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM d5_analyse", Integer.class));
         assertEquals(0, commun(source).migrate().migrationsExecuted);
     }
 
@@ -68,7 +87,7 @@ class MigrationsCommunesTest {
                 VALUES ('ENQ-EXISTANTE','PARTIE-EXISTANTE',42,'L1',0,'20h','S1','COUPABLE_UNIQUE')
                 """);
 
-        assertEquals(4, commun(source).migrate().migrationsExecuted);
+        assertEquals(5, commun(source).migrate().migrationsExecuted);
         assertEquals("PARTIE-EXISTANTE", jdbc.queryForObject("SELECT partie_id FROM enquete WHERE id='ENQ-EXISTANTE'", String.class));
         assertEquals(42L, jdbc.queryForObject("SELECT seed FROM enquete WHERE id='ENQ-EXISTANTE'", Long.class));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM d2_temoignage", Integer.class));
@@ -97,7 +116,7 @@ class MigrationsCommunesTest {
                   'COMPATIBLE',10,'L5,L2,L1,L3',9,9,'Trajet existant',CURRENT_TIMESTAMP)
                 """);
 
-        assertEquals(2, commun(source).migrate().migrationsExecuted);
+        assertEquals(3, commun(source).migrate().migrationsExecuted);
         assertEquals(9, jdbc.queryForObject("SELECT duree_trajet_connu FROM verification_deplacement", Integer.class));
         assertEquals(6, jdbc.queryForObject("SELECT COUNT(*) FROM reseau_lieu", Integer.class));
         jdbc.update("""
@@ -105,7 +124,7 @@ class MigrationsCommunesTest {
                 VALUES ('PARTIE-D3-EXISTANTE','paul',1260,'hall',TRUE,CURRENT_TIMESTAMP)
                 """);
         assertEquals("hall", jdbc.queryForObject("SELECT lieu FROM interrogatoire_declaration", String.class));
-        assertEquals(5, jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IS NOT NULL", Integer.class));
+        assertEquals(6, jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success AND version IS NOT NULL", Integer.class));
         assertEquals(0, commun(source).migrate().migrationsExecuted);
     }
 }
