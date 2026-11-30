@@ -9,7 +9,17 @@
 Projet universitaire **M1 MIAGE Apprentissage — Université Paris Nanterre**.
 Version initiale : **0.0.1**. Dépôt : [salahbekkaripro/MINDCRIME](https://github.com/salahbekkaripro/MINDCRIME).
 
-MINDCRIME est un projet de jeu d'enquête interactif reposant sur un moteur de raisonnement algorithmique en Java. Au lancement R1, le dépôt contenait la documentation de conception. Les parcours D1 (génération d'enquête) et D2 (contradictions) sont maintenant démontrables dans une même [interface React/TypeScript](frontend/README.md), avec serveur REST Spring Boot, moteurs Java purs et stockage H2 sur disque. Le [profil PostgreSQL](backend/README.md) reste à tester réellement. La [fiche de cohabitation D1/D2](doc/equipe/INTEGRATION_D1_D2.md) décrit les sources GitHub et les adaptations. Les deux modes complets, l'intégration des cinq domaines et la CI restent à réaliser ; les technologies et livraisons ci-dessous décrivent leur cible.
+MINDCRIME est un jeu d’enquête à moteur algorithmique Java. L’accueil propose
+un parcours commun : générer une enquête, interroger ses suspects, confronter les
+témoignages, vérifier les déplacements et analyser les hypothèses. Ces étapes
+utilisent les mêmes parties, lieux, horaires et données visibles, avec les moteurs
+D1 à D5. Les anciens parcours autonomes restent disponibles depuis l’accueil.
+
+Le serveur utilise Java 21 / Spring Boot 3.5, React 19 / TypeScript / Vite et les
+migrations Flyway. Le profil local demo utilise H2 sur disque et le compte
+`demo / mindcrime-demo`. Les règles et limites du raccordement sont dans
+[INTEGRATION_PARCOURS.md](doc/equipe/INTEGRATION_PARCOURS.md). La cible multijoueur,
+l’authentification complète et les futures features restent à développer.
 
 ## Deux modes de jeu prévus
 

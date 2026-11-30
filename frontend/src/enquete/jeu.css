@@ -1,0 +1,15 @@
+.jeu-header { display:flex; gap:24px; flex-wrap:wrap; align-items:center; padding:20px 5%; background:#0c1720; border-bottom:1px solid #34434e; }
+.jeu-marque { font-weight:800; letter-spacing:.12em; color:#f4d196; text-decoration:none; }
+.jeu-header span { flex:1; color:#c5d2dd; }
+.jeu { max-width:1200px; }
+.jeu h1 { font-size:2rem; }.jeu h2 { margin-top:18px; }
+.jeu-form,.jeu-tabs { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+.jeu-form label,.connexion label { display:flex; flex-direction:column; gap:6px; font-size:.9rem; }
+.jeu input,.jeu select { min-width:0; max-width:100%; }
+.connexion { max-width:600px; margin:30px auto; }.connexion form { display:grid; gap:16px; }
+.jeu-tabs { margin:24px 0; }.jeu-tabs .actif { background:#bd9656; color:#14202c; }
+.jeu-liste { padding:0; list-style:none; display:grid; gap:10px; }.jeu-liste li { padding:12px; background:#132132; border-left:3px solid #547eae; border-radius:4px; overflow-wrap:anywhere; }
+.jeu-conflit { padding:12px; border-left:3px solid #f0a96c; background:#382b27; }
+.jeu-ateliers { margin:30px 0; color:#a9b8c6; }.jeu-ateliers nav { display:flex; flex-wrap:wrap; gap:16px; margin-top:16px; }
+.jeu small,.jeu .note { overflow-wrap:anywhere; }
+@media(max-width:600px) { .jeu-form { display:grid; grid-template-columns:1fr; }.jeu-tabs button { flex:1 1 40%; }.jeu h1 { font-size:1.6rem; } }

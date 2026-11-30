@@ -175,3 +175,32 @@ système d’authentification multijoueur.
 Voir la [fiche D5](../doc/membres/D5-salah-eddine-bekkari/features/v0.1.0-F5-hypotheses-expliquees.md)
 et le [bilan D5](../doc/membres/D5-salah-eddine-bekkari/dossier.md) pour les tests,
 l’origine assistée du code, la revue encore attendue et les limites de raccordement.
+
+
+## Parcours commun de l’accueil
+
+`/` propose désormais un dossier partagé entre les cinq moteurs. Créer une enquête
+produit un UUID commun et une correspondance déterministe entre les codes D1 et
+les UUID D2. Le réseau D3 est construit depuis le graphe D1 : une liaison représente
+un créneau d’une heure. Les dates sont ancrées au jour UTC de création et sont
+conservées dans le dossier. Le réseau d’exemple MANOIR reste disponible séparément.
+
+D4 reçoit les positions privées générées par D1, conservées dans un nouvel
+instantané côté serveur. Ses réponses précises sont écrites dans le dossier D2
+avec la mémoire d’interrogatoire, dans une transaction commune. D5 reçoit les
+indices visibles et déclarations accessibles de cette partie et réutilise les
+vrais moteurs D2/D3. Si les faits retenus se contredisent déjà, la conclusion reste
+indéterminée. Les conclusions sont conditionnelles aux témoignages retenus.
+
+Les routes `/api/v1/enquetes-jeu`, `/{id}`, `/{id}/questions`, `/{id}/deplacements`
+et `/{id}/deduction` utilisent l’authentification Basic et le CSRF déjà en place.
+Les routes D2 existantes acceptent le même UUID de dossier. Seules des projections
+publiques sont retournées ; ni les positions privées ni le coupable n’apparaissent.
+La révision d’analyse est une empreinte des seules données visibles, et non un
+compteur temporel ; elle reste stable au redémarrage et invalide une analyse après
+une nouvelle déclaration. La migration additive V2026113003 conserve les anciennes
+parties et leurs migrations ; elle ne fabrique pas de positions historiques manquantes.
+
+Ce raccordement reste un parcours local à compte unique. Aucun nouveau test
+d’intégration n’est ajouté ni exécuté localement à la demande de l’utilisateur.
+Les builds sont vérifiés et la CI existante s’exécute normalement lors du push.

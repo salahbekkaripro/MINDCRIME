@@ -9,7 +9,8 @@ import './modules.css';
 createRoot(document.getElementById('root')!).render(<React.StrictMode>
   <nav className="module-nav" aria-label="Parcours autonomes">
     <span>MINDCRIME</span>
-    <a href="/">Témoignages · D2</a>
+      <a href="/">Enquête commune</a>
+    <a href="/temoignages.html">Témoignages · D2</a>
     <a href="/generation.html" aria-current="page">Génération · D1</a>
     <a href="/chronologies.html">Déplacements · D3</a>
     <a href="/generation.html#interrogatoire">Interrogatoire · D4</a>

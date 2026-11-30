@@ -2,6 +2,7 @@ package fr.miage.mindcrime.moteur.interrogatoire;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * F4 (D4) : choix de la réponse d'un suspect à « Où étiez-vous à tel instant ? ».
@@ -37,6 +38,12 @@ public class SelecteurReponse {
      */
     public Reponse choisir(ScenarioInterrogatoire scenario, SuspectInterroge suspect,
                            int instant, List<Fait> faitsConnus) {
+        return choisir(scenario, suspect, instant, faitsConnus, fait -> true);
+    }
+
+    /** Raccordement optionnel aux contraintes supplémentaires de la partie. */
+    public Reponse choisir(ScenarioInterrogatoire scenario, SuspectInterroge suspect,
+                           int instant, List<Fait> faitsConnus, Predicate<Fait> contrainte) {
         if (!scenario.instantValide(instant)) {
             throw new IllegalArgumentException("instant hors de l'enquete : " + instant);
         }
@@ -49,7 +56,7 @@ public class SelecteurReponse {
 
         // Étapes 1, 3 et 4 : on essaie les candidats dans l'ordre, la vérité d'abord.
         for (String candidat : candidats(scenario, verite)) {
-            if (acceptable(scenario, candidat, instant, faitsConnus, profondeur)) {
+            if (acceptable(scenario, candidat, instant, faitsConnus, profondeur, contrainte)) {
                 return new Reponse(candidat, !candidat.equals(verite));
             }
         }
@@ -72,7 +79,12 @@ public class SelecteurReponse {
     /** Une réponse est acceptable si elle est cohérente, non accusatrice, et ne mène pas à une impasse. */
     boolean acceptable(ScenarioInterrogatoire scenario, String lieu, int instant,
                        List<Fait> faits, int profondeurRestante) {
-        if (!coherent(scenario.plan(), lieu, instant, faits)) {
+        return acceptable(scenario, lieu, instant, faits, profondeurRestante, fait -> true);
+    }
+
+    boolean acceptable(ScenarioInterrogatoire scenario, String lieu, int instant,
+                       List<Fait> faits, int profondeurRestante, Predicate<Fait> contrainte) {
+        if (!contrainte.test(new Fait(lieu, instant)) || !coherent(scenario.plan(), lieu, instant, faits)) {
             return false;
         }
         if (accusatrice(scenario, lieu, instant)) {
@@ -93,7 +105,7 @@ public class SelecteurReponse {
             }
             boolean existeUneSuite = false;
             for (String autre : scenario.plan().lieux()) {
-                if (acceptable(scenario, autre, voisin, avecCandidat, profondeurRestante - 1)) {
+                if (acceptable(scenario, autre, voisin, avecCandidat, profondeurRestante - 1, contrainte)) {
                     existeUneSuite = true;
                     break;
                 }

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 
 type Hypothese = { affectations: Record<string, string> };
 const raisonsPubliques = {
+  DECLARATIONS_CONTRADICTOIRES: 'Les faits retenus se contredisent : aucune conclusion certaine ne peut être établie.',
   INFORMATIONS_INSUFFISANTES: 'Les informations disponibles ne permettent pas de trancher.',
   HORAIRE_INCONNU: 'L’heure de départ est inconnue.',
   VERIFICATION_LOGIQUE_INDISPONIBLE: 'La cohérence des déclarations reste à vérifier.',
@@ -19,8 +20,8 @@ const titres = {
   PLUSIEURS_SCENARIOS: 'Plusieurs scénarios compatibles',
   INDETERMINE: 'Conclusion indéterminée'
 };
-function libelle(h: Hypothese) {
-  return Object.entries(h.affectations).map(([k, v]) => k + ' : ' + v).join(', ') || 'Tous les scénarios';
+function libelle(h: Hypothese, noms: Record<string, string> = {}) {
+  return Object.entries(h.affectations).map(([k, v]) => k + ' : ' + (noms[v] ?? v)).join(', ') || 'Tous les scénarios';
 }
 
 async function lire(partieId: string, method: 'GET' | 'POST', signal?: AbortSignal): Promise<Analyse | null> {
@@ -64,20 +65,20 @@ function VuePartie({ partieId }: { partieId: string }) {
   </section>;
 }
 
-export function Resultat({ analyse }: { analyse: Analyse }) {
+export function Resultat({ analyse, noms = {} }: { analyse: Analyse; noms?: Record<string, string> }) {
   return <>
       <h3>{titres[analyse.conclusion]}</h3>
       <p>Révision {analyse.revision}{!analyse.exhaustive && ' · Recherche interrompue'}
         {analyse.coupableUnique && ' · Un seul suspect possible'}</p>
       {analyse.compatibles.length > 0 && <><h4>Scénarios compatibles</h4>
-        <ul>{analyse.compatibles.map((h, i) => <li key={i}>{libelle(h)}</li>)}</ul></>}
+        <ul>{analyse.compatibles.map((h, i) => <li key={i}>{libelle(h, noms)}</li>)}</ul></>}
       {analyse.nonResolus.length > 0 && <><h4>Scénarios à vérifier</h4>
-        <ul>{analyse.nonResolus.map((h, i) => <li key={i}>{libelle(h)}
+        <ul>{analyse.nonResolus.map((h, i) => <li key={i}>{libelle(h, noms)}
           <ul>{(h.raisons ?? ['INFORMATIONS_INSUFFISANTES']).map(r => <li key={r}>
             {raisonsPubliques[r] ?? raisonsPubliques.INFORMATIONS_INSUFFISANTES}</li>)}</ul>
         </li>)}</ul></>}
       {analyse.eliminations.length > 0 && <><h4>Hypothèses écartées</h4>
-        <ul>{analyse.eliminations.map((e, i) => <li key={i}><strong>{libelle(e.hypothese)}</strong>
+        <ul>{analyse.eliminations.map((e, i) => <li key={i}><strong>{libelle(e.hypothese, noms)}</strong>
           <ul>{e.motifs.map((m, j) => <li key={j}>{m.description} ({m.indices.join(', ')})</li>)}</ul>
         </li>)}</ul></>}
     </>;
