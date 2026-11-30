@@ -161,9 +161,16 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', args.version):
         raise SystemExit('Version invalide : format attendu vX.Y.Z ou vX.Y.Z-suffixe.')
+    rendus = {'v0.0.1': 'R1', 'v0.1.0': 'R2'}
+    if args.version in rendus:
+        command = [sys.executable, '-B', str(DOC_ROOT / 'outils/generate_rendu.py'), rendus[args.version]]
+        if args.output:
+            command += ['--output', str(args.output)]
+        subprocess.run(command, check=True)
+        return
     dirty = worktree_is_dirty()
 
-    destination = args.output or DOC_ROOT / 'releases' / args.version
+    destination = args.output or DOC_ROOT / 'rendus' / args.version
     if destination.exists():
         raise SystemExit(f'Release déjà présente, aucun écrasement autorisé : {destination}')
     destination.parent.mkdir(parents=True, exist_ok=True)

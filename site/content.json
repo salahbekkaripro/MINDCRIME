@@ -1,0 +1,37 @@
+{
+  "D1": {
+    "domaine": "Génération",
+    "titre": "Construire une enquête déductible",
+    "algorithme": "Backtracking et sélection gloutonne",
+    "description": "Une graine reproductible, une chronologie cohérente et des indices visibles permettant d’isoler un coupable. Une exploration interrompue reste signalée comme incomplète.",
+    "livraison": "Modèle Java pur, stockage JPA, API de génération et écran de création d’enquête."
+  },
+  "D2": {
+    "domaine": "Contraintes",
+    "titre": "Faire apparaître les contradictions",
+    "algorithme": "Propagation de contraintes unaires",
+    "description": "Des témoignages structurés sont rapprochés par suspect et instant. Les incompatibilités conservent leurs sources ; une donnée manquante ne devient pas une contradiction.",
+    "livraison": "Moteur de faits et provenance, transactions JDBC, API et interface de témoignages."
+  },
+  "D3": {
+    "domaine": "Chronologies",
+    "titre": "Confronter un alibi aux trajets",
+    "algorithme": "Double recherche Dijkstra",
+    "description": "Le graphe distingue un trajet prouvé et une borne optimiste. Le verdict reste non vérifiable lorsque les durées connues ne suffisent pas à conclure.",
+    "livraison": "Réseaux et historique persistés, API de vérification et affichage du trajet minimal."
+  },
+  "D4": {
+    "domaine": "Interrogatoires",
+    "titre": "Donner aux suspects une mémoire",
+    "algorithme": "Backtracking avec anticipation bornée",
+    "description": "Les réponses tiennent compte du rôle du suspect, des faits connus et des déplacements. Les preuves révélées sont conservées par partie.",
+    "livraison": "Sélecteur Java, mémoire persistée, API et écran d’interrogatoire."
+  },
+  "D5": {
+    "domaine": "Déduction",
+    "titre": "Expliquer les hypothèses restantes",
+    "algorithme": "Recherche en profondeur avec élagage certain",
+    "description": "Les scénarios impossibles sont écartés avec un motif visible. Le moteur distingue coupable unique, scénario unique et résultat indéterminé, sous un budget d’exploration.",
+    "livraison": "Évaluateurs injectés, analyses par révision et visibilité, API et interface de déduction."
+  }
+}

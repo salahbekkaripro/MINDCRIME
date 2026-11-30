@@ -55,3 +55,16 @@ Le backend et ses tests sont développés en priorité, puis chaque fonctionnali
 Avant le dépôt : vérifier les identités Git, les résultats applicatifs réellement disponibles, le dossier et son PDF, les badges, la déclaration IA, la page et les pièces de release. Puis consigner le SHA exact et fournir son URL dans le devoir. Chaque membre effectue son dépôt individuel. Le rendu des identifiants utilise, lui, l’URL du profil développeur, pas celle d’un commit.
 
 À ce stade, aucune CI, publication de page, release automatique ou application n’est opérationnelle. Aucun tag futur ni historique Git n’est créé ou modifié par ce planning.
+
+
+## Organisation documentaire par rendu
+
+Les dossiers préparés se trouvent désormais dans [doc/rendus/](../rendus/README.md) :
+R1-lancement et R2-premieres-fonctionnalites. Les sources communes et individuelles
+restent respectivement dans `doc/equipe/` et `doc/membres/`.
+`make -C doc rendus` prépare les deux dossiers ; `make -C doc rendu-r2` actualise
+R2 uniquement si sa copie générée est intacte. Les originaux R1 restent inchangés.
+Le manifeste consigne les sources, le commit de base et les modifications locales ;
+il ne prouve pas une publication, un dépôt à l'échéance ou une revue humaine.
+Les futurs rendus seront ajoutés avec leur contenu réel. L'ancien répertoire
+`doc/releases/` conserve un renvoi, sans deuxième copie des dossiers.

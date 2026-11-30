@@ -180,7 +180,7 @@ def radar(data_path, svg_path):
     return drawing
 
 
-def parse(source, data_path, svg_path):
+def parse(source, data_path, svg_path, source_dir=None):
     lines = source.splitlines()
     flow = []
     index = 0
@@ -202,6 +202,17 @@ def parse(source, data_path, svg_path):
             flow.append(Preformatted('\n'.join(block), code))
         elif line == '![Part IA par compétence](part-ia.svg)':
             flow.append(radar(data_path, svg_path))
+        elif line in ('![Répartition collective IA et équipe](rapport-collectif-r2-ia-equipe.svg)',
+                      '![Répartition collective IA et équipe](usage-ia/araignee-collective.svg)'):
+            from ia_radars import collective_comparison
+            if source_dir is None:
+                raise ValueError('Répertoire source requis pour le graphique IA/équipe.')
+            data_dir = source_dir / 'usage-ia/bilans-individuels'
+            drawing = collective_comparison(A4[0] - 84, data_dir if data_dir.is_dir() else None)
+            target = source_dir / line.split('](', 1)[1][:-1]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            renderSVG.drawToFile(drawing, str(target))
+            flow.extend([drawing, Spacer(1, 7)])
         elif line.startswith('# '):
             flow.append(Paragraph(inline(line[2:]), heading))
         elif line.startswith('## '):
@@ -303,7 +314,7 @@ def main():
                                  topMargin=62, bottomMargin=47,
                                  title=args.title,
                                  author='Équipe MINDCRIME')
-    document.build(parse(source, args.data, args.svg), onFirstPage=footer, onLaterPages=footer)
+    document.build(parse(source, args.data, args.svg, args.source.parent), onFirstPage=footer, onLaterPages=footer)
     if args.expected_pages and len(page_count) != args.expected_pages:
         raise RuntimeError(
             f'Conversion refusée : {len(page_count)} pages au lieu de {args.expected_pages} ; '
