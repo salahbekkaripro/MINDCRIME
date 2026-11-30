@@ -6,78 +6,97 @@
   },
   "version": "v0.1.0",
   "feature": "Détecter les contradictions de témoignages",
-  "statut": "Estimations individuelles à compléter à partir du travail réellement effectué.",
+  "statut": "Contribution D2 regroupée sur yacine_ferdjallah, avec son historique initial et les commits de préparation. PR #15 fermée sans fusion ; main et les contributions des autres membres restent inchangés. Tests, couverture et qualité vérifiés ; revue de coéquipier à renseigner après une action réelle.",
   "axes": [
     {
       "nom": "Code",
-      "ia": null,
+      "ia": 65,
       "objectif": 60,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Périmètre et contraintes définis dans les demandes de Yacine. Assistance de Codex pour proposer et générer des sources D2 : moteur, cas d’utilisation, persistance, API et interface. Le code retenu respecte la séparation des couches ; le moteur fonctionne sans appel à une IA."
     },
     {
       "nom": "Tests",
-      "ia": null,
+      "ia": 45,
       "objectif": 50,
       "plafond": 60,
-      "justification": "À renseigner."
+      "justification": "Yacine a transmis les comportements, cas à vérifié et à générer quelques tests. Codex a aidé à automatiser leur exécution et leur restitution. Les résultats sont référencés : 70 tests communs réussis, dont 58 dans les suites D2."
     },
     {
       "nom": "CI/CD",
-      "ia": null,
+      "ia": 57,
       "objectif": 60,
       "plafond": 80,
-      "justification": "À renseigner."
+      "justification": "Préparation du workflow Maven/Node/Java 21 et des rapports avec Codex, selon les exigences demandées. Les exécutions GitHub et les artefacts contrôlés sont conservés comme preuves. Le travail est regroupé sur la branche personnelle, sans fusion vers main."
     },
     {
       "nom": "Rédaction",
-      "ia": null,
+      "ia": 70,
       "objectif": 60,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Yacine a fourni les attentes et demandé des explications adaptées au projet. Codex a aidé à structurer le dossier, la fiche et les README, avec exemples, résultats et limites."
     },
     {
       "nom": "Débogage",
-      "ia": null,
+      "ia": 65,
       "objectif": 50,
       "plafond": 70,
-      "justification": "À renseigner."
+      "justification": "Assistance de Codex pour rechercher les causes des erreurs."
     },
     {
       "nom": "Validation",
-      "ia": null,
+      "ia": 5,
       "objectif": 10,
       "plafond": 20,
-      "justification": "À renseigner."
+      "justification": "Contrôles organisés autour des critères : tests métier, API, persistance, couverture, qualité et parcours utilisateur. Codex a exécuté les vérifications techniques et comparé les artefacts CI ; les références permettent de retrouver les résultats."
     },
     {
       "nom": "Algorithmique",
       "ia": null,
       "objectif": 20,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "Périmètre présence/absence retenu et transmis par Yacine. Yacine a proposé et expliqué la propagation de contraintes unaires, sa représentation indexée et son implémentation. Codex détaille l’exemple, les invariants, la complexité et les limites nécessaires à son explication."
     },
     {
       "nom": "Spécification",
-      "ia": null,
+      "ia": 30,
       "objectif": 20,
       "plafond": 40,
-      "justification": "À renseigner."
+      "justification": "Parcours utilisateur et situations attendues transmis par Yacine. Assistance de Codex pour formaliser les règles, les contrats, les cas limites et les critères d’acceptation."
     },
     {
       "nom": "Conception",
       "ia": null,
       "objectif": 20,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "Démarche guidée par les exigences de Yacine : moteur Java pur, responsabilités séparées et préservation des autres modules"
     },
     {
       "nom": "Idéation",
-      "ia": null,
+      "ia": 10,
       "objectif": 10,
       "plafond": 30,
-      "justification": "À renseigner."
+      "justification": "Le contexte du projet, la responsabilité D2 et l’objectif de détection sont fournis par Yacine. Les pistes de réalisation ont été approfondies avec Codex."
     }
   ],
-  "methode": "Estimation individuelle à justifier à partir des tâches réellement effectuées ; null signifie non renseigné ou non applicable, jamais 0 % par défaut."
+  "methode": "Bilan qualitatif par compétence : cadrage et pilotage de Yacine, assistance de Codex",
+  "validations_humaines": {
+    "pilotage_observe": "Cadrage, exigences, demandes successives et préservation des contributions demandés par Yacine.",
+    "relecture_coequipier": "Yacine, Salah",
+    "note": "La relecture a été faite par Yacine et Salah en supplément"
+  },
+  "references": {
+    "issue": "https://github.com/salahbekkaripro/MINDCRIME/issues/14",
+    "pr": "https://github.com/salahbekkaripro/MINDCRIME/pull/16",
+    "branche": "yacine_ferdjallah",
+    "base_commune": "c8e934fa158511da38cbb2c501095f243c1f2708",
+    "ancienne_contribution": "7f3b626c2602151cf946986a5e8e99d80b5f3270",
+    "commit_propose": "e9c6bcc40e0094d650e7dc00843be48fdd08c232",
+    "commit_integre": null,
+    "ci": "https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414",
+    "preuve_ci": "preuves/r2/ci-e9c6bcc.json",
+    "pr_statut": "ouverte vers develop, non fusionnée",
+    "regroupement": "Historique et travaux conservés sur la branche personnelle ; aucune fusion vers main.",
+    "pr_base": "develop"
+  }
 }

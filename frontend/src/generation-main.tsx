@@ -1,0 +1,16 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from './App';
+import './styles.css';
+import './modules.css';
+
+// Point d'entrée commun : les composants, le client et le CSS D1 restent inchangés.
+createRoot(document.getElementById('root')!).render(<React.StrictMode>
+  <nav className="module-nav" aria-label="Parcours autonomes">
+    <span>MINDCRIME</span>
+    <a href="/">Témoignages · D2</a>
+    <a href="/generation.html" aria-current="page">Génération · D1</a>
+      <a href="/chronologies.html">Déplacements · D3</a>
+  </nav>
+  <App />
+</React.StrictMode>);

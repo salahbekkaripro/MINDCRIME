@@ -1,0 +1,9 @@
+.module-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #0d1821; color: #dbe5eb; padding: 12px 5%; border-bottom: 1px solid #34434e; }
+.module-nav > span { font-weight: 700; letter-spacing: .08em; margin-right: 12px; }
+.module-nav a { font-size: .9rem; text-decoration: none; border: 1px solid #435562; border-radius: 5px; padding: 8px 13px; }
+.module-nav a[aria-current] { color: #f3cc8f; border-color: #c1995e; background: #25333c; }
+@media (max-width: 600px) {
+  .module-nav { padding: 12px; gap: 8px; }
+  .module-nav > span { width: 100%; }
+  .module-nav a { font-size: .85rem; }
+}
