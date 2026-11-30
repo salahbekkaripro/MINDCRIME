@@ -1,5 +1,7 @@
 # MINDCRIME
 
+Consulter les [rendus R1 et R2](doc/rendus/README.md) et le [sommaire documentaire](doc/README.md).
+
 [![Tag commun v0.1.0](https://img.shields.io/badge/tag_commun-v0.1.0-blue)](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.0)
 ![Licence à définir](https://img.shields.io/badge/licence-à_définir-lightgrey)
 [![CI branche D2](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml/badge.svg?branch=yacine_ferdjallah)](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml?query=branch%3Ayacine_ferdjallah)
@@ -90,7 +92,7 @@ La démarche suivra l’ordre **idéation → back → tests → API REST → fr
 | Araignée IA, dix axes, dans le dossier et par livraison | Bilan R1 dans `doc/equipe/part-ia.json` ; bilan individuel dans chaque `doc/membres/<membre>/part-ia.json` ; assemblage par release |
 | CI, couverture et qualité | Mesures locales et CI Java 21 de la contribution D2 vérifiées ; rapports et périmètre dans le bilan R2 |
 | Documentation construite en CI, jointe aux releases avec le JAR | À implémenter ; aucune release automatique disponible |
-| Page de projet publiée | À créer et publier ; adresse cible `https://salahbekkaripro.github.io/MINDCRIME/`, non annoncée comme active |
+| Page de projet | Site documentaire et workflow GitHub Pages préparés dans [site/](site/README.md) ; publication distante à activer et vérifier |
 | Conteneurisation en v0.2.0 | Prévue ; PostgreSQL sous Compose envisagé dès v0.1.0 |
 | Attribution des commits aux comptes des étudiants | Contributions individuelles identifiables par le compte développeur de chaque membre |
 

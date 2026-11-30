@@ -64,7 +64,7 @@ REST est prévu sous `/api/v1`, avec OpenAPI et erreurs `problem+json`. WebSocke
 ## État au moment de la rédaction
 
 - Le premier dossier R1 est publié au commit `3f51020`, tagué `v0.0.1`. Ne pas modifier ce tag ou réécrire ce commit.
-- Le dossier R1 historique est [doc/equipe/dossier.md](doc/equipe/dossier.md), compilé en [doc/equipe/dossier.pdf](doc/equipe/dossier.pdf), de quatre pages A4. Les contributions courantes sont séparées dans `doc/membres/` et seront assemblées sous `doc/releases/<version>/` après intégration.
+- Le dossier R1 historique est [doc/equipe/dossier.md](doc/equipe/dossier.md), compilé en [doc/equipe/dossier.pdf](doc/equipe/dossier.pdf), de quatre pages A4. Les contributions courantes sont séparées dans `doc/membres/` et sont assemblées par rendu sous `doc/rendus/` après intégration ; le [sommaire documentaire](doc/README.md) donne les chemins de R1 et R2. Les originaux historiques restent conservés.
 - Un **socle backend non web** est préparé sur la branche D5 : Java 21, Spring Boot 4.0.8, Maven Wrapper 3.3.4 utilisant Maven 3.9.11. Il compile, produit un JAR et initialise le contexte Spring ; il ne fournit pas encore de serveur REST ou de partie jouable.
 - Les sources fournissent désormais le parcours D2 : moteur de contradictions Java pur, cas d'utilisation, stockage JDBC, migrations Flyway, API REST Spring Boot et écran React/TypeScript. Le profil local utilise H2 sur disque ; PostgreSQL reste un profil à tester réellement. Le compte et les référentiels de démonstration sont des adaptateurs provisoires, pas le travail de D1 ou D4. La cible Java reste 21 ; les types et le numéro de migration D2 ne sont pas des contrats communs approuvés. Voir `backend/README.md` et la fiche F2 de D2 pour les commandes, résultats vérifiés et limites.
 - Les sources D1 de `main` sont rapprochées de D2 : génération, persistance JPA, API et écran dans le même serveur et la même interface. Le socle actuel est aligné sur Boot 3.5 de `main`, avec React 19 commun, pour garder les fichiers et tests D1 strictement identiques à GitHub. Les pages sont séparées et la sécurité D2 est limitée à ses routes. Les deux SQL publiés sont inchangés ; Flyway recherche la racine des migrations et accepte la V1 D1 hors ordre sur une ancienne base D2. Les 70 tests de cohabitation et les frontières identifiants/temps sont décrits dans [INTEGRATION_D1_D2.md](doc/equipe/INTEGRATION_D1_D2.md). Aucune passerelle entre enquête D1 et dossier D2 ni intégration des cinq domaines n'est déclarée réalisée. Vérifier Git pour savoir si ces adaptations sont locales ou publiées.
@@ -132,3 +132,10 @@ les vrais faits visibles et vérificateurs. Les identifiants et dates sont adapt
 explicitement ; les anciennes parties restent dans leurs parcours autonomes.
 Les descriptions de démonstrations ci-dessus sont des états historiques. Vérifier
 Git et la fiche pour les références publiées et les limites de vérification.
+
+## Site documentaire
+
+Les sources de `site/` préparent un site GitHub Pages : présentation, cinq contributions,
+rendus PDF et HTML et araignée collective. Voir [site/README.md](site/README.md) et
+[la fiche de préparation](doc/equipe/SITE_WEB.md). La présence du site et du workflow
+ne prouve pas leur publication ; vérifier l'état distant avant d'annoncer une URL active.

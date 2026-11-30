@@ -1,0 +1,83 @@
+{
+  "membre": {
+    "id": "D4",
+    "nom": "Mohamet THIAM",
+    "github": "mhtthiam11"
+  },
+  "version": "v0.1.0",
+  "feature": "Interroger les suspects de manière cohérente",
+  "statut": "Estimations confirmées par le membre après implémentation et vérifications locales de F4.",
+  "axes": [
+    {
+      "nom": "Code",
+      "ia": 85,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "Code Java (moteur, cas d'utilisation, persistance, API), migration et écran React produits avec Claude à partir de la fiche ; exécution, lecture et corrections faites par moi. Dépasse le plafond : livraison réalisée en une soirée."
+    },
+    {
+      "nom": "Tests",
+      "ia": 80,
+      "objectif": 50,
+      "plafond": 60,
+      "justification": "Tests JUnit (invariants, impasse, reproductibilité) et MockMvc proposés par Claude ; exécutés et vérifiés en local par moi."
+    },
+    {
+      "nom": "CI/CD",
+      "ia": null,
+      "objectif": 60,
+      "plafond": 80,
+      "justification": "Non applicable : aucun workflow créé ni modifié dans le périmètre D4 pour v0.1.0."
+    },
+    {
+      "nom": "Rédaction",
+      "ia": 75,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "Fiche, dossier membre et ce bilan rédigés avec Claude, relus et complétés par moi (résultats constatés)."
+    },
+    {
+      "nom": "Débogage",
+      "ia": 50,
+      "objectif": 50,
+      "plafond": 70,
+      "justification": "Erreurs de compilation et d'exécution sur mon poste corrigées avec l'aide de Claude."
+    },
+    {
+      "nom": "Validation",
+      "ia": 20,
+      "objectif": 10,
+      "plafond": 20,
+      "justification": "Lancement des tests, du build front et démonstration du parcours S4 dans le navigateur faits par moi."
+    },
+    {
+      "nom": "Algorithmique",
+      "ia": 60,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Algorithme (backtracking avec anticipation) et ses deux règles proposés par Claude à partir de mon rôle D4 ; choix de la fenêtre du crime discuté ensemble ; je dois savoir l'expliquer et le dérouler. Dépasse le plafond."
+    },
+    {
+      "nom": "Spécification",
+      "ia": 50,
+      "objectif": 20,
+      "plafond": 40,
+      "justification": "Scénario, critères d'acceptation et contrats d'API formulés avec Claude à partir des attendus du cours. Dépasse le plafond."
+    },
+    {
+      "nom": "Conception",
+      "ia": 55,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Découpage en couches calqué sur la structure de D1 ; modèle proposé par Claude. Dépasse le plafond."
+    },
+    {
+      "nom": "Idéation",
+      "ia": 20,
+      "objectif": 10,
+      "plafond": 30,
+      "justification": "Rôle D4 et feature choisis en équipe en octobre ; reformulation de l'algorithme avec Claude."
+    }
+  ],
+  "methode": "Estimation individuelle à justifier à partir des tâches réellement effectuées ; null signifie non renseigné ou non applicable, jamais 0 % par défaut."
+}

@@ -37,7 +37,13 @@ repris du prototype MINDCRIME-demo assisté par IA. Codex restaure le travail,
 adapte les interfaces Boot/Jackson et les points d’entrée, ajoute les tests de
 cohabitation et d’erreur et rédige la documentation. Aucune modification manuelle
 humaine nouvelle n’est inventée. Les dix axes du [bilan IA](part-ia.json) sont
-conservés ; leurs taux restent non renseignés, sans les remplacer par 0 %.
+conservés. Le bilan individuel indique les estimations suivantes : Code
+70 %, Tests 80 %, Rédaction 50 %, Débogage 60 %, Validation 40 %, Algorithmique
+60 %, Spécification 60 %, Conception 70 % et Idéation 10 %. La CI/CD reste non
+renseignée, car le pipeline commun est réutilisé. Ces déclarations ne sont pas
+des mesures : les apports personnels Code, Tests, Rédaction et Algorithmique
+restent à préciser avec des exemples réels. Aucune intervention manuelle n'est
+ajoutée au bilan sans précision correspondante.
 
 La confirmation de relecture personnelle antérieure est historique. La relecture
 par un autre membre, son nom, sa date et l’approbation GitHub restent à obtenir.

@@ -1,0 +1,38 @@
+# Site documentaire MINDCRIME
+
+Le site présente le projet, les contributions D1 à D5, les rendus R1/R2 et l'araignée collective. Les rapports et annexes disposent d'une lecture HTML et de leurs fichiers téléchargeables. Il ne lance pas le backend Java.
+
+## Construire et consulter localement
+
+Depuis la racine du dépôt, avec Python 3.10 ou plus récent :
+
+```bash
+python3 -m venv .tools/site-docs
+.tools/site-docs/bin/python -m pip install -r site/requirements.txt
+.tools/site-docs/bin/python -B site/build.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
+```
+
+Ouvrir http://127.0.0.1:8000/. Le répertoire `site/dist/` est généré et ignoré par Git. La construction régénère les dossiers documentaires depuis leurs sources, avec leurs protections contre l'écrasement de modifications manuelles. Elle contrôle les liens locaux, les ressources et les ancres des pages HTML ; elle ne lance aucun test applicatif Java/React.
+
+Les dépendances Python sont isolées dans `.tools/`. Les polices DejaVu doivent être disponibles pour reproduire la pagination du rapport ; le workflow les installe explicitement.
+
+## Modifier le contenu
+
+- Présentation et structure : `site/index.html`.
+- Résumés des contributions : `site/content.json` ; identités lues dans `doc/membres/index.json`.
+- Apparence et menu accessible : `site/site.css`, `site/site.js`.
+- Rapports et bilans IA : sources de `doc/equipe/` et `doc/membres/`, assemblées par les outils documentaires.
+- Construction : `site/build.py`. Les liens relatifs fonctionnent aussi sous le préfixe `/MINDCRIME/` de GitHub Pages.
+
+## Publication GitHub Pages
+
+Le workflow `.github/workflows/pages.yml` construit un aperçu lors des PR concernées. Après intégration sur `main`, il prépare les documents et publie sur GitHub Pages. Il peut aussi être déclenché manuellement depuis `main`.
+
+Le dépôt doit d'abord avoir GitHub Pages activé avec **GitHub Actions** comme source. L'adresse attendue est `https://salahbekkaripro.github.io/MINDCRIME/` ; ce fichier ne prouve pas son activation ni un déploiement réussi. Les jobs de publication déclarent uniquement les permissions Pages/OIDC nécessaires, sans secret supplémentaire ; le workflow applicatif reste séparé.
+
+L'activation distante, le commit, le push et la fusion suivent les autorisations de l'utilisateur et les règles Git du dépôt. Aucun contournement de protection n'est nécessaire à la construction locale.
+
+## Traçabilité
+
+Site, conversion documentaire et workflow préparés avec Codex à la demande de l'utilisateur, à partir des contributions du dépôt. Les données et limites sont reprises des bilans existants ; aucune revue humaine ou validation fonctionnelle supplémentaire n'est déduite de la construction du site.

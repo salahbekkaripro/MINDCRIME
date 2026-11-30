@@ -6,5 +6,6 @@
 .data/
 **/node_modules/
 frontend/dist/
+site/dist/
 *.tsbuildinfo
 .DS_Store
