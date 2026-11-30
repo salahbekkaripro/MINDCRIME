@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { Interrogatoire } from './components/Interrogatoire';
 import './styles.css';
 import './modules.css';
 
@@ -10,7 +11,9 @@ createRoot(document.getElementById('root')!).render(<React.StrictMode>
     <span>MINDCRIME</span>
     <a href="/">Témoignages · D2</a>
     <a href="/generation.html" aria-current="page">Génération · D1</a>
-      <a href="/chronologies.html">Déplacements · D3</a>
+    <a href="/chronologies.html">Déplacements · D3</a>
+    <a href="/generation.html#interrogatoire">Interrogatoire · D4</a>
   </nav>
   <App />
+  <section id="interrogatoire"><Interrogatoire /></section>
 </React.StrictMode>);

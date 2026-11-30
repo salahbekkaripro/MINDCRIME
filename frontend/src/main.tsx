@@ -11,6 +11,7 @@ function App() {
       <a href="/" aria-current="page">Témoignages · D2</a>
       <a href="/generation.html">Génération · D1</a>
       <a href="/chronologies.html">Déplacements · D3</a>
+      <a href="/generation.html#interrogatoire">Interrogatoire · D4</a>
     </nav>
     <TemoignagesApp />
   </>;

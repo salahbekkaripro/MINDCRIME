@@ -1,6 +1,6 @@
-# Backend métier MINDCRIME — D1 et D2
+# Backend métier MINDCRIME — D1 à D4
 
-Ce module fournit deux parcours autonomes : génération d'enquête D1 avec stockage JPA et contradictions D2 avec stockage JDBC. Ils partagent le serveur Spring Boot 3.5.0 et les migrations Flyway ; l’authentification et la protection CSRF restent propres aux routes D2, tout en gardant leurs moteurs Java purs et leurs données distinctes. Le profil `demo` utilise H2 sur disque ; le profil PostgreSQL reste à tester réellement. Les identifiants D1, les UUID D2 et leurs temps ne sont pas convertis implicitement. Les choix, sources GitHub et limites sont détaillés dans la [fiche de cohabitation D1/D2](../doc/equipe/INTEGRATION_D1_D2.md).
+Le socle D1/D2 fournit deux parcours autonomes : génération d'enquête D1 avec stockage JPA et contradictions D2 avec stockage JDBC. Ils partagent le serveur Spring Boot 3.5.0 et les migrations Flyway ; l’authentification et la protection CSRF restent propres aux routes D2, tout en gardant leurs moteurs Java purs et leurs données distinctes. Le profil `demo` utilise H2 sur disque ; le profil PostgreSQL reste à tester réellement. Les identifiants D1, les UUID D2 et leurs temps ne sont pas convertis implicitement. Les choix, sources GitHub et limites sont détaillés dans la [fiche de cohabitation D1/D2](../doc/equipe/INTEGRATION_D1_D2.md).
 
 ## Prérequis et vérification
 
@@ -111,3 +111,26 @@ Pour D1, choisir « Génération · D1 », générer une enquête avec la graine
 Références techniques consultées : [modules Spring Boot 4](https://docs.spring.io/spring-boot/4.0/reference/using/build-systems.html), [protection CSRF](https://docs.spring.io/spring-security/reference/7.0/servlet/exploits/csrf.html).
 
 Le build minimal D2 initial est maintenant rapproché du parcours D1 repris de GitHub, sans modifier leurs moteurs. Le Wrapper et son JAR proviennent de la distribution Apache officielle `org.apache.maven.wrapper:maven-wrapper-distribution:3.3.4:bin`. Le script Windows recherche `.mvn` à partir de son propre dossier pour fonctionner depuis la racine du dépôt. Le [bilan individuel renseigné par Yacine](../doc/membres/D2-yacine-ferdjallah/part-ia.md) décrit les contributions et les estimations d’assistance IA D2 à partir de son JSON. Ces déclarations restent distinctes des résultats de tests, de couverture et de CI référencés. Les sources D1 restent attribuées à Mohamed.
+
+
+## Simulation d’intégration D3/D4 — 30 novembre 2026
+
+La branche temporaire de simulation ajoute les déplacements D3 (Dijkstra, réseau MANOIR,
+statuts COMPATIBLE/INCOMPATIBLE/NON_VERIFIABLE et historique) et les interrogatoires D4
+(scénario autonome écrit à la main, réponses et historique). Les routes D3/D4 utilisent
+la table `partie` de D1 ; les dossiers UUID et les droits D2 restent distincts.
+L’API D3 est sous `/api/v1/reseaux/{id}` et `/api/v1/parties/{id}/deplacements/verifications`.
+L’API D4 est sous `/api/v1/interrogatoires/scenario` et `/api/v1/parties/{id}/interrogatoires`.
+
+Le défaut constaté de perte des preuves entre deux questions D4 est corrigé par une
+migration additive `V2026113001__d4_preuves_revelees.sql`, un port transactionnel et un
+verrou de ligne sur la partie. Les preuves sont cumulées côté serveur ; la lecture de
+l’historique, le choix de réponse et son enregistrement sont atomiques. La migration V4
+et les moteurs publiés restent inchangés. Les révélations antérieures à cette correction
+n’étaient pas stockées et ne peuvent pas être reconstruites : pour une ancienne partie D4,
+renvoyer les preuves déjà connues lors de sa reprise.
+
+Le [rapport de simulation](../doc/equipe/INTEGRATION_PR_2026-11-30.md) donne les résultats
+réels, les références exactes et les limites. Les résultats D1/D2 plus haut sont historiques ;
+ils ne représentent pas la totalité des tests de cette simulation. Aucun fichier Docker
+n’est fourni par les contributions examinées. Aucune fusion distante n’est effectuée.
