@@ -12,7 +12,8 @@ function Page() {
   return <>
     <nav className="module-nav" aria-label="Parcours autonomes">
       <span>MINDCRIME</span>
-      <a href="/">Témoignages · D2</a>
+      <a href="/">Enquête commune</a>
+      <a href="/temoignages.html">Témoignages · D2</a>
       <a href="/generation.html">Génération · D1</a>
       <a href="/chronologies.html">Déplacements · D3</a>
       <a href="/generation.html#interrogatoire">Interrogatoire · D4</a>

@@ -6,7 +6,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        temoignages: 'index.html',
+        jeu: 'index.html',
+        temoignages: 'temoignages.html',
         generation: 'generation.html',
         chronologies: 'chronologies.html',
         deductions: 'deductions.html',

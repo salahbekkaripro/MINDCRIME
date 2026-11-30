@@ -120,3 +120,15 @@ contraintes D2 ou aux déplacements D3. Une recherche interrompue et les informa
 manquantes conservent l’incertitude. Les résultats sont stockés par partie,
 révision et visibilité. L’état de publication et les revues doivent être lus dans
 Git/GitHub et la fiche, sans déduire une approbation humaine du seul succès des tests.
+
+
+## Parcours partagé D1–D5
+
+Le raccordement collectif décrit dans `doc/equipe/INTEGRATION_PARCOURS.md` fournit
+un accueil commun et une partie persistée partagée. D1 génère l’enquête ; les
+positions privées restent côté serveur pour D4. Les réponses deviennent des
+faits D2, le graphe D1 alimente un réseau D3 à un créneau par liaison, et D5 reçoit
+les vrais faits visibles et vérificateurs. Les identifiants et dates sont adaptés
+explicitement ; les anciennes parties restent dans leurs parcours autonomes.
+Les descriptions de démonstrations ci-dessus sont des états historiques. Vérifier
+Git et la fiche pour les références publiées et les limites de vérification.
