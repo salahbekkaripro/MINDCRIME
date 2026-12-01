@@ -75,7 +75,7 @@ Docker. Les [instructions Docker](doc/equipe/DOCKER.md) détaillent le fonctionn
 ### Avec le JAR d’une version publiée
 
 Avec Java 21 ou plus récent, télécharger `mindcrime.jar` depuis la
-[release R2](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.0),
+[release R2](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.3),
 puis lancer dans le dossier du fichier :
 
 ```bash
@@ -156,11 +156,10 @@ et la [documentation d’architecture](doc/equipe/ARCHITECTURE.md).
 | Rendu | Contenu | Rapport | Release |
 | --- | --- | --- | --- |
 | R1 | Présentation du projet, équipe et conception initiale. | [PDF](doc/rendus/R1-lancement/rapport.pdf) | [v0.0.1](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) |
-| R2 | Contributions des cinq membres, intégration et bilan collectif. | [PDF](doc/rendus/R2-premieres-fonctionnalites/rapport.pdf) | [v0.1.0](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.0) |
+| R2 | Contributions des cinq membres, intégration et bilan collectif. | [PDF](doc/rendus/R2-premieres-fonctionnalites/rapport.pdf) | [R2 · v0.1.3](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.3) |
 
 **Un rendu correspond à une release et à un PDF collectif de référence.**
-Les correctifs `v0.0.2` et `v0.1.1` sont uniquement des tags, rattachés à R1 et
-R2. Le JAR et l’archive contenant `lancer.sh` se trouvent dans la release R2.
+Les correctifs `v0.0.2`, `v0.1.1`, `v0.1.2` et `v0.1.3` restent rattachés à R1 ou R2, sans créer de rendu supplémentaire. Le tag initial de R2 reste `v0.1.0` ; sa page de release suit le correctif courant `v0.1.3`. Le JAR et l’archive contenant `lancer.sh` se trouvent dans la release R2.
 Les rapports publiés conservent leur état historique ; les dossiers sources
 peuvent ensuite évoluer avec le travail de l’équipe.
 

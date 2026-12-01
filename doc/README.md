@@ -7,9 +7,9 @@
 | R1 — lancement | [Dossier R1](rendus/R1-lancement/README.md) · [PDF historique](rendus/R1-lancement/rapport.pdf) |
 | R2 — premières fonctionnalités | [Dossier R2](rendus/R2-premieres-fonctionnalites/README.md) · [Rapport collectif PDF](rendus/R2-premieres-fonctionnalites/rapport.pdf) · [Markdown](rendus/R2-premieres-fonctionnalites/rapport.md) |
 
-Le [sommaire des rendus](rendus/README.md) explique leur contenu et leur statut. R2 consacre une page à chaque membre et rassemble l'araignée collective IA/équipe, les bilans individuels, les contributions, les références et les preuves disponibles. Les résultats déjà obtenus et les vérifications restant à effectuer sont distingués.
+Le [sommaire des rendus](rendus/README.md) explique leur contenu et leur statut. R2 consacre deux pages à chaque membre et rassemble l'araignée collective IA/équipe, les bilans individuels, les contributions, les références et les preuves disponibles. Les résultats déjà obtenus et les vérifications restant à effectuer sont distingués.
 
-Seules deux pages Releases sont conservées : R1/v0.0.1 et R2/v0.1.0, avec un PDF collectif chacune. Les correctifs v0.0.2 et v0.1.1 restent uniquement des tags ; leurs notes et téléchargements sont regroupés dans leur rendu. Le [catalogue](rendus/catalogue.json) conserve la correspondance des commits et la trace de la normalisation autorisée des anciens noms.
+Seules deux pages Releases sont conservées : R1/v0.0.1 et R2 (base v0.1.0, page de release actualisée sous v0.1.3), avec un PDF collectif chacune. Les correctifs v0.0.2, v0.1.1, v0.1.2 et v0.1.3 restent uniquement des tags ; leurs notes et téléchargements sont regroupés dans leur rendu. Le [catalogue](rendus/catalogue.json) conserve la correspondance des commits et la trace de la normalisation autorisée des anciens noms.
 
 Le [site documentaire publié](https://salahbekkaripro.github.io/MINDCRIME/) présente le projet, les rapports et leurs annexes en HTML et PDF. Le [guide du site](../site/README.md) décrit sa construction. Le déploiement du commit `f95b051` a réussi ; les modifications locales ultérieures n'y sont pas automatiquement visibles. Le workflow Pages est distinct de la CI applicative.
 

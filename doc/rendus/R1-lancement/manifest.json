@@ -2,7 +2,7 @@
   "generateur": "mindcrime-rendus-v1",
   "rendu": "R1",
   "version": "v0.0.1",
-  "commit_base": "56d0a5aa7459e2c8e06c315f29fd51ee13c14fe3",
+  "commit_base": "7e7cf95013a3f5e86fec0eaebb2a471628b88b1b",
   "repere_livraison": "v0.0.1",
   "commit_rendu": "3f510204be40aec7ed44b90e1880e4603c6a38c2",
   "patchs": [
@@ -10,7 +10,7 @@
   ],
   "rendu_pdf_outils": {},
   "modifications_locales": true,
-  "genere_le": "2026-12-01T09:54:22.590170+00:00",
+  "genere_le": "2026-12-01T13:47:12.050667+00:00",
   "sources_sha256": {
     "equipe/dossier.md": "32975d16b28dbd7383cf83461678d5f4d5e907e2bc0baf58c9c757a1f65ac09b",
     "equipe/part-ia.json": "42d22d9150cabd1293e1872db2023d49c2569fe93789b00db9dfe489abb4b8b8",
@@ -19,7 +19,7 @@
     "rendus/catalogue.json": "87a5462a53161177661d63d4b662e8362dfef947d4613b8d3d3199b58f6b62d8"
   },
   "fichiers": {
-    "README.md": "036c1c7c313c3e6dd47d8d47e96a8f32cf14ede7a8975f8cf0aa86f2797f8c1c",
+    "README.md": "d5304d36cc1fd83b1d45cf9c133a344cfc022cbbf7c95a96a24321f76a7d80b4",
     "rapport.md": "b084adc75b8b72ddf2e26249264ab8e3b12b097e31314ef03610c1b3da14bbda",
     "rapport.pdf": "9ee06c7dcccdd00f19319b26612745356a3db49e13d8f06f4187524a569430da",
     "usage-ia/part-ia.json": "42d22d9150cabd1293e1872db2023d49c2569fe93789b00db9dfe489abb4b8b8",

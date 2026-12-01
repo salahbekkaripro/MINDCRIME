@@ -111,8 +111,9 @@ Ces résultats ne couvrent pas les modifications locales ultérieures.
   décisions, contrats, limites, usages IA et prochaines étapes de chaque feature.
 - Dossiers générés : `doc/rendus/`, à actualiser par les outils, jamais à la main.
   Les pièces déjà publiées sur GitHub restent des références historiques.
-- Releases : R1 / `v0.0.1` et R2 / `v0.1.0`, un PDF collectif chacune. Les correctifs
-  `v0.0.2` et `v0.1.1` sont uniquement des tags. Le
+- Releases : R1 / `v0.0.1` et R2 (référence initiale `v0.1.0`, page actualisée sous
+  `v0.1.3`), un PDF collectif chacune. Les tags de correctifs restent rattachés
+  à ces deux rendus, sans nouvelle release par patch. Le
   [catalogue](doc/rendus/catalogue.json) et la [fiche de classement](doc/equipe/CLASSEMENT_RENDUS.md)
   expliquent la normalisation autorisée et sa sauvegarde.
 - Le PDF R1 original reste à quatre pages ; une correction du code ne demande pas

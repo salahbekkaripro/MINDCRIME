@@ -2,7 +2,7 @@
 
 **Master 1 MIAGE en apprentissage — Université Paris Nanterre — 2026–2027**
 
-**Bilan actualisé le 30 novembre 2026.** Première série de fonctionnalités, objectif v0.1.0. Référence applicative intégrée : [main au commit db4929c](https://github.com/salahbekkaripro/MINDCRIME/commit/db4929c1b5a59b22f758e1441905a0cad407e8d0). Ce bilan décrit l'état après les intégrations de novembre ; il ne constitue pas une preuve de dépôt à l'échéance R2 du 24 novembre ni une nouvelle release publiée.
+**Bilan actualisé le 1er décembre 2026 — correctif documentaire v0.1.3.** Première série de fonctionnalités, objectif v0.1.0. Référence applicative intégrée : [main au commit db4929c](https://github.com/salahbekkaripro/MINDCRIME/commit/db4929c1b5a59b22f758e1441905a0cad407e8d0). Les PR documentaires 26 à 29 et le dossier D5 sont repris dans cette actualisation, à raison de deux pages par contribution. Ce bilan décrit le socle applicatif après les intégrations de novembre ; il ne constitue pas une preuve de dépôt à l'échéance R2 du 24 novembre ni une nouvelle release publiée.
 
 ## Projet et résultats
 
@@ -65,6 +65,36 @@ Le graphe reste prédéfini et la difficulté n'est pas encore choisie par le jo
 
 <!-- pagebreak -->
 
+# D1 — Variables, autonomie et recul
+
+## Variables de la génération
+
+| Variable | Sens dans la feature |
+| --- | --- |
+| N, T, L, E | N suspects (3 à 6), T = 3 créneaux, L = 6 lieux et E = 8 liaisons. |
+| seed | Graine entière ; 42 et 5 suspects constituent l'exemple documenté et capturé. |
+| presences | Vérité privée : un lieu pour chaque couple suspect/créneau, soit N × T affectations. |
+| budgetNoeudsMax | Budget de recherche, 5 000 par défaut ; une interruption reste explicite. |
+| P, compatibles | P indices candidats ; suspects encore possibles après sélection. |
+
+Le backtracking a un arbre théorique O(L^(N × T)). Le budget borne les états visités, sans rendre le coût de chaque état indépendant du modèle. La sélection des indices est annoncée dans la fiche en O(N × P), suivie d'un contrôle O(N²) ; ces notations ne sont pas un benchmark. Les alternatives étudiées sont le tirage aléatoire avec rejet, la construction directe d'un cas unique et un solveur de contraintes général. Le choix conserve une recherche explicite et un contrôle d'unicité séparé.
+
+## Seule et raccordée
+
+La page `/generation.html` crée une partie, génère puis recharge une enquête. Le contrat autonome fournit trois routes : POST parties, POST enquetes et GET enquete. Le moteur fonctionne sans appeler D2 à D5, avec ses propres contraintes de déplacement et son vérificateur d'unicité.
+
+Dans le parcours commun, ses suspects et indices alimentent D2/D5, son graphe devient le réseau D3 et ses positions privées préparent les interrogatoires D4. La vérité terrain reste côté serveur. La génération n'est pas une désignation du coupable par le navigateur.
+
+## Prévu, réalisé et retour de Mohamed
+
+La génération à solution unique, les quatre couches et la séparation privé/public sont réalisées. Le graphe est encore fixe et la difficulté n'est pas choisie par le joueur ; difficulté et budget d'indices appartiennent à D1-B.
+
+Mohamed retient comme points positifs la conception de l'unicité, le moteur Java pur et le filtrage de la vérité terrain. Son retour critique porte sur les outils repris trop vite du modèle, la documentation initiale trop longue et les conventions d'intégration fixées tard. Il décrit une estimation IA faite après coup : elle porte sur le résultat produit, pas sur le temps humain. Tests reste à 45 % dans son JSON ; les dix axes sont conservés.
+
+Sources : [fiche F1](contributions/D1/features/v0.1.0-F1-enquete-solution-unique.md), [capture S1](preuves/D1/generation-s1.png), [bilan IA D1](usage-ia/bilans-individuels/D1.json). Les vérifications citées sont celles déclarées par l'auteur, sans nouvelle exécution locale pour cette rédaction.
+
+<!-- pagebreak -->
+
 # Contribution D2 Yacine FERDJALLAH
 
 **Domaine : contraintes. Feature : détecter les contradictions de témoignages.** Yacine traite les déclarations structurées du jeu et explique lesquelles ne peuvent pas être vraies ensemble. Il sépare la détection logique d'une conclusion de culpabilité : une contradiction indique un problème entre faits déclarés, sans désigner automatiquement le menteur ni le coupable.
@@ -99,6 +129,40 @@ Le dossier D2 documente 58 tests dans ses cinq suites au stade commun D1/D2, don
 La PR 16 intègre D2 dans develop. Le parcours partagé fournit ensuite les correspondances d'identifiants et de dates ; les réponses D4 alimentent les déclarations D2 et les résultats servent aux évaluateurs D5. Ce raccordement collectif ne modifie pas les règles du moteur de Yacine.
 
 Il n'y a ni compréhension automatique de texte libre, ni contrôle de trajets, ni noyau incompatible minimal dans cette première feature. L'absence de conflit ne prouve pas la vérité. Sources : [dossier D2](contributions/D2/dossier.md), [fiche D2](contributions/D2/features/v0.1.0-F2-contradictions.md), [bilan R2 D2](contributions/D2/R2.md).
+
+<!-- pagebreak -->
+
+# D2 — Variables, autonomie et limites
+
+## Vocabulaire de l'analyse
+
+Un témoignage est une occurrence ; un fait normalisé regroupe les occurrences identiques et leurs références. « Fait » ne signifie pas vérité. Un conflit rend deux faits incompatibles sans désigner un menteur ou un coupable.
+
+| Variable | Sens dans la feature |
+| --- | --- |
+| v, X_v | Clé partie/suspect/instant et lieu associé à cette clé. |
+| D(v) | Domaine de lieux compatibles ; des absences n'excluent pas les lieux inconnus. |
+| T, F | T occurrences reçues et F faits distincts après regroupement. |
+| K | Nombre de conflits distincts à restituer. |
+| L | Taille d'un domaine explicite dans l'alternative O(T × L). |
+
+Une présence en cuisine, une autre au jardin au même instant et un doublon cuisine donnent T = 3, F = 2, K = 1. La répétition ajoute une source, sans créer un autre conflit.
+
+L'indexation justifie le coût attendu O(T + K), sous l'hypothèse d'accès de hachage constants ; les tris, l'accès BD et HTTP restent hors de ce périmètre. K peut être quadratique : 200 présences distinctes au même instant produisent 19 900 paires en conflit. Ce coût n'est donc pas toujours linéaire en T. Un solveur ou un backtracking général ne sont pas nécessaires pour ces contraintes unaires.
+
+## Seule et raccordée
+
+D2 reçoit un instantané autorisé et renvoie une analyse ; un dépôt en mémoire permet un parcours autonome. L'application réelle fournit les références et les droits. D1 apporte les référentiels ; D4 produit des déclarations ; D3 vérifie les trajets entre instants ; D5 réutilise les conflits justifiés. Ces raccordements communs ne sont pas attribués à Yacine seul.
+
+Un témoignage contradictoire reste enregistré : HTTP 201 confirme sa création, pas sa vérité. Une panne technique annule au contraire l'écriture. La révision dépend des données accessibles, sans fuite d'une déclaration privée.
+
+## Prévu et réalisé
+
+La feature prévue est réalisée pour les témoignages structurés, avec moteur, JDBC transactionnel, API et interface. Les points solides sont la provenance, la déduplication et la distinction entre contradiction métier et panne. Les limites sont l'absence de texte libre, de chronologie multi-instants et de groupe incompatible minimal ; ces besoins ne sont pas simulés comme déjà livrés.
+
+Le bilan D2 précise désormais Algorithmique à 35 % et Conception à 30 %. Il sépare ces estimations de la couverture et conserve les objectifs/plafonds. Une relecture Yacine/Salah est déclarée, avec date et observations à préciser ; la présente synthèse n'invente pas de retour personnel supplémentaire.
+
+Sources : [dossier D2](contributions/D2/dossier.md), [fiche F2](contributions/D2/features/v0.1.0-F2-contradictions.md), [bilan lisible IA](contributions/D2/part-ia.md).
 
 <!-- pagebreak -->
 
@@ -139,6 +203,37 @@ Les durées sont fixes et symétriques ; la suite de déplacements avec fenêtre
 
 <!-- pagebreak -->
 
+# D3 — Variables, autonomie et recul
+
+## Variables du réseau
+
+| Variable | Sens dans la feature |
+| --- | --- |
+| V, E | Nombre de lieux et de liaisons du réseau. |
+| durée connue | Coût non négatif d'une liaison, exprimé en minutes. |
+| durée inconnue | Information manquante, pas un trajet gratuit prouvé. |
+| temps disponible | Écart entre l'heure d'arrivée déclarée et le départ, sans passage de minuit. |
+| trajet prouvé | Recherche sur les seules liaisons de durée connue. |
+| borne inférieure | Recherche optimiste où les durées inconnues valent temporairement zéro. |
+
+Dijkstra est retenu pour les poids non négatifs et la restitution d'un chemin. Les deux recherches conservent l'ordre O((V + E) log V) annoncé dans la fiche ; le facteur deux ne change pas cet ordre. Une borne optimiste trop longue peut prouver une impossibilité dans un réseau complet. Une durée inconnue ne suffit pas à valider un trajet. Les comparaisons avec Floyd-Warshall appartiennent aux tests de propriété documentés, pas à une mesure de vitesse.
+
+## Seule et raccordée
+
+Le réseau fixe MANOIR suffit à démontrer D3 sans les données de D1. L'API charge le réseau, vérifie un déplacement et conserve son historique ; `/chronologies.html` affiche statut, trajet et motif.
+
+En intégration, D1 fournit le réseau adapté de la partie. D4 utilise les durées pour préparer ses réponses ; D5 utilise le vérificateur temporel. D2 contrôle les déclarations au même instant, tandis que D3 traite la possibilité d'aller d'un lieu à un autre. Aucun de ces résultats ne prouve la sincérité d'un suspect.
+
+## Prévu, réalisé et retour de Melissa
+
+Le déplacement isolé est réalisé dans les quatre couches, avec les trois verdicts compatible, incompatible et non vérifiable. Les durées restent fixes et symétriques ; attente sur place, passage de minuit et suite à fenêtres horaires ne sont pas livrés dans D3-A. La prochaine feature vise une suite de déplacements.
+
+Melissa décrit avoir porté l'analyse du besoin, le choix de Dijkstra, l'organisation du code et son intégration, avec une assistance ponctuelle de Claude Code pour la compréhension, des suggestions et des tests. Ses estimations sont conservées sans transformation en mesure de temps. Sa fiche prend en compte les retours de lisibilité, d'indépendance et de justification reçus le 1er décembre. Le point positif du module est de garder un verdict prudent en présence d'inconnues ; sa limite fonctionnelle reste le déplacement isolé sur un réseau déclaré.
+
+Sources : [dossier D3](contributions/D3/dossier.md), [fiche D3-A](contributions/D3/features/v0.1.0-F1-deplacement-declare.md), [bilan IA D3](usage-ia/bilans-individuels/D3.json). Les essais rapportés par l'auteur ne sont pas relancés pendant cette actualisation.
+
+<!-- pagebreak -->
+
 # Contribution D4 Mohamet THIAM
 
 **Domaine : comportements des suspects. Feature : interrogatoire cohérent.** Mohamet fait répondre les suspects selon leur rôle, les faits connus et les temps de trajet. L'objectif est d'obtenir un comportement explicable qui s'adapte aux questions, sans réponses prédéfinies pour chaque situation ni dépendance à une API d'IA.
@@ -173,6 +268,37 @@ Le bilan initial documente neuf tests du sélecteur et cinq tests REST, dont l'e
 Ces ajouts ne sont pas attribués rétroactivement au travail individuel de Mohamet. Le parcours partagé réutilise son sélecteur avec les positions D1, les trajets D3 et un prédicat supplémentaire respectant les contraintes visibles D2. Les réponses précises alimentent aussi D2 dans une même transaction.
 
 La stratégie d'interrogatoire du détective reste prévue pour l'itération suivante ; le jeu multijoueur complet n'est pas livré. Sources : [dossier D4](contributions/D4/dossier.md), [fiche D4](contributions/D4/features/v0.1.0-F4-interrogatoire-coherent.md).
+
+<!-- pagebreak -->
+
+# D4 — Variables, autonomie et recul
+
+## Variables de l'interrogatoire
+
+| Variable | Sens dans la feature |
+| --- | --- |
+| P, P', t, t' | Lieux et instants en minutes depuis minuit. |
+| trajet(P, P') | Durée lue dans le Plan ; elle doit tenir dans l'écart de temps. |
+| fait | Position déjà déclarée ou preuve révélée sur ce suspect. |
+| lieuCrime, tCrime | Lieu et horaire privés du crime. |
+| fenêtre, pas | Fenêtre d'accusation et pas temporel : 15 minutes dans la démonstration. |
+| p, f, d | Lieux, faits connus et profondeur d'anticipation (d = 1 par défaut). |
+
+Chaque candidate est comparée à tous les faits connus : la cohérence ne dépend pas de la profondeur d'anticipation. Celle-ci sert à éviter une impasse aux instants voisins ; elle ne garantit pas de résoudre toute chronologie future. La fiche annonce O(p^(d+1) × f), polynomial en p à profondeur fixée, mais exponentiel en d. Les alternatives discutées sont le mensonge aléatoire, l'énumération de chronologies et un solveur générique.
+
+## Seule et raccordée
+
+ScenarioDemo fournit un manoir, trois suspects, trois preuves et ses trajets. Le scénario peut être interrogé sans D1/D2/D3/D5. Les dépendances principales sont : contrôleur, InterrogerSuspectUseCase, SelecteurReponse et port de stockage ; le moteur lit ScenarioInterrogatoire, Plan, Fait et Preuve sans Spring/JPA.
+
+Le parcours commun prépare le scénario avec la vérité D1, les trajets D3 et les contraintes visibles D2. Une réponse devient un témoignage pour D2 puis une entrée D5. Le suspect ne reçoit pas les déclarations privées des autres suspects. La mémoire des preuves révélées et des réponses reste distincte de l'affichage public.
+
+## Prévu, réalisé et retour de Mohamet
+
+L'interrogatoire cohérent est livré ; la stratégie du détective et l'attribution multijoueur des rôles restent futures. Mohamet souligne l'exemple concret de Paul, l'invariant de cohérence et l'utilité de la fiche avant le code. Il indique avoir dû reprendre un premier socle Gradle dans le socle Maven/React retenu par l'équipe.
+
+Son retour signale une livraison concentrée en une soirée, une forte délégation IA et une documentation initiale trop longue. Il conserve les dépassements de plafonds sur six axes et veut prendre davantage en charge l'adaptation de la stratégie d'interrogatoire suivante. Ces propos restent son bilan déclaré ; une revue automatisée ne les convertit pas en preuve d'écriture manuelle.
+
+Sources : [dossier D4 et diagrammes](contributions/D4/dossier.md), [fiche technique](contributions/D4/features/v0.1.0-F4-interrogatoire-coherent.md), [bilan IA D4](usage-ia/bilans-individuels/D4.json).
 
 <!-- pagebreak -->
 
@@ -213,6 +339,38 @@ Le bilan IA indique les apports personnels restant à préciser. La revue par un
 
 <!-- pagebreak -->
 
+# D5 — Variables, autonomie et bilan personnel
+
+## Variables de la recherche
+
+| Variable | Sens dans la feature |
+| --- | --- |
+| variables | Questions et domaines finis ; le parcours commun ne fait varier que suspect. |
+| variableCoupable | Nom de la variable suspect, pas l'identité secrète du coupable. |
+| partieId, revision | Partie et version des faits visibles analysés. |
+| indicesAccessibles | Références autorisées ; tout motif citant une autre référence est refusé. |
+| maxNoeuds | Budget de nœuds : 100 dans l'exemple autonome, 1 000 dans le parcours commun. |
+
+Avec n variables, au plus d valeurs, un budget B et un coût C de vérification par nœud, N ≤ min(B, 1 + d + ... + d^n) nœuds sont évalués. Le temps est O(N × (n + C)), copie de l'affectation comprise. La pile occupe O(n), auxquels s'ajoutent résultats et motifs. Pour s suspects et une seule variable, au plus 1 + s nœuds sont évalués hors interruption ; le coût des évaluateurs reste à compter.
+
+Le backtracking rend les éliminations explicites et réutilise les règles injectées. Un solveur externe demanderait de traduire les règles et leurs explications ; aucun avantage de performance n'a été mesuré. L'élagage réduit les visites possibles sans améliorer le pire cas exponentiel du moteur générique.
+
+## Seule et raccordée
+
+Le moteur Java est indépendant de Spring, de la BD et des autres moteurs. L'essai web requiert l'application et la persistance, avec des règles fictives identifiées. Dans le parcours commun, EvaluationsPartieLiee prépare les faits autorisés et les évaluateurs D2/D3 ; ServiceDeduction lance le moteur et enregistre le résultat par un port. La fiche source fournit le diagramme des classes.
+
+## Bilan personnel déclaré par Salah-Eddine
+
+**Points forts :** fonctionnalité complète, résultats expliqués, incertitude préservée et règles injectées permettant le raccordement. **Limites :** recherche actuelle limitée au suspect, complexité potentiellement élevée, absence de comparaison avec un solveur et validation finale du parcours partagé encore nécessaire.
+
+Salah-Eddine indique avoir délégué des tâches qu'il maîtrisait pour privilégier l'idéation, la conception et le pilotage de l'intégration, en réservant davantage de travail manuel aux aspects à approfondir. L'IA a également participé aux réflexions ; il en orientait les demandes et examinait les propositions.
+
+Il a complété son bilan IA rétrospectivement faute de traces complètes, avec l'aide de Codex pour l'estimation et la reformulation. Les taux reposent sur ses souvenirs et les éléments disponibles, sans reconstituer chaque intervention. Pour la rédaction (70 % IA), il décrit le contenu fourni à l'IA, sa rédaction, puis des corrections humaines.
+
+Sources : [bilan personnel](contributions/D5/bilan-personnel.md), [fiche F5 et diagramme](contributions/D5/features/v0.1.0-F5-hypotheses-expliquees.md), [bilan IA D5](usage-ia/bilans-individuels/D5.json).
+
+<!-- pagebreak -->
+
 # Architecture et données communes
 
 ## Organisation du logiciel
@@ -243,7 +401,7 @@ Une ancienne partie dépourvue de positions privées n'est pas complétée avec 
 
 Le parcours commun utilise HTTP Basic, un compte local et un jeton anti-CSRF pour les écritures. Le lecteur et l'auteur d'une déclaration proviennent du contexte serveur, sans identité arbitraire acceptée dans la requête. Les contrôleurs utilisent des erreurs structurées et filtrent les détails techniques sensibles.
 
-Ce socle permet une démonstration locale ; il ne constitue ni une authentification multijoueur complète ni un déploiement de production. La cible PostgreSQL et les objectifs futurs sont distingués des versions réellement exercées dans le bilan de vérification. Sources : [contrat du parcours commun](references/INTEGRATION_PARCOURS.md), [architecture de référence](references/ARCHITECTURE.md), dont les sections prévisionnelles restent historiques.
+Ce socle permet une démonstration locale ; il ne constitue ni une authentification multijoueur complète ni un déploiement de production. La cible PostgreSQL et les objectifs futurs sont distingués des versions réellement exercées dans le bilan de vérification. Sources : [contrat du parcours commun](references/INTEGRATION_PARCOURS.md), [architecture de référence](references/ARCHITECTURE.md), qui distingue le socle actuel des objectifs encore prévisionnels.
 
 <!-- pagebreak -->
 
@@ -304,7 +462,7 @@ La CI de la PR vers main a rencontré un HTTP 429 pendant le téléchargement Ma
 
 L'application locale sert interface et API sur le même port, 8080 par défaut. En développement séparé, Vite utilise le port 5173 avec proxy `/api` vers le backend. Le profil demo utilise H2 sur disque et un compte local de démonstration ; il ne constitue pas un service multijoueur déployé.
 
-Un lanceur local `lancer.sh` construit le frontend puis exécute un packaging Maven propre sans tests avant de démarrer le JAR. Le nettoyage corrige la présence d'une ancienne migration D5 dans les ressources compilées, responsable d'un doublon V1 malgré des sources correctement numérotées. Le redémarrage a été confirmé par l'utilisateur. Au moment de ce bilan, ce lanceur et son ajout au README sont des modifications locales non publiées, distinctes du commit applicatif de référence.
+Un lanceur local `lancer.sh` construit le frontend puis exécute un packaging Maven propre sans tests avant de démarrer le JAR. Le nettoyage corrige la présence d'une ancienne migration D5 dans les ressources compilées, responsable d'un doublon V1 malgré des sources correctement numérotées. Le redémarrage a été confirmé par l'utilisateur. Le lanceur a depuis été publié avec v0.1.1 ; la clarification documentaire et la configuration Docker ont été publiées dans develop sous v0.1.2. Docker Compose est validé, mais son build et son démarrage restent à vérifier faute d'accès au moteur Docker. Ces corrections ne modifient pas les moteurs Java ni les écrans applicatifs.
 
 ## Travail restant avant validation complète
 
@@ -323,20 +481,20 @@ Une seule araignée synthétise les cinq bilans sur les dix compétences. Pour c
 
 | Compétence | IA moyenne / Équipe | Bilans |
 | --- | --- | --- |
-| Code | 65 % / 35 % | 5/5 |
-| Tests | 53 % / 47 % | 5/5 |
+| Code | 67 % / 33 % | 5/5 |
+| Tests | 54 % / 46 % | 5/5 |
 | CI/CD | 28,5 % / 71,5 % | 2/5 |
-| Rédaction | 59 % / 41 % | 5/5 |
-| Débogage | 56 % / 44 % | 5/5 |
+| Rédaction | 63 % / 37 % | 5/5 |
+| Débogage | 58 % / 42 % | 5/5 |
 | Validation | 16 % / 84 % | 5/5 |
-| Algorithmique | 41,25 % / 58,75 % | 4/5 |
-| Spécification | 37 % / 63 % | 5/5 |
-| Conception | 42,5 % / 57,5 % | 4/5 |
+| Algorithmique | 44 % / 56 % | 5/5 |
+| Spécification | 35 % / 65 % | 5/5 |
+| Conception | 38 % / 62 % | 5/5 |
 | Idéation | 12 % / 88 % | 5/5 |
 
-Les axes CI/CD, Algorithmique et Conception ont des effectifs incomplets : leur moyenne décrit seulement les membres renseignés. Cette convention donne une synthèse des estimations individuelles, pas une mesure du temps de travail ni une pondération du volume de code. Elle ne produit pas un pourcentage global unique du projet.
+Seul l'axe CI/CD a un effectif incomplet (2/5) ; les dix axes restent présents et les zéros explicites sont conservés. Les autres axes sont renseignés par les cinq membres. Cette convention donne une synthèse des estimations individuelles, pas une mesure du temps de travail ni une pondération du volume de code. Elle ne produit pas un pourcentage global unique du projet.
 
-Les taux D5 constituent une estimation de l'usage réel, établie avec l'aide de l'IA et les taux retenus par l'utilisateur. Les apports personnels encore à préciser restent signalés dans le bilan source. La répartition figurée ne mesure ni la qualité ni la responsabilité pédagogique de l'équipe.
+Salah-Eddine a renseigné les taux D5 rétrospectivement, faute de traces complètes, avec l'aide de Codex pour l'estimation et la reformulation. Les apports personnels encore à préciser restent signalés dans le bilan source. La répartition figurée ne mesure ni la qualité ni la responsabilité pédagogique de l'équipe.
 
 <!-- pagebreak -->
 
@@ -348,15 +506,15 @@ Les valeurs ci-dessous reprennent les cinq fichiers `part-ia.json` de v0.1.0. El
 
 | Compétence | Parts IA déclarées par membre |
 | --- | --- |
-| Code | D1 : 65 % ; D2 : 65 % ; D3 : 40 % ; D4 : 85 % ; D5 : 70 %. |
-| Tests | D1 : 45 % ; D2 : 45 % ; D3 : 15 % ; D4 : 80 % ; D5 : 80 %. |
+| Code | D1 : 65 % ; D2 : 65 % ; D3 : 40 % ; D4 : 85 % ; D5 : 80 %. |
+| Tests | D1 : 45 % ; D2 : 45 % ; D3 : 15 % ; D4 : 80 % ; D5 : 85 %. |
 | CI/CD | D1 : NR ; D2 : 57 % ; D3 : 0 % ; D4 : NR ; D5 : NR. |
-| Rédaction | D1 : 60 % ; D2 : 70 % ; D3 : 40 % ; D4 : 75 % ; D5 : 50 %. |
-| Débogage | D1 : 55 % ; D2 : 65 % ; D3 : 50 % ; D4 : 50 % ; D5 : 60 %. |
+| Rédaction | D1 : 60 % ; D2 : 70 % ; D3 : 40 % ; D4 : 75 % ; D5 : 70 %. |
+| Débogage | D1 : 55 % ; D2 : 65 % ; D3 : 50 % ; D4 : 50 % ; D5 : 70 %. |
 | Validation | D1 : 15 % ; D2 : 5 % ; D3 : 0 % ; D4 : 20 % ; D5 : 40 %. |
-| Algorithmique | D1 : 25 % ; D2 : NR ; D3 : 20 % ; D4 : 60 % ; D5 : 60 %. |
-| Spécification | D1 : 25 % ; D2 : 30 % ; D3 : 20 % ; D4 : 50 % ; D5 : 60 %. |
-| Conception | D1 : 25 % ; D2 : NR ; D3 : 20 % ; D4 : 55 % ; D5 : 70 %. |
+| Algorithmique | D1 : 25 % ; D2 : 35 % ; D3 : 20 % ; D4 : 60 % ; D5 : 80 %. |
+| Spécification | D1 : 25 % ; D2 : 30 % ; D3 : 20 % ; D4 : 50 % ; D5 : 50 %. |
+| Conception | D1 : 25 % ; D2 : 30 % ; D3 : 20 % ; D4 : 55 % ; D5 : 60 %. |
 | Idéation | D1 : 15 % ; D2 : 10 % ; D3 : 5 % ; D4 : 20 % ; D5 : 10 %. |
 
 Les objectifs et plafonds du [protocole IA](references/AI_USAGE.md) restent distincts de ces bilans. Des estimations dépassent les plafonds prévisionnels ; elles sont conservées sans réduction artificielle. Les justifications et la méthode de chaque membre demeurent dans ses fichiers individuels : [D1](usage-ia/bilans-individuels/D1.json), [D2](usage-ia/bilans-individuels/D2.json), [D3](usage-ia/bilans-individuels/D3.json), [D4](usage-ia/bilans-individuels/D4.json), [D5](usage-ia/bilans-individuels/D5.json).

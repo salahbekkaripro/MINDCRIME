@@ -96,7 +96,7 @@ nouvel état à relire, sans modifier la release existante.
 
 La convention actuelle est **une release principale et un PDF collectif par
 rendu**. R1 utilise `v0.0.1`, R2 `v0.1.0` ; les correctifs `v0.0.2` et `v0.1.1`
-restent des tags. Les dates, objectifs, dépôts individuels et consignes de fin de
+restent des tags. La page R2 suit son correctif courant `v0.1.3` sans créer un autre rendu. Les dates, objectifs, dépôts individuels et consignes de fin de
 séance sont conservés dans le [planning](doc/equipe/RELEASES.md). La publication
 manuelle vérifie les pièces, leurs empreintes et le SHA exact du rendu.
 

@@ -6,7 +6,7 @@ Version pédagogique visée : `v0.0.1`. Repère de livraison : `v0.0.1`.
 
 [Release principale](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) · [Commit du rendu](https://github.com/salahbekkaripro/MINDCRIME/commit/3f510204be40aec7ed44b90e1880e4603c6a38c2)
 
-Commit de base de cet assemblage documentaire : `56d0a5aa7459e2c8e06c315f29fd51ee13c14fe3`.
+Commit de base de cet assemblage documentaire : `7e7cf95013a3f5e86fec0eaebb2a471628b88b1b`.
 
 Dossier documentaire préparé localement. Aucun dépôt de devoir, tag, release GitHub ou déploiement ne résulte de sa génération.
 

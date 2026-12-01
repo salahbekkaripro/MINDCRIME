@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OWNER = 'mindcrime-rendus-v1'
 CONFIG = {
     'R1': ('R1-lancement', 'v0.0.1', 'dossier.md', 4),
-    'R2': ('R2-premieres-fonctionnalites', 'v0.1.0', 'rapport-collectif-r2.md', 11),
+    'R2': ('R2-premieres-fonctionnalites', 'v0.1.0', 'rapport-collectif-r2.md', 16),
 }
 
 
@@ -135,7 +135,7 @@ def generate(rendu, destination, update=False):
                 subprocess.run([
                     sys.executable, '-B', str(ROOT / 'outils/generate_pdf.py'),
                     '--source', str(report), '--output', str(temporary / 'rapport.pdf'),
-                    '--expected-pages', str(pages), '--label', 'RAPPORT COLLECTIF R2 / 30 NOVEMBRE 2026',
+                    '--expected-pages', str(pages), '--label', 'RAPPORT COLLECTIF R2 / 1 DECEMBRE 2026',
                     '--title', 'MINDCRIME — Rapport collectif R2',
                 ], check=True)
         readme = [f'# {rendu} — {"Lancement" if rendu == "R1" else "Premières fonctionnalités"}', '',
