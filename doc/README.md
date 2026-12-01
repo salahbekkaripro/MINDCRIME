@@ -11,9 +11,17 @@ Le [sommaire des rendus](rendus/README.md) explique leur contenu et leur statut.
 
 Seules deux pages Releases sont conservées : R1/v0.0.1 et R2/v0.1.0, avec un PDF collectif chacune. Les correctifs v0.0.2 et v0.1.1 restent uniquement des tags ; leurs notes et téléchargements sont regroupés dans leur rendu. Le [catalogue](rendus/catalogue.json) conserve la correspondance des commits et la trace de la normalisation autorisée des anciens noms.
 
-Le [site documentaire](../site/README.md) prépare une présentation et une lecture HTML des rapports et annexes, avec leurs PDF téléchargeables. Son workflow GitHub Pages est distinct de la CI applicative ; l'activation et la publication distantes doivent être vérifiées avant d'annoncer une adresse active.
+Le [site documentaire publié](https://salahbekkaripro.github.io/MINDCRIME/) présente le projet, les rapports et leurs annexes en HTML et PDF. Le [guide du site](../site/README.md) décrit sa construction. Le déploiement du commit `f95b051` a réussi ; les modifications locales ultérieures n'y sont pas automatiquement visibles. Le workflow Pages est distinct de la CI applicative.
+
+Pour comprendre le socle, lire [l'architecture actuelle](equipe/ARCHITECTURE.md).
+Les étapes anciennes et leurs preuves restent dans [l'historique](equipe/HISTORIQUE_SOCLE.md).
+
+Le [guide de démonstration](equipe/DEMONSTRATION.md) propose un parcours de cinq minutes à exécuter, avec les éléments à observer et les limites à expliquer.
 
 ## Travailler sur les sources
+
+Pour lancer l'application en conteneur, consulter les [instructions Docker](equipe/DOCKER.md).
+Le lancement natif reste disponible avec `./lancer.sh` depuis la racine du dépôt.
 
 - `equipe/` : architecture, contrats, planning, protocole IA et source du rapport collectif R2.
 - `membres/` : dossiers individuels, fiches de fonctionnalités, bilans IA et preuves sources.
