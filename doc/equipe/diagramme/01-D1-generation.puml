@@ -1,0 +1,118 @@
+@startuml 01-D1-generation
+!pragma layout smetana
+title D1 — Génération d'une enquête à solution unique (Mohamed)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide empty members
+
+package "api" #F5F5F5 {
+  class EnqueteController <<RestController>> {
+    POST /parties
+    POST /parties/{id}/enquetes
+    GET  /parties/{id}/enquetes/{enqueteId}
+  }
+  class GenererEnqueteRequest <<record>> {
+    seed : Long
+    nombreSuspects : Integer
+  }
+  class EnqueteVisibleDto <<record>> {
+    crime, suspects, lieux,
+    indicesVisibles, statutUnicite
+    (sans le coupable)
+  }
+}
+
+package "application" #F5F5F5 {
+  class GenererEnqueteUseCase {
+    + executer(partieId, seed, nombreSuspects) : Enquete
+  }
+  class ConsulterEnqueteUseCase {
+    + executer(partieId, enqueteId) : Enquete
+  }
+  interface EnqueteRepositoryPort {
+    + partieExiste(partieId) : boolean
+    + creerPartie(partieId) : String
+    + sauvegarder(e : Enquete) : Enquete
+    + trouverParIdEtPartie(...) : Optional<Enquete>
+  }
+  class GenerationEnqueteException <<exception>>
+}
+
+package "moteur.generation" #DDEBF7 {
+  class GenerateurEnqueteBacktracking {
+    + generer(p : ParametresGeneration) : ResultatGeneration
+    + grapheLieuxParDefaut() : Map<String, Set<String>>
+    - assignerBacktracking(...) : boolean
+    - selectionnerIndicesGlouton(...) : List<Indice>
+  }
+  class VerificateurUnicite {
+    + verifier(...) : StatutUnicite
+    + suspectsCompatibles(...) : Set<String>
+  }
+  class ParametresGeneration <<record>> {
+    partieId, seed, nombreSuspects, budgetNoeudsMax
+  }
+  class ResultatGeneration <<record>> {
+    statut : StatutUnicite
+    enquete : Enquete
+    noeudsExplores : int
+  }
+}
+
+package "moteur.modele (commun)" #EEEEEE {
+  class Enquete <<record>> {
+    crime : Crime
+    suspects : List<Suspect>
+    lieux : List<Lieu>
+    indices : List<Indice>
+    veriteTerrain : VeriteTerrain
+    statutUnicite : StatutUnicite
+  }
+  class Indice <<record>> {
+    type : TypeIndice
+    suspectId, lieuId, creneau
+    visible : boolean
+  }
+  class VeriteTerrain <<record>> {
+    coupableId
+    presences
+  }
+  enum StatutUnicite {
+    COUPABLE_UNIQUE
+    AUCUNE_SOLUTION
+    SOLUTIONS_MULTIPLES
+  }
+  class "Crime / Suspect / Lieu / Creneau" as Autres <<records>>
+}
+
+package "infrastructure" #F5F5F5 {
+  class EnqueteRepositoryAdapter <<Repository>>
+  class "EnqueteEntity\nEnqueteSuspectEntity\nEnqueteIndiceEntity\nPartieEntity" as Entites <<JPA>>
+}
+
+EnqueteController --> GenererEnqueteUseCase
+EnqueteController --> ConsulterEnqueteUseCase
+EnqueteController ..> GenererEnqueteRequest
+EnqueteController ..> EnqueteVisibleDto
+GenererEnqueteUseCase --> GenerateurEnqueteBacktracking
+GenererEnqueteUseCase --> EnqueteRepositoryPort
+GenererEnqueteUseCase ..> GenerationEnqueteException : si pas COUPABLE_UNIQUE
+ConsulterEnqueteUseCase --> EnqueteRepositoryPort
+GenerateurEnqueteBacktracking --> VerificateurUnicite
+GenerateurEnqueteBacktracking ..> ParametresGeneration
+GenerateurEnqueteBacktracking ..> ResultatGeneration : produit
+ResultatGeneration o-- Enquete
+Enquete *-- "*" Indice
+Enquete *-- VeriteTerrain
+Enquete --> StatutUnicite
+Enquete *-- Autres
+EnqueteRepositoryAdapter ..|> EnqueteRepositoryPort
+EnqueteRepositoryAdapter --> Entites
+
+note bottom of GenerateurEnqueteBacktracking
+  1. Backtracking : place les suspects dans les lieux et créneaux
+  2. Glouton : choisit les indices visibles
+  3. VerificateurUnicite : un seul coupable doit être déductible
+end note
+@enduml
