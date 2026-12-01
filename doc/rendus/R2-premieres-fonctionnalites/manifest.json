@@ -2,8 +2,8 @@
   "generateur": "mindcrime-rendus-v1",
   "rendu": "R2",
   "version": "v0.1.0",
-  "commit_base": "ac9eefee40e0023ac91e82a458a282c41bd4317c",
-  "repere_livraison": "rendu-r2",
+  "commit_base": "56d0a5aa7459e2c8e06c315f29fd51ee13c14fe3",
+  "repere_livraison": "v0.1.0",
   "commit_rendu": "b4e8a5629a2d171f427e4f4774be6699982c0122",
   "patchs": [
     "v0.1.1"
@@ -13,7 +13,7 @@
     "ia_radars.py": "0f92ca0af2d6ac6297ed18867c4d23e1a7a540590b3e89c89e27c340121e37db"
   },
   "modifications_locales": true,
-  "genere_le": "2026-12-01T09:18:35.932200+00:00",
+  "genere_le": "2026-12-01T09:54:22.665174+00:00",
   "sources_sha256": {
     "equipe/rapport-collectif-r2.md": "5dedbd4ef62fa84c069243fd5bd48e08744cdae239fa3d5626f3270eaec097fb",
     "membres/D1-mohamed-boughmadi/dossier.md": "5da54e74c65418dcd774128711f93ac50a810ff54ad321f30b294f9c5e7c9025",
@@ -45,17 +45,17 @@
     "membres/D5-salah-eddine-bekkari/features/v0.1.0-F5-hypotheses-expliquees.md": "b01aea49def2f362a86e3b583509e75e2b72b6f441202014413f37150778c8e5",
     "equipe/ARCHITECTURE.md": "eb28073ef0108bd4557fefd2539b2851dffdfd1c12a8ca31e66a0ad9d9f0cedb",
     "equipe/SITE_WEB.md": "f007ee71204a8a649f928b1e74d35ba09efec5c7f440f3b3957c33c0b189176a",
-    "equipe/RELEASES.md": "aa8e4fd0d89d34a98506e6df2f38777bff610b72e652d95736526302556dcfca",
-    "equipe/CLASSEMENT_RENDUS.md": "5af517d16d1cdf534038cffee997e9c3a45bbdf77f87da79dce2b1ddf703226c",
+    "equipe/RELEASES.md": "c2592c8b37e43cd3a8f513422d58dee53dafc43f7353b323e802c30f83fde05c",
+    "equipe/CLASSEMENT_RENDUS.md": "273d4d2884c5cb9e61dabf0b0cfa6fb55c204eb6fcea71d0e9611417f3c71102",
     "equipe/PLAN_FEATURES.md": "40599c8c20411afbc953397cac66501055f39e4655d9c17f4f4bb5f68a37c8ac",
     "equipe/INTEGRATION_PARCOURS.md": "f975445bd5b849a91b460b3d26e269bfde8357b43c1be06cee4befa89d057dcf",
     "equipe/INTEGRATION_PR_2026-11-30.md": "4bd07bccd8215a129688301b0e7656497ce092db7cacb65068d386876a4c79dc",
     "equipe/INTEGRATION_D1_D2.md": "a0c991a59cd71ae299c4d482f397e7f1d3539f4011a0402ae77656e00c70e203",
     "equipe/AI_USAGE.md": "39e537e0c6a1ddd24cffdd7530af7ed24814e5c60aa0709d1fb760fa2000db16",
-    "rendus/catalogue.json": "2d45569532de57a396bca7f4843fec2e96056bcae7cf5a49fdc47616b8240cfb"
+    "rendus/catalogue.json": "87a5462a53161177661d63d4b662e8362dfef947d4613b8d3d3199b58f6b62d8"
   },
   "fichiers": {
-    "README.md": "8f5474894d80dd9b0856619854e4a80ebd30408fa0f417da9ba98e6d206c2690",
+    "README.md": "436269efea0129594527e1f2a44262929586cf6a85909211f8cf550250be44ee",
     "contributions/D1/dossier.md": "337d7f26544bca20d3fff2445a096e32b52e22b4382ab8d423e9e7c5215d6ab0",
     "contributions/D1/features/README.md": "dd107aecb27645ba85e8f14744e0be5cb983718f6d8d9daee5455ede8fffe215",
     "contributions/D1/features/v0.1.0-F1-enquete-solution-unique.md": "c89eae5124b99c7cf2c231a78ac3f8ff7b392bc60b80817bd8ba179d0f7aaf3f",
@@ -83,12 +83,12 @@
     "rapport.pdf": "23d3957363db53322c28b1fa445871ae6b71b193b72517c15cca3aa24b06e63c",
     "references/AI_USAGE.md": "55bb28fe579323969b4487e70febaaa1275308e9c0fcdd4393d7fd9a71319aff",
     "references/ARCHITECTURE.md": "f8bd02d701ef3fee9bef0da176236f2c1cc66a54ba54f01028000b642544b276",
-    "references/CLASSEMENT_RENDUS.md": "27985e2c020ea51e537ffd16f2800a3bba6af0b70e458eb087d9f4a38297c23c",
+    "references/CLASSEMENT_RENDUS.md": "f499546f037a9c0bc5d0362a42f72355c938d4843a448c63e585ab2fd0581e00",
     "references/INTEGRATION_D1_D2.md": "5fc6acef8debb71127deed5351593ffe455b26fb5a0ed769c88e6bdab73f505d",
     "references/INTEGRATION_PARCOURS.md": "f975445bd5b849a91b460b3d26e269bfde8357b43c1be06cee4befa89d057dcf",
     "references/INTEGRATION_PR_2026-11-30.md": "4bd07bccd8215a129688301b0e7656497ce092db7cacb65068d386876a4c79dc",
     "references/PLAN_FEATURES.md": "40599c8c20411afbc953397cac66501055f39e4655d9c17f4f4bb5f68a37c8ac",
-    "references/RELEASES.md": "bbd8b5e5ca3bb0234b76d452b9f5e0c3d5c1ec05f2ba96d6739a9b3ba7a30a9d",
+    "references/RELEASES.md": "d93cca4e9f8f320772946a0bed102374e534a3e82f3862aa74abbc82bf345de8",
     "references/SITE_WEB.md": "c46b27dce0dfb6e2c49d669ae196638eda8ea30a7cf73e0b81f654e546b3655e",
     "usage-ia/araignee-collective.svg": "c887ffe99c2a58379c14096a68f6f1a50edcc9352a617f5f0cbd3e89631292a5",
     "usage-ia/bilans-individuels/D1.json": "5f6aa814997afcc872ef63d248be7e2898bab591205f878876e9f9d23110e165",

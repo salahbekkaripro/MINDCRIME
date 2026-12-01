@@ -2,8 +2,8 @@
 
 Consulter les [rendus R1 et R2](doc/rendus/README.md) et le [sommaire documentaire](doc/README.md).
 
-[![Rendu R2](https://img.shields.io/badge/rendu-R2-blue)](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/rendu-r2)
-[![Patch R2](https://img.shields.io/badge/patch_R2-v0.1.1-green)](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.1)
+[![Rendu R2](https://img.shields.io/badge/rendu-R2-blue)](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.0)
+[![Patch R2](https://img.shields.io/badge/patch_R2-v0.1.1-green)](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.1)
 ![Licence à définir](https://img.shields.io/badge/licence-à_définir-lightgrey)
 [![CI branche D2](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml/badge.svg?branch=yacine_ferdjallah)](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml?query=branch%3Ayacine_ferdjallah)
 [![Couverture D2 — mesure locale](doc/membres/D2-yacine-ferdjallah/preuves/r2/couverture-d2.svg)](doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md)
@@ -140,7 +140,7 @@ Le [bilan IA individuel renseigné par Yacine](doc/membres/D2-yacine-ferdjallah/
 
 ## Installation et exécution
 
-Les livraisons sont regroupées par rendu : [R1 — lancement](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) et [R2 — version intégrée](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/rendu-r2). Chaque release ne joint qu'un seul PDF collectif, celui de son rendu. `v0.0.1-docs.1` est un correctif R1 ; `v0.1.1` est le correctif de lancement du R2. L'ancien tag `v0.1.0`, uniquement documentaire, est conservé sans déplacement.
+Deux pages Releases regroupent les livraisons : [R1 — v0.0.1](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) et [R2 — v0.1.0](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.0), avec un seul PDF collectif chacune. Les correctifs [v0.0.2](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.0.2) et [v0.1.1](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.1) sont uniquement des tags, expliqués dans les notes du rendu concerné. Le lanceur et les sources corrigées sont téléchargeables depuis R2.
 
 Sous Linux/Bash, prévoir un JDK 21 ou plus récent, Node.js et npm. Maven est fourni par le Wrapper du projet.
 Depuis la racine :
