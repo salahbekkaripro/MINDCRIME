@@ -30,7 +30,7 @@ Les dépendances Python sont isolées dans `.tools/`. Les polices DejaVu doivent
 
 Le workflow `.github/workflows/pages.yml` construit un aperçu lors des PR concernées. Après intégration sur `main`, il prépare les documents et publie sur GitHub Pages. Il peut aussi être déclenché manuellement depuis `main`.
 
-Le dépôt doit d'abord avoir GitHub Pages activé avec **GitHub Actions** comme source. L'adresse attendue est `https://salahbekkaripro.github.io/MINDCRIME/` ; ce fichier ne prouve pas son activation ni un déploiement réussi. Les jobs de publication déclarent uniquement les permissions Pages/OIDC nécessaires, sans secret supplémentaire ; le workflow applicatif reste séparé.
+GitHub Pages est activé avec **GitHub Actions** comme source. Le site est accessible à https://salahbekkaripro.github.io/MINDCRIME/. État vérifié le 1er décembre 2026 : le [déploiement du commit f95b051](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46622246033) a réussi et la page publique affiche cette source. Les changements locaux ne sont pas publiés par la seule construction du site. Les jobs déclarent les permissions Pages/OIDC nécessaires ; le workflow applicatif reste séparé.
 
 L'activation distante, le commit, le push et la fusion suivent les autorisations de l'utilisateur et les règles Git du dépôt. Aucun contournement de protection n'est nécessaire à la construction locale.
 

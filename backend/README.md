@@ -1,6 +1,24 @@
 # Backend métier MINDCRIME — parcours D1 à D5
 
-Le socle D1/D2 fournit deux parcours autonomes : génération d'enquête D1 avec stockage JPA et contradictions D2 avec stockage JDBC. Ils partagent le serveur Spring Boot 3.5.0 et les migrations Flyway ; l’authentification et la protection CSRF restent propres aux routes D2, tout en gardant leurs moteurs Java purs et leurs données distinctes. Le profil `demo` utilise H2 sur disque ; le profil PostgreSQL reste à tester réellement. Les identifiants D1, les UUID D2 et leurs temps ne sont pas convertis implicitement. Les choix, sources GitHub et limites sont détaillés dans la [fiche de cohabitation D1/D2](../doc/equipe/INTEGRATION_D1_D2.md).
+Pour lancer le frontend et le backend dans un conteneur, utiliser
+`docker compose up --build` depuis la racine du dépôt. Voir les
+[instructions Docker](../doc/equipe/DOCKER.md) pour le port, le volume H2 et les
+prérequis. La configuration est préparée ; sa construction et son démarrage
+restent à vérifier sur un poste disposant de l'accès au moteur Docker.
+
+Le serveur rassemble les contributions D1 à D5 sous Java 21 / Spring Boot 3.5.0.
+L'accueil commun relie génération, interrogatoires, contradictions, trajets et
+hypothèses sur une même partie ; les parcours autonomes restent accessibles.
+Le profil `demo` utilise H2 sur disque et le compte local `demo / mindcrime-demo`.
+JDBC et JPA partagent le DataSource, avec des migrations Flyway additives.
+Voir le [contrat du parcours commun](../doc/equipe/INTEGRATION_PARCOURS.md).
+
+Les sections de cohabitation D1/D2 et les résultats de simulation ci-dessous
+conservent leurs dates et périmètres historiques. Le rapport R2 consigne des
+essais sur PostgreSQL 14 antérieurs au raccordement final ; ils ne valident pas
+PostgreSQL 17 ni le parcours commun complet. Les
+[limites actuelles](../doc/equipe/ARCHITECTURE.md) restent explicites.
+
 
 ## Prérequis et vérification
 
@@ -41,13 +59,13 @@ $env:MAVEN_OPTS = '-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.t
 
 Cette option est propre à Windows et n'est pas nécessaire si votre JDK reconnaît déjà les certificats de votre environnement.
 
-## Mesures R2 et CI de la contribution
+## Mesures R2 et CI de la contribution D2 — historique
 
 `verify` exécute les 70 tests communs, JaCoCo 0.8.13 et Checkstyle Maven 3.6.0 (moteur 9.3). Le rapport complet est dans `backend/target/site/jacoco/index.html` ; le rapport individuel est dans `backend/target/site/jacoco-d2/index.html`. Le manifeste `config/qualite/d2-sources.txt` liste les 37 sources Java D2, y compris les adaptateurs provisoires et la configuration ; seule la classe de démarrage commune est exclue du bilan individuel. Le contrôle Checkstyle porte sur ces mêmes 37 fichiers, pas sur les fichiers des autres membres. Les 14 règles proposées sont dans `backend/config/checkstyle-d2.xml` ; leur réussite n’est pas une note SonarCloud. Aucun seuil collectif de couverture n’est imposé.
 
 Après `clean verify`, lancer `python scripts/qualite/rapport_r2.py`. Le script échoue si la couverture manque, si les périmètres diffèrent, si Checkstyle signale une violation ou si des tests sont en échec/ignorés. Il produit JSON, Markdown et badges datés dans `backend/target/`. Les [preuves locales R2](../doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md) donnent les compteurs et empreintes exacts. Les résultats ne mesurent pas la couverture frontend.
 
-La proposition `.github/workflows/ci.yml` construit les deux pages avec Node 22, lance Maven sous Java 21, ajoute les mesures au résumé et conserve les rapports par commit. Elle ne demande aucun secret Codecov/Sonar et ne publie rien. Le workflow D4 observé sur GitHub utilise un autre socle Gradle ; cette proposition Maven reste à coordonner avant intégration commune. La [CI de la PR D2](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414) a depuis réussi sous Temurin 21 ; son artefact a été contrôlé (70 tests, compteurs JaCoCo identiques, zéro violation Checkstyle). Les preuves R2 conservent son SHA. La PR reste en brouillon et ne constitue pas une intégration des cinq domaines.
+Lors de la contribution D2, la proposition `.github/workflows/ci.yml` construisait les deux pages et lançait Maven sous Java 21. Le workflow courant construit les cinq pages et exécute la suite commune ; il conserve les rapports sans publier de release. Le workflow D4 observé sur GitHub utilise un autre socle Gradle ; cette proposition Maven reste à coordonner avant intégration commune. La [CI de la PR D2](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46270033414) a depuis réussi sous Temurin 21 ; son artefact a été contrôlé (70 tests, compteurs JaCoCo identiques, zéro violation Checkstyle). Les preuves R2 conservent son SHA. Au moment de cette preuve, la PR D2 était encore en brouillon ; ce statut historique ne décrit pas l'état actuel du dépôt, où les cinq domaines sont raccordés.
 
 Le socle est aligné sur Spring Boot 3.5.0 de `main` pour conserver les fichiers et les tests D1 intacts. H2 2.4.240 et Flyway 11.14.1 restent explicitement fixés afin de préserver le format des anciennes bases D2. Les tests Spring sans URL explicite reçoivent une base mémoire par Surefire et n’ouvrent jamais `.data/mindcrime.mv.db`. Les deux pages séparées isolent les styles sans modifier le CSS de Mohamed.
 
@@ -132,8 +150,10 @@ renvoyer les preuves déjà connues lors de sa reprise.
 
 Le [rapport de simulation](../doc/equipe/INTEGRATION_PR_2026-11-30.md) donne les résultats
 réels, les références exactes et les limites. Les résultats D1/D2 plus haut sont historiques ;
-ils ne représentent pas la totalité des tests de cette simulation. Aucun fichier Docker
-n’est fourni par les contributions examinées. Aucune fusion distante n’est effectuée.
+ils ne représentent pas la totalité des tests de cette simulation. Les contributions
+examinées à cette étape ne fournissaient aucun Dockerfile et aucune fusion distante
+n'avait encore été effectuée dans cette simulation. La préparation Docker et les
+publications ultérieures sont distinguées dans les guides actuels.
 
 
 ## D5 — Hypothèses et déductions expliquées

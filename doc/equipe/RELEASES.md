@@ -1,6 +1,6 @@
 # Livraisons et responsabilités
 
-MINDCRIME — planning prévisionnel établi au rendu R1, le 20 octobre 2026. La version initiale est **0.0.1**. Les versions ci-dessous sont des objectifs de livraison, pas des releases déjà publiées. Le premier état documentaire R1 est publié au [commit `3f51020`](https://github.com/salahbekkaripro/MINDCRIME/commit/3f510204be40aec7ed44b90e1880e4603c6a38c2), tagué `v0.0.1`. Les corrections documentaires ultérieures ont leurs propres commits ; le tag initial est conservé.
+MINDCRIME — planning prévisionnel établi au rendu R1, le 20 octobre 2026. La version initiale est **0.0.1**. Le calendrier ci-dessous conserve les objectifs initiaux. R1 et R2 ont depuis été publiés ; leur correspondance actuelle avec les tags figure dans le catalogue et en fin de page. Le premier état documentaire R1 est publié au [commit `3f51020`](https://github.com/salahbekkaripro/MINDCRIME/commit/3f510204be40aec7ed44b90e1880e4603c6a38c2), tagué `v0.0.1`. Les corrections documentaires ultérieures ont leurs propres commits ; le tag initial est conservé.
 
 Source des échéances : texte de CoursEnLigne transmis par l’équipe. Le [guide du professeur](https://github.com/pascalpoizat/template-projet-m1-miage/blob/main/documentation.md) complète les règles de travail. La lecture de `documentation.pdf` à la racine du template est demandée par le cours ; l’équipe doit s’appuyer sur ce guide pour ses livraisons.
 
@@ -54,7 +54,7 @@ Le backend et ses tests sont développés en priorité, puis chaque fonctionnali
 
 Avant le dépôt : vérifier les identités Git, les résultats applicatifs réellement disponibles, le dossier et son PDF, les badges, la déclaration IA, la page et les pièces de release. Puis consigner le SHA exact et fournir son URL dans le devoir. Chaque membre effectue son dépôt individuel. Le rendu des identifiants utilise, lui, l’URL du profil développeur, pas celle d’un commit.
 
-À ce stade, aucune CI, publication de page, release automatique ou application n’est opérationnelle. Aucun tag futur ni historique Git n’est créé ou modifié par ce planning.
+Au lancement R1, le 20 octobre 2026, l'application, les CI et la page n'étaient pas encore opérationnelles. Cet état est historique : le socle D1–D5, les workflows et le site existent désormais. La publication des pièces de release reste manuelle. Voir [l'historique](HISTORIQUE_SOCLE.md) pour les étapes et les preuves ; le calendrier ne prouve pas un dépôt aux échéances d'origine.
 
 
 ## Organisation documentaire par rendu

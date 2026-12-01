@@ -79,5 +79,6 @@
       "justification": "Rôle D4 et feature choisis en équipe en octobre ; reformulation de l'algorithme avec Claude."
     }
   ],
-  "methode": "Estimation individuelle à justifier à partir des tâches réellement effectuées ; null signifie non renseigné ou non applicable, jamais 0 % par défaut."
+  "methode": "Estimation individuelle à justifier à partir des tâches réellement effectuées ; null signifie non renseigné ou non applicable, jamais 0 % par défaut.",
+  "mode": "bilan"
 }
