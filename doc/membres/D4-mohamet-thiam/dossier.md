@@ -6,6 +6,28 @@ Mohamet THIAM ([mhtthiam11](https://github.com/mhtthiam11)) · feature F4 · ver
 
 Le joueur demande à un suspect : « Où étiez-vous à 21 h 00 ? ». Un innocent dit la vérité. Le coupable ment quand la vérité l'accuse, mais sans jamais contredire ce qu'il a déjà dit, les preuves que le joueur a découvertes ni le temps qu'il faut pour aller d'une pièce à l'autre. Sans cette cohérence, le mensonge se repère immédiatement et l'enquête n'a plus d'intérêt.
 
+**Ce que sait le suspect.** Comme dans un vrai interrogatoire, chaque suspect est interrogé séparément : il connaît seulement ce qu'il a lui-même déclaré et les preuves que le joueur lui a montrées. Il n'a pas accès aux déclarations des autres suspects.
+
+**Scénario d'usage, feature seule.** (1) Le joueur crée une partie. (2) Il choisit un suspect et un instant, et peut lui montrer une ou plusieurs preuves. (3) Il clique sur « Interroger » et la réponse s'ajoute à l'historique. (4) En comparant les réponses aux preuves, il repère les mensonges ou les « Je ne m'en souviens pas ».
+
+```
++----------------------------------------------------------------+
+| MINDCRIME - Interrogatoire     Crime : Bibliotheque a 21h00    |
+| [Nouvelle partie] Suspect [Paul v] A [21h00 v] [Interroger]    |
+|----------------------------------------------------------------|
+| Preuves a montrer au suspect                                   |
+|  [ ] P1 (Paul)  Louis a croise Paul dans le hall a 20h45       |
+|  [x] P2 (Paul)  La camera du salon filme Paul a 21h15          |
+|  [ ] P3 (Marie) Le chef a vu Marie en cuisine a 21h00          |
+|----------------------------------------------------------------|
+| Declarations (3)                                               |
+|  Paul Mercier   21h00  "J'etais dans le hall."  (mensonge)     |
+|  Marie Lenoir   21h00  "J'etais dans la cuisine."              |
+|  Louis Garnier  21h00  "J'etais dans le hall."                 |
++----------------------------------------------------------------+
+  Maquette de l'ecran reel (la mention "mensonge" n'est pas affichee au joueur).
+```
+
 ## Les variables utilisées
 
 | Variable | Signification |
@@ -28,7 +50,7 @@ Le joueur demande à un suspect : « Où étiez-vous à 21 h 00 ? ». Un innocen
 
 ## L'algorithme et pourquoi ce choix
 
-Pour le coupable, on essaie les lieux dans un ordre fixe : la vérité d'abord, puis les autres par ordre alphabétique. On écarte un candidat s'il est incohérent ou accusateur. Sinon, on l'ajoute provisoirement aux faits et on vérifie qu'il restera au moins une réponse possible aux instants voisins (t − 15 et t + 15) qui n'ont pas encore de fait. Si ce n'est pas le cas, on le retire (retour arrière) et on passe au suivant. Si aucun ne tient, le suspect répond « Je ne m'en souviens pas », ce qui devient un indice.
+Une **réponse candidate** est un lieu que le suspect pourrait annoncer. Le **retour arrière** (backtracking) consiste à essayer une candidate, puis à revenir en arrière et à passer à la suivante si elle mène à une impasse. Pour le coupable, on essaie les lieux dans un ordre fixe : la vérité d'abord, puis les autres par ordre alphabétique. On écarte une candidate si elle est incohérente ou accusatrice. Sinon, on l'ajoute provisoirement aux faits et on vérifie qu'il restera au moins une réponse possible aux instants voisins (t − 15 et t + 15) qui n'ont pas encore de fait : c'est l'**anticipation**, une forme de *forward checking* [2]. Si ce n'est pas le cas, on la retire et on passe à la suivante. Si aucune ne tient, le suspect répond « Je ne m'en souviens pas », ce qui devient un indice.
 
 | Approche | Pourquoi | Coût |
 | --- | --- | --- |
@@ -37,7 +59,9 @@ Pour le coupable, on essaie les lieux dans un ordre fixe : la vérité d'abord, 
 | Solveur de contraintes générique (SAT, CSP) | écarté : surdimensionné, dépendance externe, moins facile à expliquer | exponentiel au pire |
 | **Retour arrière avec anticipation bornée** | **retenu** : polynomial en p et f à profondeur fixée (mais exponentiel en d, d'où d = 1), mémoire O(d + f), quelques centaines de vérifications par question (p = 5, d = 1, f ≈ 10) | **O(p^(d+1) × f)** |
 
-**Limite assumée** : l'anticipation ne regarde que les instants voisins. Elle évite les impasses immédiates, pas toutes les impasses d'une chronologie très longue. Augmenter d multiplie le coût par p à chaque niveau.
+**Pourquoi d = 1 suffit.** La cohérence ne dépend pas de d : chaque réponse est vérifiée contre **tous** les faits connus, donc le coupable ne peut jamais se contredire, même avec d = 0 (c'est ce que vérifie le test d'invariant). L'anticipation sert seulement à éviter qu'il se retrouve bloqué et réponde « Je ne m'en souviens pas » trop tôt. Augmenter d coûterait p fois plus à chaque niveau pour un gain limité : elle évite les impasses immédiates, pas toutes celles d'une chronologie très longue.
+
+Références : [1] S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, 4e éd., 2020, chap. 6 (recherche avec retour arrière pour les problèmes de contraintes) ; [2] R. Haralick, G. Elliott, « Increasing tree search efficiency for constraint satisfaction problems », *Artificial Intelligence* 14(3), 1980 (*forward checking*).
 
 **Exemple.** Le crime a lieu dans la bibliothèque à 21 h 00. Paul est coupable : il y était, et il a déjà dit « salon à 21 h 15 ». À la question « 21 h 00 ? » :
 
@@ -59,7 +83,7 @@ api/rest                application/interrogatoire        moteur/interrogatoire 
                         | DeclarationRepository-  |       +--------------v--------------+
                         | Port (interface)        |       | ScenarioInterrogatoire      |
                         +------------^------------+       |  Plan : trajets entre lieux |
-infrastructure/persistence           | implémente         |  SuspectInterroge : vérité  |
+infrastructure/persistence           | implemente         |  SuspectInterroge : verite  |
                         +------------+------------+       |  Preuve, Fait, Reponse      |
                         | DeclarationRepository-  |       +-----------------------------+
                         | Adapter -> table SQL    |
@@ -81,7 +105,18 @@ Le moteur ne dépend ni de Spring ni de la base : il se teste seul. Le cas d'uti
 
 **Indépendante.** La feature fonctionne seule : `ScenarioDemo` fournit un manoir écrit à la main (5 lieux, 3 suspects, 3 preuves), avec ses propres trajets, sa page d'interrogatoire et ses tests. Elle a été développée et vérifiée avant que les autres modules soient branchés.
 
-**Raccordée.** Tout passe par `ScenarioInterrogatoire`, il suffit de le construire à partir des autres modules. Dans le parcours commun, D1 (génération de l'enquête) fournit où était chaque suspect, D3 (calcul des trajets entre lieux) remplit le `Plan`, D2 (détection des contradictions entre témoignages) ajoute une règle : la réponse ne doit pas contredire les témoignages déjà enregistrés. Chaque réponse devient ensuite un témoignage que D2 analyse et que D5 (déduction des hypothèses) utilise. Ce raccordement a été réalisé collectivement à l'intégration (PR #20).
+**Raccordée.** Tout passe par `ScenarioInterrogatoire`, il suffit de le construire à partir des autres modules. Ce raccordement a été réalisé collectivement à l'intégration (PR #20).
+
+```
+ D1 Generation : ou etait chaque suspect ---+
+ D3 Trajets : temps entre les lieux --------+--> D4 Interrogatoire
+ D2 Contradictions : rester compatible -----+          |
+    avec les indices de l'enquete et ses               | chaque reponse
+    propres declarations                               v devient un temoignage
+                                          D2 Contradictions --> D5 Deductions
+```
+
+Le suspect reste limité à ce qu'il sait : ses propres déclarations et les indices de l'enquête, jamais les déclarations des autres suspects.
 
 ## Réalisation et vérifications
 
@@ -116,7 +151,16 @@ Le moteur ne dépend ni de Spring ni de la base : il se teste seul. Le cas d'uti
 
 ## Usage de l'IA
 
-Le code, les tests et la documentation ont été produits avec Claude à partir de ma fiche, puis exécutés, vérifiés et relus par moi. Le groupe s'est fixé un plafond, c'est-à-dire une part maximale d'IA par compétence. Je le dépasse sur six axes : code (85 % pour 70 %), tests (80/60), rédaction (75/70), algorithmique (60/30), conception (55/30) et spécification (50/40), parce que la livraison a été réalisée en une soirée. Je reste dans les plafonds pour le débogage, la validation et l'idéation ; la CI/CD est sans objet pour cette feature. Détail par compétence : [part-ia.json](part-ia.json).
+**Comment j'ai obtenu les valeurs.** Ce sont des estimations personnelles, axe par axe : la part du résultat final produite par l'IA, et non le temps passé (une demande à l'IA prend quelques secondes, la relecture et les tests beaucoup plus).
+
+| Axe (part IA) | Ce que l'IA a fait / ce que j'ai fait |
+| --- | --- |
+| Code 85 %, Tests 80 % | l'IA a écrit le code et les tests à partir de la fiche ; je les ai lancés, débogués sur mon poste et vérifiés en démonstration |
+| Algorithmique 60 %, Conception 55 %, Spécification 50 % | l'IA a proposé l'algorithme et le découpage ; j'ai fixé le rôle D4, les règles du jeu et validé la fenêtre du crime |
+| Rédaction 75 % | l'IA a rédigé ; j'ai relu, corrigé et ajouté mes résultats et mon retour d'expérience |
+| Débogage 50 %, Validation 20 %, Idéation 20 % | surtout moi : installation, erreurs de build, démonstration, choix de la feature en équipe |
+
+Le groupe s'est fixé un plafond, c'est-à-dire une part maximale d'IA par compétence. Je le dépasse sur six axes (code 85 % pour 70 %, tests 80/60, rédaction 75/70, algorithmique 60/30, conception 55/30, spécification 50/40), parce que la livraison a été réalisée en une soirée. La CI/CD est sans objet pour cette feature. Détail par compétence : [part-ia.json](part-ia.json).
 
 ![Part IA par compétence](part-ia.svg)
 
