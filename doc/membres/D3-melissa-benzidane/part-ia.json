@@ -13,71 +13,71 @@
       "ia": 40,
       "objectif": 60,
       "plafond": 70,
-      "justification": "Une grande partie du code a été développée personnellement. L'IA a été utilisée ponctuellement pour simplifier certaines tâches et optimiser certaines portions du code."
+      "justification": "Le développement, l'organisation du code et l'intégration de l'algorithme de Dijkstra ont été principalement réalisés personnellement. L'IA est intervenue en soutien pour certaines portions du code et des suggestions d'optimisation, systématiquement relues et adaptées aux besoins du projet."
     },
     {
       "nom": "Tests",
       "ia": 15,
       "objectif": 50,
       "plafond": 60,
-      "justification": "Assistance ponctuelle de l'IA pour la rédaction et la correction de certains tests."
+      "justification": "L'IA a apporté une aide ponctuelle à la rédaction des tests et à l'identification de cas limites afin d'améliorer leur fiabilité. Les scénarios de test et la vérification des résultats sont restés sous ma responsabilité."
     },
     {
       "nom": "CI/CD",
       "ia": 0,
       "objectif": 60,
       "plafond": 80,
-      "justification": "Aucune assistance de l'IA. Les commits, la gestion de la branche et la création de la pull request ont été réalisés de manière autonome. Aucune configuration spécifique de pipeline CI/CD n'a été nécessaire."
+      "justification": "Les commits, la gestion de la branche et la création de la pull request ont été réalisés de manière autonome. Aucune configuration spécifique de pipeline CI/CD n'a été nécessaire."
     },
     {
       "nom": "Rédaction",
       "ia": 40,
       "objectif": 60,
       "plafond": 70,
-      "justification": "Utilisation de l'IA pour faciliter la reformulation, la structuration et la rédaction de certaines parties de la documentation."
+      "justification": "Le contenu de la documentation repose sur mon travail et mes choix techniques. L'IA a principalement été utilisée pour améliorer la formulation, la clarté et la structuration de certains éléments."
     },
     {
       "nom": "Débogage",
       "ia": 50,
       "objectif": 50,
       "plafond": 70,
-      "justification": "Utilisation de l'IA pour identifier certaines erreurs et proposer des pistes de correction."
+      "justification": "L'IA a servi de support pour comprendre l'origine de certaines erreurs et explorer différentes pistes de résolution. Les corrections ont été analysées, adaptées et vérifiées personnellement."
     },
     {
       "nom": "Validation",
       "ia": 0,
       "objectif": 10,
       "plafond": 20,
-      "justification": "Les vérifications effectuées et l'exécution des commandes ont été réalisées personnellement."
+      "justification": "La validation fonctionnelle, la vérification de l'affichage dans le navigateur, l'exécution des commandes et la vérification des résultats ont été réalisées de manière autonome."
     },
     {
       "nom": "Algorithmique",
       "ia": 20,
       "objectif": 20,
       "plafond": 30,
-      "justification": "L'IA a été utilisée ponctuellement pour proposer des pistes d'amélioration et simplifier certains raisonnements algorithmiques."
+      "justification": "L'IA a principalement joué un rôle pédagogique en m'aidant à approfondir ma compréhension de l'algorithme de Dijkstra. J'ai ensuite adapté son fonctionnement aux contraintes de la fonctionnalité et assuré son intégration au projet."
     },
     {
       "nom": "Spécification",
       "ia": 20,
       "objectif": 20,
       "plafond": 40,
-      "justification": "Analyse personnelle des attendus du projet, avec une aide ponctuelle de l'IA pour clarifier certains éléments."
+      "justification": "L'analyse des besoins et l'identification des contraintes de la fonctionnalité ont été réalisées personnellement à partir du plan de lancement de l'équipe. L'IA a uniquement contribué à clarifier certains points."
     },
     {
       "nom": "Conception",
       "ia": 20,
       "objectif": 20,
       "plafond": 30,
-      "justification": "La conception de la fonctionnalité a été principalement réalisée personnellement, avec quelques suggestions techniques de l'IA."
+      "justification": "Les choix de conception, de structure et d'organisation du code ont été principalement effectués personnellement. L'IA a permis d'explorer certaines alternatives techniques, sans se substituer à mes décisions."
     },
     {
       "nom": "Idéation",
       "ia": 5,
       "objectif": 20,
       "plafond": 30,
-      "justification": "Les idées principales ont été développées personnellement. L'IA a uniquement servi de support à la réflexion."
+      "justification": "Les idées principales sont issues de ma réflexion et des échanges avec l'équipe. L'IA a uniquement servi de support ponctuel pour explorer certaines pistes complémentaires."
     }
   ],
-  "methode": "Estimation individuelle fondée sur la contribution réelle de l'IA. Celle-ci a principalement été utilisée comme outil d'assistance ponctuelle pour simplifier certaines tâches, sans remplacer le travail personnel. Une valeur de 0 indique une absence de contribution de l'IA."
+  "methode": "Estimation individuelle fondée sur la contribution réelle de l'IA à chaque compétence. L'IA a principalement été utilisée comme outil d'apprentissage, d'assistance technique et d'aide à la résolution de problèmes. Les choix techniques, l'adaptation des solutions, leur intégration et leur validation sont restés sous ma responsabilité. Une valeur de 0 indique une absence de contribution de l'IA."
 }
