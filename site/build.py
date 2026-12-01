@@ -139,9 +139,23 @@ def build(destination):
             return 'NR' if value is None else f"{value:.2f}".rstrip('0').rstrip('.').replace('.', ',') + ' %'
         for row in values:
             rows.append(f"<tr><th scope=\"row\">{escape(row['nom'])}</th><td>{percentage(row['ia'])}</td><td>{percentage(row['equipe'])}</td><td>{row['renseignes']}/{row['total']}</td></tr>")
+        releases = []
+        delivery_catalog = json.loads((RENDUS / 'catalogue.json').read_text())
+        for item in delivery_catalog['rendus']:
+            patches = ''.join(f'<li><a href="{escape(patch["url"])}">{escape(patch["tag"])} — {escape(patch["titre"])}</a></li>'
+                              for patch in item['patchs'])
+            folder = 'rendus/' + item['dossier']
+            featured = ' featured' if item['id'] == 'R2' else ''
+            releases.append(f'''<article class="release-card{featured}" data-rendu="{escape(item['id'])}">
+<span class="release-label">{escape(item['id'])} · Release principale</span><h3>{escape(item['titre'])}</h3>
+<p>{escape(item['resume'])}</p><p class="release-meta">{escape(item['date_document'])} · {item['pages']} pages · repère {escape(item['tag'])}</p>
+<div class="actions"><a class="button primary" href="rendus/{escape(item['pdf'])}">Rapport PDF</a><a class="text-link" href="{folder}/rapport.html">Lire en ligne</a></div>
+<p class="release-main-link"><a href="{escape(item['release_url'])}">Release principale et téléchargements</a></p>
+<div class="release-patches"><strong>Correctifs de ce rendu</strong><ul>{patches}</ul></div></article>''')
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         home = (SITE / 'index.html').read_text()
-        for key, value in {'MEMBERS': '\n'.join(members), 'RADAR_ROWS': '\n'.join(rows), 'BUILD_SHA': commit[:7]}.items():
+        for key, value in {'MEMBERS': '\n'.join(members), 'RADAR_ROWS': '\n'.join(rows),
+                           'RENDUS': '\n'.join(releases), 'BUILD_SHA': commit[:7]}.items():
             home = home.replace('{{' + key + '}}', value)
         if re.search(r'\{\{\w+\}\}', home):
             raise ValueError('Variable non remplacée dans la page principale.')

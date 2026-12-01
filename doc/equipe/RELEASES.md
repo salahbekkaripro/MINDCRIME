@@ -68,3 +68,9 @@ Le manifeste consigne les sources, le commit de base et les modifications locale
 il ne prouve pas une publication, un dépôt à l'échéance ou une revue humaine.
 Les futurs rendus seront ajoutés avec leur contenu réel. L'ancien répertoire
 `doc/releases/` conserve un renvoi, sans deuxième copie des dossiers.
+
+## Correspondance des releases et correctifs
+
+Le [catalogue des livraisons](../rendus/catalogue.json) distingue les rendus principaux et leurs patchs. R1 correspond à v0.0.1, avec le correctif documentaire v0.0.1-docs.1 regroupé dans ce rendu. R2 est figé au commit b4e8a56 avec le repère rendu-r2 ; v0.1.1 est son correctif de lancement, pas un nouveau rendu.
+
+Le tag v0.1.0 existant ne contient que des documents et est conservé comme repère historique. Il n'est pas déplacé vers le code intégré. La version pédagogique R2 reste v0.1.0, distincte de ce tag ancien. Chaque release joint un seul PDF collectif ; les autres rapports restent dans leurs propres archives. La [fiche de classement](CLASSEMENT_RENDUS.md) décrit les garanties et la sauvegarde préalable.

@@ -159,9 +159,13 @@ def main():
     parser.add_argument('version', help='Version au format vX.Y.Z, par exemple v0.1.0')
     parser.add_argument('--output', type=Path, help='Destination alternative, utile pour une vérification locale')
     args = parser.parse_args()
-    if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', args.version):
-        raise SystemExit('Version invalide : format attendu vX.Y.Z ou vX.Y.Z-suffixe.')
-    rendus = {'v0.0.1': 'R1', 'v0.1.0': 'R2'}
+    catalogue = load_json(DOC_ROOT / 'rendus/catalogue.json')
+    rendus = {}
+    for rendu in catalogue['rendus']:
+        for alias in [rendu['tag'], rendu['version_cours'], *[p['tag'] for p in rendu['patchs']]]:
+            rendus[alias] = rendu['id']
+    if args.version not in rendus and not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', args.version):
+        raise SystemExit('Version invalide : utiliser un repère du catalogue ou vX.Y.Z.')
     if args.version in rendus:
         command = [sys.executable, '-B', str(DOC_ROOT / 'outils/generate_rendu.py'), rendus[args.version]]
         if args.output:

@@ -9,6 +9,8 @@
 
 Le [sommaire des rendus](rendus/README.md) explique leur contenu et leur statut. R2 consacre une page à chaque membre et rassemble l'araignée collective IA/équipe, les bilans individuels, les contributions, les références et les preuves disponibles. Les résultats déjà obtenus et les vérifications restant à effectuer sont distingués.
 
+Une release principale représente un rendu et joint un seul PDF collectif. Les patchs sont présentés sous leur rendu : v0.0.1-docs.1 pour R1, v0.1.1 pour R2. Le [catalogue des livraisons](rendus/catalogue.json) distingue les versions pédagogiques, les tags historiques et les commits réellement livrés ; le repère applicatif R2 est `rendu-r2`, sans déplacer l'ancien tag documentaire v0.1.0.
+
 Le [site documentaire](../site/README.md) prépare une présentation et une lecture HTML des rapports et annexes, avec leurs PDF téléchargeables. Son workflow GitHub Pages est distinct de la CI applicative ; l'activation et la publication distantes doivent être vérifiées avant d'annoncer une adresse active.
 
 ## Travailler sur les sources
@@ -35,6 +37,6 @@ La commande historique `make -C doc equipe` reconstruit uniquement les originaux
 
 ## Compatibilité des livraisons documentaires
 
-`make -C doc release VERSION=v0.1.0` utilise désormais le dossier R2 ; v0.0.1 correspond à R1. Cette commande refuse d'écraser un dossier existant. Les autres versions conservent l'assemblage générique dans `doc/rendus/<version>/`, avec vérification de la version des cinq bilans.
+`make -C doc release VERSION=v0.1.0`, `VERSION=rendu-r2` et `VERSION=v0.1.1` désignent le même rendu R2. v0.0.1 et v0.0.1-docs.1 désignent R1 : un correctif ne crée pas de nouveau dossier. Cette commande prépare des documents, pas une release GitHub, et refuse d'écraser un dossier existant. Utiliser `make -C doc rendu-r2` pour actualiser une copie intacte. Les autres versions conservent l'assemblage générique avec vérification des bilans, en attendant leur ajout réel au catalogue.
 
 Les manifestes indiquent le commit applicatif de base et les modifications locales. Une préparation documentaire ne prouve ni un dépôt à l'échéance, ni une revue humaine, ni la création d'une release GitHub.

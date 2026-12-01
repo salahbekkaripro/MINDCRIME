@@ -1,9 +1,13 @@
 # Rendus MINDCRIME
 
-| Rendu | Documents à consulter |
-| --- | --- |
-| R1 — lancement | [Dossier](R1-lancement/README.md) · [PDF historique, quatre pages](R1-lancement/rapport.pdf) |
-| R2 — premières fonctionnalités | [Dossier](R2-premieres-fonctionnalites/README.md) · [Rapport collectif, onze pages](R2-premieres-fonctionnalites/rapport.pdf) |
+| Rendu principal | Rapport collectif unique | Correctif rattaché |
+| --- | --- | --- |
+| [R1 — v0.0.1](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) | [PDF R1, quatre pages](R1-lancement/rapport.pdf) · [Annexes](R1-lancement/README.md) | [v0.0.1-docs.1 — documentation](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.0.1-docs.1) |
+| [R2 — rendu-r2](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/rendu-r2) | [PDF R2, onze pages](R2-premieres-fonctionnalites/rapport.pdf) · [Annexes](R2-premieres-fonctionnalites/README.md) | [v0.1.1 — lancement simplifié](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.1) |
+
+Le [catalogue](catalogue.json) est la correspondance de référence entre rendus, commits, releases et correctifs. La version pédagogique visée par R2 est v0.1.0 ; son tag historique ne contient que des documents et n'est pas déplacé. Le nouveau repère `rendu-r2` désigne le commit applicatif intégré `b4e8a56`.
+
+Un patch logiciel ne crée pas un nouveau rendu universitaire. Sa release, lorsqu'elle existe, reprend uniquement le PDF de son rendu : aucun PDF R1 dans un patch R2. Les ZIP des sources conservent les archives documentaires du dépôt ; ils ne constituent pas des rapports supplémentaires à remettre.
 
 R3, R4 et R5 seront ajoutés lorsqu'ils auront du contenu. Aucun dossier vide ni publication de release n'est créé par anticipation.
 

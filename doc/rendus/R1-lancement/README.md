@@ -2,9 +2,21 @@
 
 [Rapport PDF](rapport.pdf) · [Rapport Markdown](rapport.md)
 
-Version de référence : `v0.0.1`. Commit de base applicatif : `db4929c1b5a59b22f758e1441905a0cad407e8d0`.
+Version pédagogique visée : `v0.0.1`. Repère de livraison : `v0.0.1`.
+
+[Release principale](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) · [Commit du rendu](https://github.com/salahbekkaripro/MINDCRIME/commit/3f510204be40aec7ed44b90e1880e4603c6a38c2)
+
+Commit de base de cet assemblage documentaire : `ac9eefee40e0023ac91e82a458a282c41bd4317c`.
 
 Dossier documentaire préparé localement. Aucun dépôt de devoir, tag, release GitHub ou déploiement ne résulte de sa génération.
+
+Un seul PDF collectif est le document de référence de ce rendu.
+
+## Correctifs rattachés
+
+- [v0.0.1-docs.1 — Correction documentaire du R1](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.0.1-docs.1)
+
+Ces correctifs ne constituent pas de nouveaux rendus universitaires.
 
 ## Contenu
 
