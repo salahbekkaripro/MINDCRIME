@@ -17,6 +17,15 @@ Ouvrir http://127.0.0.1:8000/. Le répertoire `site/dist/` est généré et igno
 
 Les dépendances Python sont isolées dans `.tools/`. Les polices DejaVu doivent être disponibles pour reproduire la pagination du rapport ; le workflow les installe explicitement.
 
+Les sections D1, D2 et D4 du R2 sont assemblées à partir des pages PDF transmises par
+leurs auteurs, avec pypdf. La lecture HTML affiche leurs aperçus et propose les
+PDF sources. Le [guide d'assemblage](../doc/equipe/ASSEMBLAGE_R2.md) précise comment
+actualiser ces sections sans les reformuler.
+Le rapport R2 conserve 22 pages principales, suivies de sept pages de diagrammes
+en annexe A1 à A7. Les vues d'architecture et les courbes IA D1/D3/D5 et collective
+sont aussi reprises dans les lecteurs HTML. Les originaux D1/D2/D4 sont préservés ;
+le collectif utilise une copie D2 éditée pour retirer deux commentaires de brouillon page 6.
+
 ## Modifier le contenu
 
 - Présentation et structure : `site/index.html`.

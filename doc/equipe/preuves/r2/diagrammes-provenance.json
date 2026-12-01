@@ -1,0 +1,59 @@
+{
+  "auteur_contribution": "mbenzidane17",
+  "pr": 30,
+  "commit": "a799c88",
+  "source_pdf": "MINDCRIME-diagrammes-de-classes.pdf",
+  "source_sha256": "da33decf9d2b771b6a47349efac72a2d67b6e2f5135fd2083ac36ae92cbea4ea",
+  "methode": "Images natives extraites sans retouche. Les sept pages du PDF source, hors couverture, sont conservées en annexe avec remplacement du seul pied de page par A1 à A7. Sources PlantUML non copiées.",
+  "diagrammes": [
+    {
+      "titre": "Vue d’ensemble",
+      "fichier": "equipe/preuves/r2/architecture-classes-globale.png",
+      "page_source": 2,
+      "annexe": 1,
+      "sha256": "b2c2664e468650f6e71a09aa30d87bbf4886ab5d8c7999551d172699c2696407"
+    },
+    {
+      "titre": "D1 — Génération",
+      "fichier": "equipe/preuves/r2/classes-d1.png",
+      "page_source": 3,
+      "annexe": 2,
+      "sha256": "04247b0affc0364dd8f013d16bd0634fc1b76ca17c25185aec9995986e7b7606"
+    },
+    {
+      "titre": "D2 — Contraintes",
+      "fichier": "equipe/preuves/r2/classes-d2.png",
+      "page_source": 4,
+      "annexe": 3,
+      "sha256": "a04218e61dca387a4159329478a39d897a4155ed23ded66771472da9eba37047"
+    },
+    {
+      "titre": "D3 — Chronologies",
+      "fichier": "equipe/preuves/r2/classes-d3.png",
+      "page_source": 5,
+      "annexe": 4,
+      "sha256": "99924bdc5ab903d787a30112a5d36c031a58e5cbacbc78efcd2e9dc9407b2ef1"
+    },
+    {
+      "titre": "D4 — Interrogatoires",
+      "fichier": "equipe/preuves/r2/classes-d4.png",
+      "page_source": 6,
+      "annexe": 5,
+      "sha256": "b2496f912ac22b51a8e577f5a080fa2d1a0a582286a32a03b426ed4a12bd57a9"
+    },
+    {
+      "titre": "D5 — Déduction",
+      "fichier": "equipe/preuves/r2/classes-d5.png",
+      "page_source": 7,
+      "annexe": 6,
+      "sha256": "91e2babab00c5e1252a8204e87d96e905b8277f7f20517d76e8168ebfb7ebe6d"
+    },
+    {
+      "titre": "Raccordement commun",
+      "fichier": "equipe/preuves/r2/raccordement-classes-global.png",
+      "page_source": 8,
+      "annexe": 7,
+      "sha256": "3808a5e258d771ad98b5b998d3240deb6564fb73c9db3b6ca5b1018ac58dde28"
+    }
+  ]
+}

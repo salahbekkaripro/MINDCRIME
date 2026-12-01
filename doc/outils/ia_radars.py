@@ -102,6 +102,7 @@ def _comparison(rows, width, individual=False, title=None):
         label(lx, ly - 2, f"{row['nom']} ({detail})", color=MUTED, anchor=anchor)
 
     for key, color in [('ia', IA), ('equipe', TEAM)]:
+        team = key == 'equipe'
         values = [row[key] for row in rows]
         if all(value is not None for value in values):
             points = [coordinate for i, value in enumerate(values) for coordinate in point(i, value)]
@@ -114,11 +115,22 @@ def _comparison(rows, width, individual=False, title=None):
             next_index = (i + 1) % len(values)
             if values[next_index] is not None:
                 nx, ny = point(next_index, values[next_index])
-                drawing.add(Line(x, y, nx, ny, strokeColor=color, strokeWidth=2.1))
-            drawing.add(Circle(x, y, 3, fillColor=color, strokeColor=colors.white, strokeWidth=.8))
+                drawing.add(Line(x, y, nx, ny, strokeColor=color, strokeWidth=2.1,
+                                 strokeDashArray=[5, 3] if team else None))
+            if team:
+                drawing.add(Rect(x - 3, y - 3, 6, 6, fillColor=colors.white,
+                                 strokeColor=color, strokeWidth=1.3))
+            else:
+                drawing.add(Circle(x, y, 3, fillColor=color, strokeColor=colors.white, strokeWidth=.8))
     legends = [(43, IA, 'IA estimée' if individual else 'IA moyenne estimée'),
                (270, TEAM, 'Complément à 100 %' if individual else 'Équipe : complément à 100 %')]
     for x, color, title in legends:
-        drawing.add(Line(x, 15, x + 23, 15, strokeColor=color, strokeWidth=2.6))
+        team = color == TEAM
+        drawing.add(Line(x, 15, x + 23, 15, strokeColor=color, strokeWidth=2.6,
+                         strokeDashArray=[5, 3] if team else None))
+        if team:
+            drawing.add(Rect(x + 8.5, 12, 6, 6, fillColor=colors.white, strokeColor=color, strokeWidth=1.3))
+        else:
+            drawing.add(Circle(x + 11.5, 15, 3, fillColor=color, strokeColor=colors.white, strokeWidth=.8))
         label(x + 30, 12, title, size=8.2, bold=True)
     return drawing

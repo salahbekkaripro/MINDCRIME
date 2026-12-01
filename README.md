@@ -14,7 +14,7 @@ Paris Nanterre**.
 [![Documentation — main](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/pages.yml?query=branch%3Amain)
 
 [Site documentaire](https://salahbekkaripro.github.io/MINDCRIME/) ·
-[Rapport collectif R2](doc/rendus/R2-premieres-fonctionnalites/rapport.pdf) ·
+[Dernier rapport — R2 (PDF)](doc/rendus/R2-premieres-fonctionnalites/rapport.pdf) ·
 [Téléchargements](https://github.com/salahbekkaripro/MINDCRIME/releases) ·
 [Toute la documentation](doc/README.md)
 
@@ -151,20 +151,20 @@ Le build Vite est intégré au JAR : une seule application sert les pages et
 l’API. Les détails techniques sont dans le [guide backend](backend/README.md)
 et la [documentation d’architecture](doc/equipe/ARCHITECTURE.md).
 
-## Rapports et versions
+## Rapport et archives
 
-| Rendu | Contenu | Rapport | Release |
-| --- | --- | --- | --- |
-| R1 | Présentation du projet, équipe et conception initiale. | [PDF](doc/rendus/R1-lancement/rapport.pdf) | [v0.0.1](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) |
-| R2 | Contributions des cinq membres, intégration et bilan collectif. | [PDF](doc/rendus/R2-premieres-fonctionnalites/rapport.pdf) | [R2 · v0.1.3](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.3) |
+Le lien **Dernier rapport** en haut de cette page ouvre le rapport collectif R2 :
+les cinq contributions, leurs captures et bilans IA, le raccordement et les limites.
+Il comprend 22 pages principales et sept pages de diagrammes en annexe.
 
-**Un rendu correspond à une release et à un PDF collectif de référence.**
-Les correctifs `v0.0.2`, `v0.1.1`, `v0.1.2` et `v0.1.3` restent rattachés à R1 ou R2, sans créer de rendu supplémentaire. Le tag initial de R2 reste `v0.1.0` ; sa page de release suit le correctif courant `v0.1.3`. Le JAR et l’archive contenant `lancer.sh` se trouvent dans la release R2.
-Les rapports publiés conservent leur état historique ; les dossiers sources
-peuvent ensuite évoluer avec le travail de l’équipe.
+Les anciens rendus restent dans les [archives documentaires](doc/rendus/README.md).
+Chaque rendu possède une release et un PDF collectif ; les correctifs ne créent
+pas de nouveau rendu. Le PDF du dépôt peut être plus récent que celui de la
+release publiée. Le JAR et l’archive contenant `lancer.sh` sont disponibles dans
+la release R2.
 
-Le [sommaire documentaire](doc/README.md) donne accès aux annexes, aux fiches
-individuelles et aux [prochaines livraisons](doc/equipe/RELEASES.md).
+Le [sommaire documentaire](doc/README.md) rassemble les annexes, les fiches
+individuelles et les [prochaines livraisons](doc/equipe/RELEASES.md).
 
 ## Travailler sur MINDCRIME
 

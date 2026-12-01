@@ -109,6 +109,16 @@ Ces résultats ne couvrent pas les modifications locales ultérieures.
 
 - Sources courantes : `doc/equipe/` et `doc/membres/`. Les fiches portent les
   décisions, contrats, limites, usages IA et prochaines étapes de chaque feature.
+- Le rapport R2 préparé comporte 22 pages principales et sept diagrammes en annexe
+  A1 à A7. Les pages D1/D2/D4 sont reprises de leurs PDF transmis ; les autres parties
+  ont été simplifiées. Le nettoyage ultérieur autorisé retire deux commentaires
+  de brouillon page 6 D2, dans une copie éditée conservant l'original. Les taux IA
+  D5 restent identiques ; leur ajustement manuel et la prudence nécessaire sont
+  explicités sur déclaration de D5. Voir [la révision](doc/equipe/REVISION_R2.md) et
+  [l'assemblage](doc/equipe/ASSEMBLAGE_R2.md). Une préparation locale ne remplace pas
+  le PDF de release. Les sept sources PlantUML apportées dans la PR 30 sont retirées
+  de la préparation locale, selon la consigne de l'équipe ; le PDF et les images
+  restent conservés. Leur retrait distant attend la publication des changements.
 - Dossiers générés : `doc/rendus/`, à actualiser par les outils, jamais à la main.
   Les pièces déjà publiées sur GitHub restent des références historiques.
 - Releases : R1 / `v0.0.1` et R2 (référence initiale `v0.1.0`, page actualisée sous

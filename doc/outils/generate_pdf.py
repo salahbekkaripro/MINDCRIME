@@ -75,6 +75,8 @@ def inline(text):
     text = re.sub(r'\[([^]]+)\]\(([^)]+)\)', stash_link, text)
     text = re.sub(r'`([^`]+)`', stash_code, text)
     text = escape(text)
+    # Exposants explicitement balisés dans le Markdown, sans moteur LaTeX.
+    text = re.sub(r'&lt;sup&gt;(.+?)&lt;/sup&gt;', r'<super>\1</super>', text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
     text = re.sub(r'https://[^\s<]+', lambda m: '<link href="' + m[0] + '">' + m[0] + '</link>', text)
     for index, (label, target) in enumerate(links):
@@ -191,6 +193,9 @@ def parse(source, data_path, svg_path, source_dir=None):
             continue
         if line == '<!-- pagebreak -->':
             flow.append(PageBreak())
+        elif re.fullmatch(r'<!-- page-pdf D[1-5]:\d+ -->', line):
+            # L'assemblage R2 remplace cette page par le PDF natif du membre.
+            pass
         elif line.startswith('```'):
             block = []
             index += 1
