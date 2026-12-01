@@ -62,6 +62,15 @@
       "url": "http://127.0.0.1:18080/deductions.html",
       "date": "2026-12-01T14:11:44.130Z",
       "sha256": "6cdc698f03633ec53b6ac7631056cfca5ddfaf35b384d04a684968a4f66b2c44"
+    },
+    {
+      "domaine": "D3",
+      "fichier": "../membres/D3-melissa-benzidane/preuves/r2/capture-deplacement-autonome.png",
+      "legende": "D3 autonome — Bureau → Cuisine, neuf minutes nécessaires pour cinq disponibles.",
+      "url": "http://127.0.0.1:18081/chronologies.html",
+      "date": "2026-12-01T19:14:34.784Z",
+      "sha256": "730a8fa7003b20ca0d5efbde01c03890078b8908a5511f724c8b7fd13d0310a6",
+      "observation": "Capture ciblée sur base H2 dédiée ; aucun test applicatif automatisé exécuté."
     }
   ],
   "portee": "Illustrations réelles et observations ciblées ; aucune suite de tests exécutée, aucune validation exhaustive revendiquée.",
@@ -301,5 +310,19 @@
         ]
       ]
     }
-  ]
+  ],
+  "sources_externes_au_parcours_commun": [
+    {
+      "domaine": "D1",
+      "fichier": "../membres/D1-mohamed-boughmadi/preuves/generation-s1.png",
+      "sha256": "589887a47125473a610628031a2e556b75afb639610622d6b2317a028aec0f87",
+      "provenance": "Capture autonome fournie dans la contribution de Mohamed, non recapturée."
+    },
+    {
+      "domaine": "D4",
+      "fichier": "../membres/D4-mohamet-thiam/rapport-r2-transmis.pdf#page=2",
+      "provenance": "Capture autonome incluse dans le PDF transmis ; aucune retouche de la page."
+    }
+  ],
+  "revision_rapport": "Les preuves initiales restent conservées. Le collectif utilise désormais les vues autonomes D1 et D3 ; D2 et D4 restent les pages PDF transmises."
 }

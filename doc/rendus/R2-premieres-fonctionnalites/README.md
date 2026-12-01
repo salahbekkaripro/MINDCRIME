@@ -4,9 +4,9 @@
 
 Version pédagogique visée : `v0.1.0`. Repère de livraison : `v0.1.0`.
 
-[Release principale](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.0) · [Commit du rendu](https://github.com/salahbekkaripro/MINDCRIME/commit/b4e8a5629a2d171f427e4f4774be6699982c0122)
+[Release principale](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.3) · [Commit du rendu](https://github.com/salahbekkaripro/MINDCRIME/commit/b4e8a5629a2d171f427e4f4774be6699982c0122)
 
-Commit de base de cet assemblage documentaire : `d95b5c86b194b535f6f475e34560233cd9d27ec1`.
+Commit de base de cet assemblage documentaire : `e6f83df5fc85e5610f367fc59b70f5c28ef7face`.
 
 Dossier documentaire préparé localement. Aucun dépôt de devoir, tag, release GitHub ou déploiement ne résulte de sa génération.
 
@@ -14,7 +14,12 @@ Un seul PDF collectif est le document de référence de ce rendu.
 
 ## Correctifs rattachés
 
+Correctif documentaire courant : `v0.1.4`.
+
 - [v0.1.1 — Lancement simplifié](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.1)
+- [v0.1.2 — Documentation et lancement Docker](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.2)
+- [v0.1.3 — Rapport collectif des cinq contributions](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.3)
+- [v0.1.4 — Lisibilité du rapport et diagrammes](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.4)
 
 Ces correctifs ne constituent pas de nouveaux rendus universitaires.
 
@@ -32,6 +37,10 @@ Ces correctifs ne constituent pas de nouveaux rendus universitaires.
 - [D5 — Salah-Eddine BEKKARI](contributions/D5/dossier.md)
 
 Les contributions individuelles sont des copies de leurs dossiers sources, avec leurs états historiques. Le rapport collectif distingue les raccordements ultérieurs et leurs limites.
+
+Les pages D1 (2 à 4), D2 (5 à 7) et D4 (11 à 13) proviennent des PDF transmis. La page 6 de D2 retire deux commentaires de brouillon sur demande de l’utilisateur ; les originaux sont conservés. Le Markdown les présente en aperçus avec un lien vers leurs PDF sources. [Provenance et assemblage](references/ASSEMBLAGE_R2.md).
+
+Le PDF comprend 22 pages principales et les sept diagrammes de classes de Melissa en annexe A1 à A7, soit 29 pages. [Lire les diagrammes](references/DIAGRAMMES_R2.md).
 
 ## Régénération
 

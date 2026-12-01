@@ -68,7 +68,7 @@ def generate(rendu, destination, update=False):
     catalogue = json.loads((ROOT / 'rendus/catalogue.json').read_text())
     livraison = next(item for item in catalogue['rendus'] if item['id'] == rendu)
     render_sources = {name: digest(ROOT / 'outils' / name)
-                      for name in ('generate_pdf.py', 'ia_radars.py')}
+                      for name in ('generate_pdf.py', 'ia_radars.py', 'assemble_pdf.py')}
     source = ROOT / 'equipe' / report_name
     if not source.is_file():
         raise FileNotFoundError(source)
@@ -97,10 +97,23 @@ def generate(rendu, destination, update=False):
         for path in (ROOT / 'equipe').glob('*.md'):
             if path.name not in ('dossier.md', report_name):
                 mapping[path.resolve()] = Path('references') / path.name
+        for path in (ROOT / 'equipe/preuves').rglob('*'):
+            if path.is_file():
+                mapping[path.resolve()] = Path('preuves/equipe') / path.relative_to(ROOT / 'equipe/preuves')
 
     capture_manifest = ROOT / 'equipe/CAPTURES_R2.json'
     if rendu == 'R2' and capture_manifest.is_file():
         mapping[capture_manifest.resolve()] = Path('references/CAPTURES_R2.json')
+    assembly_source = ROOT / 'equipe/assemblage-r2.json'
+    assembly = None
+    if rendu == 'R2' and assembly_source.is_file():
+        assembly = json.loads(assembly_source.read_text())
+        for item in assembly['remplacements']:
+            item['fichier'] = mapping[(ROOT / item['fichier']).resolve()].as_posix()
+        if assembly.get('annexe'):
+            annex = assembly['annexe']
+            annex['fichier'] = mapping[(ROOT / annex['fichier']).resolve()].as_posix()
+        mapping[assembly_source.resolve()] = Path('references/assemblage-r2.json')
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=f'.{folder}-', dir=destination.parent))
@@ -110,7 +123,9 @@ def generate(rendu, destination, update=False):
         for path, target in mapping.items():
             output = temporary / target
             output.parent.mkdir(parents=True, exist_ok=True)
-            if path.suffix == '.md':
+            if assembly is not None and path == assembly_source.resolve():
+                output.write_text(json.dumps(assembly, ensure_ascii=False, indent=2) + '\n')
+            elif path.suffix == '.md':
                 output.write_text(rebase_markdown(path.read_text(encoding='utf-8-sig'), path,
                                                  target, destination, mapping), encoding='utf-8')
             else:
@@ -123,8 +138,15 @@ def generate(rendu, destination, update=False):
                 '![Répartition collective IA et équipe](usage-ia/araignee-collective.svg)',
             )
             report.write_text(text)
+            if '<!-- page-pdf ' in text and assembly is None:
+                raise ValueError('Des pages PDF sont annoncées sans configuration d’assemblage.')
             inputs = [Path('rapport.md'), *[path.relative_to(temporary) for path in
                       sorted((temporary / 'usage-ia/bilans-individuels').glob('*.json'))]]
+            if assembly is not None:
+                inputs += [Path('references/assemblage-r2.json')]
+                inputs += [Path(item['fichier']) for item in assembly['remplacements']]
+                if assembly.get('annexe'):
+                    inputs.append(Path(assembly['annexe']['fichier']))
             for link in re.findall(r'!\[[^\]\n]*\]\(([^()\s]+)\)', text):
                 if re.match(r'(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/)', link):
                     continue
@@ -148,6 +170,10 @@ def generate(rendu, destination, update=False):
                     '--expected-pages', str(pages), '--label', 'RAPPORT COLLECTIF R2 / 1 DECEMBRE 2026',
                     '--title', 'MINDCRIME — Rapport collectif R2',
                 ], check=True)
+                if assembly is not None:
+                    from assemble_pdf import assemble
+                    assemble(temporary / 'rapport.pdf', temporary / 'references/assemblage-r2.json',
+                             temporary, text)
         readme = [f'# {rendu} — {"Lancement" if rendu == "R1" else "Premières fonctionnalités"}', '',
                   '[Rapport PDF](rapport.pdf) · [Rapport Markdown](rapport.md)', '',
                   f'Version pédagogique visée : `{version}`. Repère de livraison : `{livraison["tag"]}`.', '',
@@ -155,6 +181,8 @@ def generate(rendu, destination, update=False):
                   f'Commit de base de cet assemblage documentaire : `{commit}`.', '',
                   'Dossier documentaire préparé localement. Aucun dépôt de devoir, tag, release GitHub ou déploiement ne résulte de sa génération.', '']
         readme += ['Un seul PDF collectif est le document de référence de ce rendu.', '', '## Correctifs rattachés', '']
+        if livraison.get('dernier_correctif'):
+            readme += [f"Correctif documentaire courant : `{livraison['dernier_correctif']}`.", '']
         readme += [f'- [{patch["tag"]} — {patch["titre"]}]({patch["url"]})' for patch in livraison['patchs']]
         readme += ['', 'Ces correctifs ne constituent pas de nouveaux rendus universitaires.', '', '## Contenu', '']
         if rendu == 'R1':
@@ -168,6 +196,15 @@ def generate(rendu, destination, update=False):
                        '- [Documents de référence](references/)', '']
             readme += [f"- [{member['id']} — {member['nom']}](contributions/{member['id']}/dossier.md)" for member in catalog]
             readme += ['', 'Les contributions individuelles sont des copies de leurs dossiers sources, avec leurs états historiques. Le rapport collectif distingue les raccordements ultérieurs et leurs limites.']
+            if assembly is not None:
+                readme += ['', 'Les pages D1 (2 à 4), D2 (5 à 7) et D4 (11 à 13) proviennent des PDF transmis. '
+                           'La page 6 de D2 retire deux commentaires de brouillon sur demande de l’utilisateur ; les originaux sont conservés. '
+                           'Le Markdown les présente en aperçus avec un lien vers leurs PDF sources. '
+                           '[Provenance et assemblage](references/ASSEMBLAGE_R2.md).']
+                if assembly.get('annexe'):
+                    readme += ['', 'Le PDF comprend 22 pages principales et les sept diagrammes de classes '
+                               'de Melissa en annexe A1 à A7, soit 29 pages. '
+                               '[Lire les diagrammes](references/DIAGRAMMES_R2.md).']
             proof_readme = temporary / 'preuves/README.md'
             proof_readme.parent.mkdir(parents=True, exist_ok=True)
             proofs = sorted(p.relative_to(proof_readme.parent) for p in proof_readme.parent.rglob('*') if p.is_file())
@@ -184,6 +221,7 @@ def generate(rendu, destination, update=False):
             'repere_livraison': livraison['tag'], 'commit_rendu': livraison['commit'],
             'patchs': [item['tag'] for item in livraison['patchs']],
             'rendu_pdf_outils': render_sources if rendu == 'R2' else {},
+            **({'assemblage_pdf': assembly} if assembly is not None else {}),
             'modifications_locales': dirty, 'genere_le': datetime.now(timezone.utc).isoformat(),
             'sources_sha256': source_hashes,
             'fichiers': {str(path.relative_to(temporary)): digest(path)

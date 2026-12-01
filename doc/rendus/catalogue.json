@@ -32,10 +32,10 @@
       "commit": "b4e8a5629a2d171f427e4f4774be6699982c0122",
       "dossier": "R2-premieres-fonctionnalites",
       "pdf": "R2-premieres-fonctionnalites/rapport.pdf",
-      "release_url": "https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.0",
+      "release_url": "https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.3",
       "resume": "Les cinq contributions, les décisions d’intégration, les vérifications disponibles et le bilan IA collectif.",
-      "date_document": "Bilan du 1er décembre 2026 — captures et graphiques en préparation locale",
-      "pages": 22,
+      "date_document": "1er décembre 2026 — rapport actualisé et diagrammes en annexe",
+      "pages": 29,
       "patchs": [
         {
           "tag": "v0.1.1",
@@ -43,8 +43,31 @@
           "type": "lancement",
           "commit": "ac9eefee40e0023ac91e82a458a282c41bd4317c",
           "url": "https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.1"
+        },
+        {
+          "tag": "v0.1.2",
+          "titre": "Documentation et lancement Docker",
+          "type": "documentation",
+          "commit": "f0eec35ce052f0475a1c081c61391f382448df51",
+          "url": "https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.2"
+        },
+        {
+          "tag": "v0.1.3",
+          "titre": "Rapport collectif des cinq contributions",
+          "type": "documentation",
+          "commit": "d95b5c86b194b535f6f475e34560233cd9d27ec1",
+          "url": "https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.3"
+        },
+        {
+          "tag": "v0.1.4",
+          "titre": "Lisibilité du rapport et diagrammes",
+          "type": "documentaire",
+          "commit_ref": "refs/tags/v0.1.4",
+          "url": "https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.4"
         }
-      ]
+      ],
+      "dernier_correctif": "v0.1.4",
+      "correctif_courant_ref": "refs/tags/v0.1.4"
     }
   ],
   "normalisation": {

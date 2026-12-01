@@ -3,9 +3,9 @@
 | Rendu principal | Rapport collectif unique | Correctif rattaché |
 | --- | --- | --- |
 | [R1 — v0.0.1](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) | [PDF R1, quatre pages](R1-lancement/rapport.pdf) · [Annexes](R1-lancement/README.md) | [v0.0.2 — documentation](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.0.2) |
-| [R2 — v0.1.0](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.0) | [PDF R2, onze pages](R2-premieres-fonctionnalites/rapport.pdf) · [Annexes](R2-premieres-fonctionnalites/README.md) | [v0.1.1 — lancement simplifié](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.1) |
+| [R2 — premières fonctionnalités](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.3) | [PDF R2, 29 pages](R2-premieres-fonctionnalites/rapport.pdf) · [Annexes](R2-premieres-fonctionnalites/README.md) | [v0.1.4 — lisibilité et diagrammes](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.4) |
 
-Le [catalogue](catalogue.json) associe chaque rendu à son commit, sa release et ses correctifs. Il existe seulement deux pages Releases : R1/v0.0.1 et R2/v0.1.0. Les tags v0.0.2 et v0.1.1 sont leurs correctifs ; ils ne possèdent pas de page Release séparée. Le repère v0.1.0 désigne désormais le commit intégré b4e8a56, après correction explicitement autorisée et sauvegarde de son ancienne valeur.
+Le [catalogue](catalogue.json) associe chaque rendu à son commit, sa release et ses correctifs. Il existe seulement deux pages Releases : R1/v0.0.1 et R2, dont la page publiée reste sous v0.1.3. Les correctifs sont rattachés à ces deux rendus ; v0.1.4 est le correctif documentaire courant de R2 et ne crée pas de nouvelle release. Le repère v0.1.0 désigne désormais le commit intégré b4e8a56, après correction explicitement autorisée et sauvegarde de son ancienne valeur.
 
 Un correctif ne crée pas un nouveau rendu universitaire. Ses notes et ses fichiers utiles sont regroupés dans la release principale, qui garde un seul PDF collectif. Les ZIP de sources conservent les archives documentaires du dépôt ; ce ne sont pas des rapports supplémentaires à remettre.
 

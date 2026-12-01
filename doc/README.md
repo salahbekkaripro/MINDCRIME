@@ -20,6 +20,16 @@ Le [guide de démonstration](equipe/DEMONSTRATION.md) propose un parcours de cin
 
 Les [captures et araignées R2](equipe/CAPTURES_R2.md) documentent la préparation locale du rapport illustré, avec les fichiers et leur provenance.
 
+Les sections D1, D2 et D4 proviennent des PDF transmis par les membres.
+Deux commentaires de brouillon sont retirés page 6 D2 sur demande de l'utilisateur,
+en conservant l'original. Le [guide d'assemblage R2](equipe/ASSEMBLAGE_R2.md)
+précise les pages retenues et les sources à utiliser pour une prochaine correction.
+
+La [révision de lisibilité](equipe/REVISION_R2.md) simplifie les parties communes,
+corrige les incohérences et conserve les contributions. Le PDF comprend 22 pages
+principales puis les [sept diagrammes de Melissa](equipe/DIAGRAMMES_R2.md) en annexe
+A1 à A7, soit 29 pages. Deux vues expliquent aussi l'architecture dans le corps du rapport.
+
 ## Travailler sur les sources
 
 Pour lancer l'application en conteneur, consulter les [instructions Docker](equipe/DOCKER.md).
