@@ -139,7 +139,23 @@ Le [bilan IA individuel renseigné par Yacine](doc/membres/D2-yacine-ferdjallah/
 
 ## Installation et exécution
 
-Le [README backend](backend/README.md) décrit les prérequis JDK/Node, la construction du frontend, la commande Maven Wrapper `verify` et le lancement du JAR commun D1/D2. Après démarrage depuis la racine, ouvrir `http://127.0.0.1:8080/` avec le compte local de démonstration `demo / mindcrime-demo`, puis choisir Génération ou Témoignages. Les enquêtes et les témoignages sont conservés sous `.data/`, ignoré par Git. Les deux fonctionnalités restent autonomes : leurs identifiants et leurs temps ne sont pas convertis implicitement. Les référentiels D2 et le compte sont provisoires ; ce parcours ne constitue pas encore un jeu complet ni l'intégration des cinq domaines. Aucun fichier Docker Compose n'est implémenté.
+Sous Linux/Bash, prévoir un JDK 21 ou plus récent, Node.js et npm. Maven est fourni par le Wrapper du projet.
+Depuis la racine :
+
+```bash
+./lancer.sh
+```
+
+Le script détecte un JDK 21+, prépare les dépendances si le lock a changé, construit
+le frontend et reconstruit le JAR avec `clean package` sans exécuter les tests, puis sert l’application sur
+http://127.0.0.1:8080/. Compte : `demo / mindcrime-demo`. Arrêt : Ctrl+C.
+Les données restent dans `.data/lancement-main`, séparées des bases précédentes.
+Utiliser `./lancer.sh --no-build` pour réutiliser le JAR ou `--port 8081` pour changer
+le port. `./lancer.sh --help` donne les options. Le script ne modifie pas le Java
+système et ne télécharge pas de JDK ; les téléchargements npm/Maven nécessitent
+un accès réseau au premier build. Script préparé avec Codex à la demande de l’utilisateur.
+
+Le [README backend](backend/README.md) décrit aussi les commandes manuelles et les limites du parcours commun. L’accueil relie génération, interrogatoires, témoignages, déplacements et déductions sur une même partie. Les anciens parcours autonomes restent accessibles depuis le menu dédié. Les données sont conservées sous `.data/`, ignoré par Git. Le compte reste un compte local de démonstration ; l’authentification multijoueur et Docker Compose ne sont pas implémentés.
 
 Pour régénérer uniquement le dossier PDF, utiliser Python 3 et ReportLab (déjà disponible dans l'environnement de rédaction) :
 
