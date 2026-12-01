@@ -71,6 +71,8 @@ Les futurs rendus seront ajoutés avec leur contenu réel. L'ancien répertoire
 
 ## Correspondance des releases et correctifs
 
-Le [catalogue des livraisons](../../catalogue.json) distingue les rendus principaux et leurs patchs. R1 correspond à v0.0.1, avec le correctif documentaire v0.0.1-docs.1 regroupé dans ce rendu. R2 est figé au commit b4e8a56 avec le repère rendu-r2 ; v0.1.1 est son correctif de lancement, pas un nouveau rendu.
+Le [catalogue](../../catalogue.json) distingue deux releases principales : R1/v0.0.1 et R2/v0.1.0. Chaque release possède un seul PDF collectif. Les correctifs v0.0.2 (documentation R1) et v0.1.1 (lancement R2) sont uniquement des tags ; leurs notes et fichiers sont regroupés dans la release du rendu.
 
-Le tag v0.1.0 existant ne contient que des documents et est conservé comme repère historique. Il n'est pas déplacé vers le code intégré. La version pédagogique R2 reste v0.1.0, distincte de ce tag ancien. Chaque release joint un seul PDF collectif ; les autres rapports restent dans leurs propres archives. La [fiche de classement](CLASSEMENT_RENDUS.md) décrit les garanties et la sauvegarde préalable.
+La normalisation du 1er décembre 2026 a été explicitement autorisée après sauvegarde. v0.0.2 reprend le commit de l'ancien nom v0.0.1-docs.1 ; v0.1.0 reprend le commit intégré b4e8a56, auparavant nommé rendu-r2. L'ancienne valeur documentaire a1b28ad du tag v0.1.0 reste restaurable depuis le bundle et les métadonnées sauvegardés. Aucun commit n'est supprimé et les URL de commit restent valides.
+
+La [fiche de classement](CLASSEMENT_RENDUS.md) détaille les repères, la sauvegarde et les possibilités de restauration. Le planning R1 plus haut reste un état historique ; cette normalisation ne prétend pas avoir été publiée aux échéances d'origine.

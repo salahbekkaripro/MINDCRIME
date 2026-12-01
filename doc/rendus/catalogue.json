@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "regle": "Un rendu principal, un PDF collectif de référence ; les patchs restent rattachés à ce rendu.",
   "rendus": [
     {
@@ -16,11 +16,11 @@
       "pages": 4,
       "patchs": [
         {
-          "tag": "v0.0.1-docs.1",
+          "tag": "v0.0.2",
           "titre": "Correction documentaire du R1",
           "type": "documentaire",
           "commit": "833d60ef7be1bf0f408c1aa38fd268b41cff10e9",
-          "url": "https://github.com/salahbekkaripro/MINDCRIME/tree/v0.0.1-docs.1"
+          "url": "https://github.com/salahbekkaripro/MINDCRIME/tree/v0.0.2"
         }
       ]
     },
@@ -28,11 +28,11 @@
       "id": "R2",
       "titre": "Première version intégrée",
       "version_cours": "v0.1.0",
-      "tag": "rendu-r2",
+      "tag": "v0.1.0",
       "commit": "b4e8a5629a2d171f427e4f4774be6699982c0122",
       "dossier": "R2-premieres-fonctionnalites",
       "pdf": "R2-premieres-fonctionnalites/rapport.pdf",
-      "release_url": "https://github.com/salahbekkaripro/MINDCRIME/releases/tag/rendu-r2",
+      "release_url": "https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.0",
       "resume": "Les cinq contributions, les décisions d’intégration, les vérifications disponibles et le bilan IA collectif.",
       "date_document": "Bilan actualisé le 30 novembre 2026",
       "pages": 11,
@@ -42,16 +42,34 @@
           "titre": "Lancement simplifié",
           "type": "lancement",
           "commit": "ac9eefee40e0023ac91e82a458a282c41bd4317c",
-          "url": "https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.1"
+          "url": "https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.1"
         }
       ]
     }
   ],
-  "reperes_historiques": [
-    {
-      "tag": "v0.1.0",
-      "commit": "a1b28ad70ed4f7b24b78bcf19fdd46382e43971e",
-      "role": "Ancienne préparation documentaire, sans code Java ; ce tag n’est pas le repère du R2 applicatif intégré."
-    }
-  ]
+  "normalisation": {
+    "date": "2026-12-01",
+    "autorisee_par_utilisateur": true,
+    "regle": "Deux pages Releases seulement ; les correctifs sont uniquement des tags.",
+    "anciens_reperes": [
+      {
+        "ancien_nom": "v0.0.1-docs.1",
+        "commit": "833d60ef7be1bf0f408c1aa38fd268b41cff10e9",
+        "nouveau_nom": "v0.0.2"
+      },
+      {
+        "ancien_nom": "rendu-r2",
+        "commit": "b4e8a5629a2d171f427e4f4774be6699982c0122",
+        "nouveau_nom": "v0.1.0"
+      },
+      {
+        "ancien_nom": "v0.1.0",
+        "ancien_commit": "a1b28ad70ed4f7b24b78bcf19fdd46382e43971e",
+        "nouveau_commit": "b4e8a5629a2d171f427e4f4774be6699982c0122",
+        "ancien_etat": "Conservé dans la sauvegarde avant normalisation ; aucun commit supprimé."
+      }
+    ],
+    "release_patch_retiree": "v0.1.1",
+    "fichiers_utiles_conserves_dans": "v0.1.0"
+  }
 }

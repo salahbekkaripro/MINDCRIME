@@ -142,8 +142,9 @@ ne prouve pas leur publication ; vérifier l'état distant avant d'annoncer une 
 
 ## Correspondance entre rendus et correctifs
 
-Le catalogue `doc/rendus/catalogue.json` regroupe les correctifs sous leur rendu :
-R1/v0.0.1 avec v0.0.1-docs.1 ; R2/rendu-r2 avec v0.1.1. Un seul PDF collectif
-est joint à chaque release. Le tag ancien v0.1.0 reste une préparation documentaire,
-sans être déplacé ; le repère applicatif R2 correspond au commit b4e8a56.
-La fiche `doc/equipe/CLASSEMENT_RENDUS.md` consigne la sauvegarde et le retour possible.
+Le catalogue `doc/rendus/catalogue.json` conserve deux releases principales : R1/v0.0.1
+et R2/v0.1.0. v0.0.2 et v0.1.1 sont uniquement des tags de correctifs, regroupés dans
+leur rendu. Une seule pièce PDF collective est jointe à chaque release.
+La normalisation des anciens noms et la correction de v0.1.0 vers le commit R2
+b4e8a56 ont été explicitement autorisées après sauvegarde. Les commits et leurs URL
+ne sont pas modifiés. Voir `doc/equipe/CLASSEMENT_RENDUS.md` pour la trace et le retour possible.

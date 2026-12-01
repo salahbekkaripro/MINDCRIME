@@ -4,10 +4,16 @@ Le [catalogue](../../catalogue.json) associe chaque rendu à son PDF collectif, 
 
 | Rendu | Repère principal | Correctif regroupé |
 | --- | --- | --- |
-| R1 | v0.0.1, commit 3f51020 | v0.0.1-docs.1, documentation |
-| R2 | rendu-r2, commit b4e8a56 | v0.1.1, lanceur et README |
+| R1 | v0.0.1, commit 3f51020 | v0.0.2, documentation |
+| R2 | v0.1.0, commit b4e8a56 | v0.1.1, lanceur et README |
 
-La version pédagogique visée par R2 reste v0.1.0. Le tag de ce nom pointe cependant sur une préparation documentaire sans code Java. Il reste conservé ; le repère supplémentaire `rendu-r2` désigne la livraison intégrée, sans modifier l'historique publié.
+Il existe seulement deux pages Releases, R1 et R2. Les correctifs sont uniquement des tags, sans page Release séparée. Leurs notes et fichiers utiles sont regroupés dans la release principale. La version pédagogique visée par R2 et son tag sont alignés sur v0.1.0.
+
+## Normalisation autorisée des références
+
+Le 1er décembre 2026, l'utilisateur a explicitement validé la correction de la numérotation après présentation du déplacement d'un tag publié : v0.0.2 reprend le commit 833d60e de l'ancien nom v0.0.1-docs.1 ; v0.1.0 reprend le commit b4e8a56 auparavant nommé rendu-r2. La précédente valeur a1b28ad de v0.1.0 était une préparation documentaire sans code Java et reste conservée dans la sauvegarde.
+
+Les anciens noms v0.0.1-docs.1 et rendu-r2 sont retirés après vérification des nouveaux repères. La page Release de v0.1.1 est retirée après conservation de ses fichiers utiles dans R2 ; son tag et son commit ac9eefe sont préservés. v0.0.1 et son commit 3f51020 ne changent pas. Aucun commit n'est supprimé et les URL de commit données pour le rendu restent valides. Ce changement de référence est une exception autorisée, pas une permission générale de déplacer des tags publiés.
 
 Chaque release joint uniquement le PDF de son rendu. Les sources, le JAR et les empreintes peuvent également être distribués. Les archives de sources contiennent les documents historiques du dépôt ; ce sont des sources, pas des PDF supplémentaires à remettre. Les fiches individuelles et les preuves restent des annexes.
 
@@ -17,8 +23,10 @@ Une modification de classement ne réécrit pas les rapports : le générateur c
 
 ## Sauvegarde avant intervention
 
-Le commit précédant ce classement est `ac9eefee40e0023ac91e82a458a282c41bd4317c`, conservé dans la branche `backup/avant-classement-rendus-20261201-091351`. Une sauvegarde hors du dépôt contient un bundle Git vérifié, les sources, les métadonnées GitHub, les pièces jointes originales et l'artefact du site publié. Le dossier local est indiqué dans `.tools/classement-rendus-sauvegarde.txt`, ignoré par Git.
+La sauvegarde immédiate avant cette normalisation correspond au commit `56d0a5aa7459e2c8e06c315f29fd51ee13c14fe3`, conservé dans `backup/avant-normalisation-20261201-095018`. Elle contient un bundle Git vérifié avec les anciens objets de tags, les sources, les trois releases et toutes leurs pièces jointes, les références brutes et l'artefact du site publié. Son chemin est indiqué dans `.tools/normalisation-tags-sauvegarde.txt`, ignoré par Git.
 
-Un retour au code précédent passe par une PR de revert, sans réécriture de main. Les notes et pièces jointes de v0.1.1 sont restaurables depuis cette sauvegarde ; un identifiant GitHub de pièce jointe recréée peut différer. Les anciens tags ne sont ni déplacés ni supprimés.
+La sauvegarde du classement précédent, au commit ac9eefee40e0023ac91e82a458a282c41bd4317c, reste également conservée dans `backup/avant-classement-rendus-20261201-091351` et hors du dépôt.
+
+Un retour au code précédent passe par une PR de revert, sans réécriture de main. Les anciennes références de tags et les trois releases sont restaurables depuis le bundle, les métadonnées et les fichiers sauvegardés ; des identifiants de pièces jointes recréées peuvent différer. La restauration des références doit être explicitement délimitée, sans toucher aux commits.
 
 Ce classement, les sauvegardes, les adaptations du générateur et du site sont préparés avec Codex à la demande de l'utilisateur. Ils ne constituent pas une nouvelle feature algorithmique ni une revue humaine. Les vérifications portent sur les documents, les liens, l'affichage et les pièces de release, sans relancer les tests d'intégration ou les contrôles qualité applicatifs locaux.
