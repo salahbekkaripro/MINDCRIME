@@ -6,7 +6,7 @@
   },
   "version": "v0.1.0",
   "feature": "Générer une enquête à solution unique",
-  "statut": "Estimations individuelles renseignées après implémentation et vérifications locales de F1 ; en attente de relecture humaine sur la PR.",
+  "statut": "Estimations individuelles renseignées après implémentation, vérifications locales et relecture humaine de F1 (@salahbekkaripro, PR #12).",
   "axes": [
     {
       "nom": "Code",

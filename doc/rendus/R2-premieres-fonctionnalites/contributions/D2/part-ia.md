@@ -6,9 +6,13 @@ Cette page reprend le [bilan individuel renseigné par Yacine](../../usage-ia/bi
 
 ## Parts IA déclarées, objectifs et plafonds
 
+![Usage IA D2 : objectifs, plafonds et estimations individuelles déclarées](part-ia.svg)
+
+Le graphique concerne uniquement D2 : prévisions à gauche, bilan déclaré à droite. Les dix compétences sont renseignées. [Version PNG](part-ia.png).
+
 Les pourcentages « part IA » sont des estimations personnelles saisies dans le JSON. Les objectifs et plafonds sont des repères prévisionnels. Aucun taux moyen collectif n’est calculé.
 
-| Compétence | Part IA déclarée | Objectif prévu | Plafond prévu |
+| Compétence | Parti IA | Objectif prévu | Plafond prévu |
 | --- | ---: | ---: | ---: |
 | Code | 65 % | 60 % | 70 % |
 | Tests | 45 % | 50 % | 60 % |
@@ -16,12 +20,18 @@ Les pourcentages « part IA » sont des estimations personnelles saisies dans le
 | Rédaction | 70 % | 60 % | 70 % |
 | Débogage | 65 % | 50 % | 70 % |
 | Validation | 5 % | 10 % | 20 % |
-| Algorithmique | Non renseignée | 20 % | 30 % |
+| Algorithmique | 35 % | 20 % | 30 % |
 | Spécification | 30 % | 20 % | 40 % |
-| Conception | Non renseignée | 20 % | 30 % |
+| Conception | 30 % | 20 % | 30 % |
 | Idéation | 10 % | 10 % | 30 % |
 
-**Algorithmique** et **Conception** restent non renseignées : une valeur absente ne signifie pas 0 %. Les taux JaCoCo de couverture Java ne sont pas des parts IA.
+Le bilan indique **35 % pour Algorithmique** et **30 % pour Conception**. Les taux JaCoCo de couverture Java ne sont pas des parts IA.
+
+Le graphique est généré directement depuis `part-ia.json`. Pour le régénérer depuis la racine du dépôt avec Python et Matplotlib :
+
+```powershell
+python doc/membres/D2-yacine-ferdjallah/outils/generer_araignee.py
+```
 
 ## Contributions et assistance décrites dans le bilan
 

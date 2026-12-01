@@ -2,48 +2,34 @@
 
 - Compte GitHub : [MohamedBoughmadi](https://github.com/MohamedBoughmadi)
 - Domaine : Génération procédurale et backtracking
-- Version en préparation : v0.1.0
-- Statut : implémentation complète des 4 couches réalisée et vérifiée en local sur la branche `mohamed_boughmadi` ; validée par @salahbekkaripro et fusionnée sur main via https://github.com/salahbekkaripro/MINDCRIME/pull/12.
+- Version livrée : v0.1.0 (R2)
+- Statut : implémentée sur les 4 couches, validée par `@salahbekkaripro` (PR #12 et #13) et intégrée sur `develop`.
 
 ## Feature portée
 
-**F1 — Générer une enquête à solution unique** (parcours autonome S1).
-Fiche détaillée : [v0.1.0-F1-enquete-solution-unique.md](features/v0.1.0-F1-enquete-solution-unique.md).
-
-## Conception et algorithme
-
-La conception complète (modèle Java pur, 6 invariants, structures de données, algorithme en deux phases — backtracking sous contraintes spatio-temporelles + sélection gloutonne d'indices —, exemple reproductible sur `seed = 42`, complexité, alternatives écartées et limites) est détaillée dans [la fiche F1](features/v0.1.0-F1-enquete-solution-unique.md).
+**F1 — Générer une enquête à solution unique** (parcours autonome S1 sur `/generation.html` et point d'entrée du parcours commun).
+Fiche complète (scénario autonome avec capture, variables, choix d'algorithme et références, complexité, routes REST, prévu vs réalisé, retour perso et araignée IA) : [v0.1.0-F1-enquete-solution-unique.md](features/v0.1.0-F1-enquete-solution-unique.md).
 
 ## Réalisation dans les quatre couches
 
-| Couche | Travail réalisé | Fichiers ou contrats |
+| Couche | Travail réalisé | Fichiers principaux |
 | --- | --- | --- |
-| BD | Migration Flyway créant les tables `partie`, `enquete`, `enquete_suspect`, `enquete_indice` avec clés étrangères et index ; entités JPA distinctes du modèle pur et adaptateur de persistance. | `backend/src/main/resources/db/migration/V1__d1_enquetes.sql`, `backend/src/main/resources/application.properties`, `backend/src/main/java/fr/miage/mindcrime/infrastructure/persistence/` (`PartieEntity`, `EnqueteEntity`, `EnqueteSuspectEntity`, `EnqueteIndiceEntity`, `SpringDataPartieRepository`, `SpringDataEnqueteRepository`, `EnqueteRepositoryAdapter`) |
-| Backend | Moteur Java 21 pur (zéro import Spring/JPA), port sortant et cas d'utilisation hexagonaux, configuration Spring Boot 3.5.0. | `backend/pom.xml`, `backend/src/main/java/fr/miage/mindcrime/moteur/modele/` (9 types), `backend/src/main/java/fr/miage/mindcrime/moteur/generation/` (`ParametresGeneration`, `ResultatGeneration`, `VerificateurUnicite`, `GenerateurEnqueteBacktracking`), `backend/src/main/java/fr/miage/mindcrime/application/` (`EnqueteRepositoryPort`, `GenererEnqueteUseCase`, `ConsulterEnqueteUseCase`, exceptions), `EnqueteConfiguration.java`, `MindcrimeApplication.java` |
-| API REST | Contrôleur `/api/v1` avec DTOs filtrant le coupable et la vérité terrain, validation Bean Validation et gestion des erreurs au format `application/problem+json` (`400`, `404`, `422`). | `POST /api/v1/parties`, `POST /api/v1/parties/{partieId}/enquetes`, `GET /api/v1/parties/{partieId}/enquetes/{enqueteId}` — `backend/src/main/java/fr/miage/mindcrime/api/rest/` (`EnqueteController`, `ApiExceptionHandler`) et `api/dto/` (`EnqueteVisibleDto`, `GenererEnqueteRequest`, etc.) |
-| Frontend | Écran React + TypeScript (Vite) permettant de créer une partie, saisir une graine et un nombre de suspects (3 à 6), générer une enquête, la recharger via `GET` et afficher crime, suspects et indices visibles sans logique métier côté client. | `frontend/package.json`, `frontend/tsconfig.json`, `frontend/vite.config.ts`, `frontend/index.html`, `frontend/src/` (`App.tsx`, `main.tsx`, `styles.css`, `api/enqueteApi.ts`, `types/enquete.ts`) |
+| BD | Tables `partie`, `enquete`, `enquete_suspect`, `enquete_indice` (migration `V1__d1_enquetes.sql`) + entités JPA séparées du moteur pur. | `backend/src/main/resources/db/migration/V1__d1_enquetes.sql`, `infrastructure/persistence/` (`EnqueteRepositoryAdapter`, entités JPA) |
+| Backend | Moteur Java 21 pur sans Spring/JPA (backtracking spatio-temporel, sélection gloutonne d'indices, vérificateur d'unicité indépendant) + ports et cas d'utilisation. | `moteur/modele/`, `moteur/generation/` (`GenerateurEnqueteBacktracking`, `VerificateurUnicite`), `application/enqueteur/` |
+| API REST | `POST /api/v1/parties`, `POST /api/v1/parties/{partieId}/enquetes`, `GET /api/v1/parties/{partieId}/enquetes/{enqueteId}` avec DTOs filtrant la vérité terrain et erreurs `application/problem+json` (`400`, `404`, `422`). | `api/rest/EnqueteController.java`, `ApiExceptionHandler.java`, `api/dto/EnqueteVisibleDto.java` |
+| Frontend | Écran React + TypeScript autonome (`/generation.html`) pour créer une partie, générer une enquête (`seed`, `nombreSuspects`), recharger via `GET` et afficher crime, suspects et indices visibles. | `frontend/generation.html`, `frontend/src/App.tsx`, `src/api/enqueteApi.ts`, `src/types/enquete.ts` |
 
-## Vérifications
+## Vérifications et intégration
 
-- **Tests unitaires, ArchUnit et intégration REST :**
-  - Commande : `mvn -f backend/pom.xml test` (Maven 3.9.9, OpenJDK 25 LTS compilé avec `--release 21`)
-  - Résultat constaté : `Tests run: 10, Failures: 0, Errors: 0, Skipped: 0` — `BUILD SUCCESS` (`GenerateurEnqueteBacktrackingTest` : 5, `ArchitectureMoteurTest` : 1, `EnqueteControllerIntegrationTest` : 4).
-- **Build TypeScript + Vite :**
-  - Commande : `npm --prefix frontend run build` (Node v25.8.2, npm 11.11.1)
-  - Résultat constaté : compilation `tsc -b` sans erreur, `28 modules transformed`, `built in 588ms`.
-- **Démonstration en live (parcours S1) :**
-  - Commandes : `mvn -f backend/pom.xml spring-boot:run` (`http://localhost:8080`) et `npm --prefix frontend run dev` (`http://localhost:5173`).
-  - Constats dans le navigateur et DevTools Network : création de partie (`POST /api/v1/parties` → `201`, `PARTIE-ea2902d9`), génération (`POST /api/v1/parties/PARTIE-ea2902d9/enquetes` → `201`, `ENQ-PARTIE-ea2902d9-42`, `seed = 42`, `5 suspects`), consultation (`GET` → `200`). Inspection du JSON retourné : crime en `Jardin (L4)` à `20h`, 5 suspects, 5 indices visibles, `statutUnicite = COUPABLE_UNIQUE`, aucune fuite de `coupable` ni `veriteTerrain`, déduction unique confirmée (`S1` — Alice Moreau).
+- **Tests backend :** `mvn -f backend/pom.xml test` → **10/10 réussis** (**5 tests unitaires JUnit 5** `GenerateurEnqueteBacktrackingTest`, 1 test ArchUnit `ArchitectureMoteurTest`, 4 tests d'intégration REST `EnqueteControllerIntegrationTest`), conservés intacts dans la suite globale de `develop`.
+- **Frontend et preuve visuelle :** `npm --prefix frontend run build` OK (`tsc -b`), et scénario autonome S1 capturé en live sur `seed = 42` / 5 suspects (`preuves/generation-s1.png` : `COUPABLE_UNIQUE`, zéro fuite du coupable).
+- **Intégration équipe :** cohabitation D1/D2 réglée sans toucher au code ni au SQL D1 (`INTEGRATION_D1_D2.md`), et moteur D1 réutilisé tel quel dans le parcours commun `/api/v1/enquetes-jeu` (`INTEGRATION_PARCOURS.md`).
 
-## Usage de l'IA et validation humaine
+## Usage de l'IA et prochaines étapes
 
-Le bilan détaillé de cette contribution se trouve dans [part-ia.json](../../usage-ia/bilans-individuels/D1.json) et dans la section Bilan de [la fiche F1](features/v0.1.0-F1-enquete-solution-unique.md).
-Revue humaine : validée par @salahbekkaripro sur la Pull Request https://github.com/salahbekkaripro/MINDCRIME/pull/12.
+- Bilan détaillé dans [part-ia.json](../../usage-ia/bilans-individuels/D1.json) et dans la section retour personnel (méthode d'estimation et biais) de [la fiche F1](features/v0.1.0-F1-enquete-solution-unique.md).
+- **Retenu pour la suite :** valider l'exécution sur un vrai serveur PostgreSQL, éviter les outils ajoutés par mimétisme du modèle (comme Flyway en v0.1.0), puis concevoir `D1-B` (v0.2.0) avec un vrai nouvel algorithme d'optimisation d'indices/difficulté.
 
-## Références de livraison
+## Références
 
-- Issue : #11 (`[D1][v0.1.0] F1 — Enquête à solution unique`)
-- Branche : `mohamed_boughmadi`
-- Pull request : https://github.com/salahbekkaripro/MINDCRIME/pull/12
-- Commits principaux : `be4f7e0` (conception), `dcc52db` (moteur pur + JUnit/ArchUnit), `e907b19` (persistance Flyway/JPA + API REST v1), complétés par le frontend React et la documentation bilan.
-- Limites et prochaine étape : faire relire la conception et la PR par un coéquipier, coordonner la numérotation de la migration Flyway (`V1__d1_enquetes.sql`) avec le socle commun sur `main`, puis préparer `D1-B` (v0.2.0 : difficulté et budget d'indices paramétrables).
+- Issue : #11 · PR validées : [#12](https://github.com/salahbekkaripro/MINDCRIME/pull/12), [#13](https://github.com/salahbekkaripro/MINDCRIME/pull/13) · Relecteur : `@salahbekkaripro`

@@ -30,3 +30,18 @@ La sauvegarde du classement précédent, au commit ac9eefee40e0023ac91e82a458a28
 Un retour au code précédent passe par une PR de revert, sans réécriture de main. Les anciennes références de tags et les trois releases sont restaurables depuis le bundle, les métadonnées et les fichiers sauvegardés ; des identifiants de pièces jointes recréées peuvent différer. La restauration des références doit être explicitement délimitée, sans toucher aux commits.
 
 Ce classement, les sauvegardes, les adaptations du générateur et du site sont préparés avec Codex à la demande de l'utilisateur. Ils ne constituent pas une nouvelle feature algorithmique ni une revue humaine. Les vérifications portent sur les documents, les liens, l'affichage et les pièces de release, sans relancer les tests d'intégration ou les contrôles qualité applicatifs locaux.
+
+## Actualisation collective du 1er décembre — v0.1.3
+
+Les PR 26, 28, 29 et 27 actualisent respectivement D1, D2, D4 et D3. Le dossier
+D5 et le commit f0eec35 de v0.1.2 sont conservés. Le rapport R2 reprend deux pages
+par membre, les variables, l'autonomie et les retours personnels ; les tableaux
+et l'araignée collective utilisent les cinq bilans sources sans modifier leurs taux.
+
+La page de release R2 existante suit v0.1.3. Son repère applicatif initial reste
+v0.1.0 / b4e8a56 ; les anciens tags ne sont pas déplacés. Un seul PDF collectif
+actualisé et une archive de sources courantes sont proposés, avec le JAR dont
+les sources applicatives restent identiques. Les pièces remplacées sont conservées
+localement avant publication. Aucun nouveau rendu universitaire ni nouvelle page
+Release n'est créé pour ce correctif. Le site Pages sera actualisé lors d'une
+publication de main ; cette intégration concerne develop.

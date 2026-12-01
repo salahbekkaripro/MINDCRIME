@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "pages": 22,
+  "remplacements": [
+    {
+      "membre": "D1",
+      "fichier": "membres/D1-mohamed-boughmadi/rapport-r2-transmis.pdf",
+      "sha256": "a198c5d580974a2d6209dd48653fbfa16a49e13133022b8629bfdac1eb2111ea",
+      "pages_destination": [
+        2,
+        3,
+        4
+      ],
+      "source_originale": {
+        "nom": "rapport-collectif-r2-D1-corrige.pdf",
+        "sha256": "fbc99082baf85078a09a31821577e40fc3af515d4b0da9569c9ace70dff8baac",
+        "pages": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "membre": "D2",
+      "fichier": "membres/D2-yacine-ferdjallah/rapport-r2-edite.pdf",
+      "sha256": "fce2029d812b9cd6ac9303ca0d9eb9bfd3e5c759239de0fc612c6bd03636b5f1",
+      "pages_destination": [
+        5,
+        6,
+        7
+      ],
+      "source_originale": {
+        "nom": "MINDCRIME(partie D2 modifiée).pdf",
+        "sha256": "73e14847717301ce5204af2bdb0a27e554e691a592b3845556eaefa62ff760b1",
+        "pages": [
+          5,
+          6,
+          7
+        ]
+      },
+      "edition": {
+        "autorisation": "Utilisateur : retrait des formulations de brouillon, y compris dans les parties précédemment protégées.",
+        "page": 6,
+        "modification": "Retrait de la demande de date et observations de relecture et du commentaire sur la synthèse. La relecture déclarée et les chiffres restent conservés.",
+        "extrait_original": "membres/D2-yacine-ferdjallah/rapport-r2-transmis.pdf",
+        "sha256_original": "460822108136a95a8de47ce081cc952638ae75b7e42152a58e217443675f63af"
+      }
+    },
+    {
+      "membre": "D4",
+      "fichier": "membres/D4-mohamet-thiam/rapport-r2-transmis.pdf",
+      "sha256": "f153d5a06d4d84eb9e81891ed394cc9c0af8ff8338c3fbf0f3b65a6c7fe966d5",
+      "pages_destination": [
+        11,
+        12,
+        13
+      ],
+      "source_originale": {
+        "nom": "rapport-R2-avec-D4-corrige.pdf",
+        "sha256": "df9b9663c77dc97d8af6360535a935c15d20a47756a87f9a303535ce3cc2fe96",
+        "pages": [
+          11,
+          12,
+          13
+        ]
+      }
+    }
+  ],
+  "annexe": {
+    "fichier": "equipe/preuves/r2/diagrammes-annexe.pdf",
+    "sha256": "89a9b990ace4d940ff4be960e5509fc505c278b81b56afd783e19166256f578b",
+    "pages": 7,
+    "titre": "Diagrammes de classes fournis par Melissa (PR 30)"
+  }
+}

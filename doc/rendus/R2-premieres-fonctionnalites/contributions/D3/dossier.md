@@ -2,8 +2,8 @@
 
 - Compte GitHub : [mbenzidane17](https://github.com/mbenzidane17)
 - Domaine : Chronologies — graphes temporels et Dijkstra
-- Version en préparation : v0.1.0
-- Statut : feature D3-A implémentée dans les quatre couches et vérifiée en local sur la branche `melissa-D3`. Relecture par un coéquipier et PR vers `develop` : à faire.
+- Version : v0.1.0 (rendu R2)
+- Statut : feature D3-A livrée dans les quatre couches. La PR [#17](https://github.com/salahbekkaripro/MINDCRIME/pull/17) a été fusionnée dans `develop`, puis intégrée dans `main` avec les contributions D1 à D5.
 
 ## Feature portée
 
@@ -30,28 +30,28 @@ Le déplacement est **compatible** si le trajet prouvé tient dans le temps disp
 
 ## Vérifications
 
-Constatées le 29/11/2026 (JDK 21.0.13, Maven 3.10.2, Node 22.20.0) :
+- **29/11/2026, branche `melissa-D3` seule** : `mvn -f backend/pom.xml verify` → 39 tests, 0 échec (dont 29 tests D3) ; build du frontend sans erreur ; les trois statuts sont obtenus via l'API sur le serveur réel, et une saisie invalide renvoie `400`. Les trois statuts et l'historique ont ensuite été contrôlés dans le navigateur.
+- **01/12/2026, `main` intégré** : `./backend/mvnw -f backend/pom.xml verify` → 146 tests, 0 échec, dont les 29 tests D3.
+- Non vérifié : l'exécution sur un PostgreSQL réel (les tests utilisent H2 en mode PostgreSQL).
 
-- `mvn -f backend/pom.xml verify` → 39 tests, 0 échec, `BUILD SUCCESS` (dont 29 tests D3 ; les tests D1 restent au vert).
-- `npm ci && npm run build` (dans `frontend/`) → build sans erreur des pages D1 et D3.
-- Serveur réel lancé : les trois statuts sont obtenus et enregistrés via l'API, et une saisie invalide renvoie `400`.
-- Reste à vérifier : le rendu dans le navigateur (`http://localhost:5173/chronologies.html`) et l'exécution sur PostgreSQL réel.
-
-Pour lancer la démonstration :
+Pour lancer la démonstration (JDK 21 requis) :
 
 ```bash
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home   # chemin Homebrew de ce poste
-mvn -f backend/pom.xml spring-boot:run          # API sur http://localhost:8080
-npm --prefix frontend run dev                   # puis ouvrir http://localhost:5173/chronologies.html
+./backend/mvnw -f backend/pom.xml spring-boot:run   # API sur http://localhost:8080
+npm --prefix frontend run dev                       # puis ouvrir http://localhost:5173/chronologies.html
 ```
 
 ## Usage de l'IA et validation humaine
 
-J'ai réalisé la majeure partie du code et de la documentation de cette fonctionnalité de manière autonome, avec une assistance ponctuelle de Claude Code (Claude Opus 5.5) pour simplifier certaines tâches et faciliter la résolution de certaines erreurs. J'ai effectué les vérifications à l'aide des commandes ci-dessus. Le détail de mon utilisation de l'IA figure dans la section « Usage de l'IA » de [la fiche](features/v0.1.0-F1-deplacement-declare.md). J'ai renseigné l'estimation de la contribution de l'IA par compétence dans [part-ia.json](../../usage-ia/bilans-individuels/D3.json), en fonction du travail réellement effectué. La revue humaine par un coéquipier reste à renseigner lorsqu'elle aura eu lieu.
+J'ai réalisé la majeure partie du code et de la documentation de cette fonctionnalité de manière autonome, avec une assistance ponctuelle de Claude Code (Claude Opus 5.5) pour simplifier certaines tâches et faciliter la résolution de certaines erreurs. J'ai effectué les vérifications à l'aide des commandes ci-dessus. Le détail de mon utilisation de l'IA figure dans la section « Usage de l'IA » de [la fiche](features/v0.1.0-F1-deplacement-declare.md). J'ai renseigné l'estimation de la contribution de l'IA par compétence dans [part-ia.json](../../usage-ia/bilans-individuels/D3.json), en fonction du travail réellement effectué.
+
+Relecture : la PR #17 a été approuvée et fusionnée le 30/11/2026 par `salahbekkaripro`. Les retours d'un coéquipier, reçus le 01/12/2026, sont pris en compte dans la fiche (voir sa section 10).
+
 ## Références de livraison
 
-- Issue : à créer
+- Issue : aucune
 - Branche : `melissa-D3`
-- Pull request : à créer vers `develop`
-- Commit retenu : à déterminer
-- Limites et prochaine étape : relecture par un coéquipier, puis D3-B (v0.2.0 : suite de déplacements avec fenêtres horaires).
+- Pull request : [#17](https://github.com/salahbekkaripro/MINDCRIME/pull/17), fusionnée dans `develop` (merge `37a9ae3`)
+- Commit de la feature : [`6044a5a`](https://github.com/salahbekkaripro/MINDCRIME/commit/6044a5a)
+- Prochaine étape : D3-B (v0.2.0), une suite de déplacements avec fenêtres horaires.

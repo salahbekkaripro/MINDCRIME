@@ -17,6 +17,15 @@ Ouvrir http://127.0.0.1:8000/. Le répertoire `site/dist/` est généré et igno
 
 Les dépendances Python sont isolées dans `.tools/`. Les polices DejaVu doivent être disponibles pour reproduire la pagination du rapport ; le workflow les installe explicitement.
 
+Les sections D1, D2 et D4 du R2 sont assemblées à partir des pages PDF transmises par
+leurs auteurs, avec pypdf. La lecture HTML affiche leurs aperçus et propose les
+PDF sources. Le [guide d'assemblage](../doc/equipe/ASSEMBLAGE_R2.md) précise comment
+actualiser ces sections sans les reformuler.
+Le rapport R2 conserve 22 pages principales, suivies de sept pages de diagrammes
+en annexe A1 à A7. Les vues d'architecture et les courbes IA D1/D3/D5 et collective
+sont aussi reprises dans les lecteurs HTML. Les originaux D1/D2/D4 sont préservés ;
+le collectif utilise une copie D2 éditée pour retirer deux commentaires de brouillon page 6.
+
 ## Modifier le contenu
 
 - Présentation et structure : `site/index.html`.
@@ -30,7 +39,7 @@ Les dépendances Python sont isolées dans `.tools/`. Les polices DejaVu doivent
 
 Le workflow `.github/workflows/pages.yml` construit un aperçu lors des PR concernées. Après intégration sur `main`, il prépare les documents et publie sur GitHub Pages. Il peut aussi être déclenché manuellement depuis `main`.
 
-Le dépôt doit d'abord avoir GitHub Pages activé avec **GitHub Actions** comme source. L'adresse attendue est `https://salahbekkaripro.github.io/MINDCRIME/` ; ce fichier ne prouve pas son activation ni un déploiement réussi. Les jobs de publication déclarent uniquement les permissions Pages/OIDC nécessaires, sans secret supplémentaire ; le workflow applicatif reste séparé.
+GitHub Pages est activé avec **GitHub Actions** comme source. Le site est accessible à https://salahbekkaripro.github.io/MINDCRIME/. État vérifié le 1er décembre 2026 : le [déploiement du commit f95b051](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46622246033) a réussi et la page publique affiche cette source. Les changements locaux ne sont pas publiés par la seule construction du site. Les jobs déclarent les permissions Pages/OIDC nécessaires ; le workflow applicatif reste séparé.
 
 L'activation distante, le commit, le push et la fusion suivent les autorisations de l'utilisateur et les règles Git du dépôt. Aucun contournement de protection n'est nécessaire à la construction locale.
 

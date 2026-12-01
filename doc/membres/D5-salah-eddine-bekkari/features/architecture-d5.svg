@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="511.27559055118115" height="133" preserveAspectRatio="xMinYMin meet" viewBox="0 0 511 133" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="511.27559055118115" height="133"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-133)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="89" width="151" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="34.88637695312501" y="112" style="font-family: Body-Bold; font-size: 8.2px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,224) scale(1,-1)">ServiceDeduction</text>
+			<path d="M 5,107 L 146,107 Z" style="stroke: rgb(74%,84%,85%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="42.868188476562494" y="95" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,190) scale(1,-1)">analyser(contexte)</text>
+			<rect x="180" y="89" width="151" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="215.35283203125" y="112" style="font-family: Body-Bold; font-size: 8.2px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,224) scale(1,-1)">MoteurDeduction</text>
+			<path d="M 185,107 L 326,107 Z" style="stroke: rgb(74%,84%,85%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="224.5392822265625" y="95" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,190) scale(1,-1)">analyser(requete)</text>
+			<rect x="360" y="89" width="151" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="385.75146484375" y="112" style="font-family: Body-Bold; font-size: 8.2px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,224) scale(1,-1)">EvaluateurHypothese</text>
+			<path d="M 365,107 L 506,107 Z" style="stroke: rgb(74%,84%,85%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="393.6552734375" y="95" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,190) scale(1,-1)">« interface » evaluer(...)</text>
+			<rect x="0" y="7" width="151" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="27.815478515625003" y="30" style="font-family: Body-Bold; font-size: 8.2px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,60) scale(1,-1)">HistoriqueDeduction</text>
+			<path d="M 5,25 L 146,25 Z" style="stroke: rgb(74%,84%,85%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="27.511645507812496" y="13" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,26) scale(1,-1)">« interface » enregistrer(...)</text>
+			<rect x="180" y="7" width="151" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="212.6181640625" y="30" style="font-family: Body-Bold; font-size: 8.2px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,60) scale(1,-1)">RequeteDeduction</text>
+			<path d="M 185,25 L 326,25 Z" style="stroke: rgb(74%,84%,85%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="211.0559814453125" y="13" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,26) scale(1,-1)">variables, indices, budget</text>
+			<rect x="360" y="7" width="151" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="392.54208984375" y="30" style="font-family: Body-Bold; font-size: 8.2px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,60) scale(1,-1)">ResultatDeduction</text>
+			<path d="M 365,25 L 506,25 Z" style="stroke: rgb(74%,84%,85%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="383.4248779296875" y="13" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,26) scale(1,-1)">scénarios, motifs, complétude</text>
+			<path d="M 151,108 L 180,108 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="180 108, 175.4978 110.1748, 175.4978 105.8252" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="153.0775146484375" y="116" style="font-family: Body; font-size: 6.5px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,232) scale(1,-1)">appelle</text>
+			<path d="M 331,108 L 360,108 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="360 108, 355.4978 110.1748, 355.4978 105.8252" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="334.123291015625" y="116" style="font-family: Body; font-size: 6.5px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,232) scale(1,-1)">évalue</text>
+			<path d="M 75,89 L 75,44 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="75 44, 77.17483 48.50224, 72.82517 48.50224" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="48.7587890625" y="64" style="font-family: Body; font-size: 6.5px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,128) scale(1,-1)">enregistre / relit</text>
+			<path d="M 255,89 L 255,44 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="255 44, 257.1748 48.50224, 252.8252 48.50224" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="227.7117919921875" y="64" style="font-family: Body; font-size: 6.5px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,128) scale(1,-1)">reçoit</text>
+			<path d="M 290,89 L 405,44 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="405 44, 401.5998 47.6659, 400.0148 43.61532" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<text x="356.3123779296875" y="68" style="font-family: Body; font-size: 6.5px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,136) scale(1,-1)">produit</text>
+		</g>
+	</g>
+</svg>
