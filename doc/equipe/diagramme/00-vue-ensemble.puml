@@ -1,0 +1,68 @@
+@startuml 00-vue-ensemble
+!pragma layout smetana
+title MINDCRIME — Vue d'ensemble : 5 domaines, 4 couches, 1 partie commune
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontSize 14
+top to bottom direction
+
+rectangle "API REST\n(contrôleurs + DTO)" as API #F5F5F5 {
+  rectangle "EnqueteController\n/parties/{id}/enquetes" as A1 #DDEBF7
+  rectangle "TemoignagesControleur\n/parties/{id}/temoignages" as A2 #E2F0D9
+  rectangle "DeplacementsController\n/parties/{id}/deplacements" as A3 #FFF2CC
+  rectangle "InterrogatoireController\n/parties/{id}/interrogatoires" as A4 #FCE4D6
+  rectangle "DeductionController\n/parties/{id}/deduction" as A5 #EADCF8
+  rectangle "EnqueteJeuController\n/enquetes-jeu (jeu complet)" as A6 #EEEEEE
+}
+
+rectangle "Application\n(cas d'utilisation + ports)" as APP #F5F5F5 {
+  rectangle "GenererEnqueteUseCase" as U1 #DDEBF7
+  rectangle "SoumettreTemoignage\nAnalyserTemoignages" as U2 #E2F0D9
+  rectangle "VerifierDeplacementUseCase" as U3 #FFF2CC
+  rectangle "InterrogerSuspectUseCase" as U4 #FCE4D6
+  rectangle "ServiceDeduction" as U5 #EADCF8
+  rectangle "ServicePartieLiee\n(assemble D1 à D5)" as U6 #EEEEEE
+}
+
+rectangle "Moteur Java pur\n(algorithmes, sans Spring ni JPA)" as MOT #F5F5F5 {
+  rectangle "D1 Génération\nbacktracking + glouton\nGenerateurEnqueteBacktracking" as M1 #DDEBF7
+  rectangle "D2 Contraintes\npropagation de contraintes\nAnalyseurContraintesUnaires" as M2 #E2F0D9
+  rectangle "D3 Chronologies\ndouble Dijkstra\nVerificateurDeplacement" as M3 #FFF2CC
+  rectangle "D4 Interrogatoires\nrecherche de réponse cohérente\nSelecteurReponse" as M4 #FCE4D6
+  rectangle "D5 Déduction\nrecherche d'hypothèses\nMoteurDeduction" as M5 #EADCF8
+  rectangle "modele commun\nEnquete, Suspect, Lieu, Indice..." as M0 #EEEEEE
+}
+
+rectangle "Infrastructure\n(persistance + configuration Spring)" as INF #F5F5F5 {
+  database "PostgreSQL / H2\n(tables partie, enquete,\nd2_*, reseau_*, interrogatoire_*,\nd5_analyse, migrations Flyway)" as BD
+}
+
+A1 --> U1
+A2 --> U2
+A3 --> U3
+A4 --> U4
+A5 --> U5
+A6 --> U6
+
+U1 --> M1
+U2 --> M2
+U3 --> M3
+U4 --> M4
+U5 --> M5
+
+U6 ..> U1 : D1
+U6 ..> M2 : D2
+U6 ..> U3 : D3
+U6 ..> M4 : D4
+U6 ..> U5 : D5
+
+M1 --> M0
+M3 --> M0
+
+APP --> INF : ports implémentés\npar des adaptateurs
+
+legend bottom
+  Bleu = D1 Mohamed · Vert = D2 Yacine · Jaune = D3 Melissa · Orange = D4 Mohamet · Violet = D5 Salah-Eddine · Gris = commun
+  Chaque domaine fonctionne seul (flèches pleines). La partie commune les relie (flèches pointillées).
+endlegend
+@enduml
