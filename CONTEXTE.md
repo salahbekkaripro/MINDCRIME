@@ -139,3 +139,11 @@ Les sources de `site/` préparent un site GitHub Pages : présentation, cinq con
 rendus PDF et HTML et araignée collective. Voir [site/README.md](site/README.md) et
 [la fiche de préparation](doc/equipe/SITE_WEB.md). La présence du site et du workflow
 ne prouve pas leur publication ; vérifier l'état distant avant d'annoncer une URL active.
+
+## Correspondance entre rendus et correctifs
+
+Le catalogue `doc/rendus/catalogue.json` regroupe les correctifs sous leur rendu :
+R1/v0.0.1 avec v0.0.1-docs.1 ; R2/rendu-r2 avec v0.1.1. Un seul PDF collectif
+est joint à chaque release. Le tag ancien v0.1.0 reste une préparation documentaire,
+sans être déplacé ; le repère applicatif R2 correspond au commit b4e8a56.
+La fiche `doc/equipe/CLASSEMENT_RENDUS.md` consigne la sauvegarde et le retour possible.

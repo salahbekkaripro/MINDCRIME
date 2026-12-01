@@ -21,6 +21,7 @@ Les dépendances Python sont isolées dans `.tools/`. Les polices DejaVu doivent
 
 - Présentation et structure : `site/index.html`.
 - Résumés des contributions : `site/content.json` ; identités lues dans `doc/membres/index.json`.
+- Rendus principaux et correctifs : `doc/rendus/catalogue.json` ; deux cartes principales, un lien PDF par rendu et les patchs listés dans leur carte.
 - Apparence et menu accessible : `site/site.css`, `site/site.js`.
 - Rapports et bilans IA : sources de `doc/equipe/` et `doc/membres/`, assemblées par les outils documentaires.
 - Construction : `site/build.py`. Les liens relatifs fonctionnent aussi sous le préfixe `/MINDCRIME/` de GitHub Pages.

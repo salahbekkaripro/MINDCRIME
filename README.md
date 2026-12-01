@@ -2,7 +2,8 @@
 
 Consulter les [rendus R1 et R2](doc/rendus/README.md) et le [sommaire documentaire](doc/README.md).
 
-[![Tag commun v0.1.0](https://img.shields.io/badge/tag_commun-v0.1.0-blue)](https://github.com/salahbekkaripro/MINDCRIME/tree/v0.1.0)
+[![Rendu R2](https://img.shields.io/badge/rendu-R2-blue)](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/rendu-r2)
+[![Patch R2](https://img.shields.io/badge/patch_R2-v0.1.1-green)](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.1)
 ![Licence à définir](https://img.shields.io/badge/licence-à_définir-lightgrey)
 [![CI branche D2](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml/badge.svg?branch=yacine_ferdjallah)](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/ci.yml?query=branch%3Ayacine_ferdjallah)
 [![Couverture D2 — mesure locale](doc/membres/D2-yacine-ferdjallah/preuves/r2/couverture-d2.svg)](doc/membres/D2-yacine-ferdjallah/preuves/r2/r2-d2.md)
@@ -138,6 +139,8 @@ Démonstration D2 : compte `demo / mindcrime-demo`, Alicia Morel présente en cu
 Le [bilan IA individuel renseigné par Yacine](doc/membres/D2-yacine-ferdjallah/part-ia.md) reprend les valeurs et justifications de son JSON D2. Ces estimations personnelles sont distinctes des mesures de couverture et des règles collectives du projet.
 
 ## Installation et exécution
+
+Les livraisons sont regroupées par rendu : [R1 — lancement](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.0.1) et [R2 — version intégrée](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/rendu-r2). Chaque release ne joint qu'un seul PDF collectif, celui de son rendu. `v0.0.1-docs.1` est un correctif R1 ; `v0.1.1` est le correctif de lancement du R2. L'ancien tag `v0.1.0`, uniquement documentaire, est conservé sans déplacement.
 
 Sous Linux/Bash, prévoir un JDK 21 ou plus récent, Node.js et npm. Maven est fourni par le Wrapper du projet.
 Depuis la racine :

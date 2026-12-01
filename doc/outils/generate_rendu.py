@@ -65,6 +65,10 @@ def generate(rendu, destination, update=False):
     folder, version, report_name, pages = CONFIG[rendu]
     check_destination(destination, update)
     dirty = worktree_is_dirty()
+    catalogue = json.loads((ROOT / 'rendus/catalogue.json').read_text())
+    livraison = next(item for item in catalogue['rendus'] if item['id'] == rendu)
+    render_sources = {name: digest(ROOT / 'outils' / name)
+                      for name in ('generate_pdf.py', 'ia_radars.py')}
     source = ROOT / 'equipe' / report_name
     if not source.is_file():
         raise FileNotFoundError(source)
@@ -115,17 +119,34 @@ def generate(rendu, destination, update=False):
                 '![Répartition collective IA et équipe](usage-ia/araignee-collective.svg)',
             )
             report.write_text(text)
-            subprocess.run([
-                sys.executable, '-B', str(ROOT / 'outils/generate_pdf.py'),
-                '--source', str(report), '--output', str(temporary / 'rapport.pdf'),
-                '--expected-pages', str(pages), '--label', 'RAPPORT COLLECTIF R2 / 30 NOVEMBRE 2026',
-                '--title', 'MINDCRIME — Rapport collectif R2',
-            ], check=True)
+            inputs = [Path('rapport.md'), *[path.relative_to(temporary) for path in
+                      sorted((temporary / 'usage-ia/bilans-individuels').glob('*.json'))]]
+            previous = json.loads((destination / 'manifest.json').read_text()) if destination.exists() else {}
+            unchanged = (destination.is_dir() and
+                         all((destination / path).is_file() and
+                             digest(temporary / path) == digest(destination / path) for path in inputs) and
+                         previous.get('rendu_pdf_outils', render_sources) == render_sources)
+            if unchanged:
+                shutil.copy2(destination / 'rapport.pdf', temporary / 'rapport.pdf')
+                shutil.copy2(destination / 'usage-ia/araignee-collective.svg',
+                             temporary / 'usage-ia/araignee-collective.svg')
+                print('PDF R2 de référence conservé : contenu et données inchangés.')
+            else:
+                subprocess.run([
+                    sys.executable, '-B', str(ROOT / 'outils/generate_pdf.py'),
+                    '--source', str(report), '--output', str(temporary / 'rapport.pdf'),
+                    '--expected-pages', str(pages), '--label', 'RAPPORT COLLECTIF R2 / 30 NOVEMBRE 2026',
+                    '--title', 'MINDCRIME — Rapport collectif R2',
+                ], check=True)
         readme = [f'# {rendu} — {"Lancement" if rendu == "R1" else "Premières fonctionnalités"}', '',
                   '[Rapport PDF](rapport.pdf) · [Rapport Markdown](rapport.md)', '',
-                  f'Version de référence : `{version}`. Commit de base applicatif : `{commit}`.', '',
-                  'Dossier documentaire préparé localement. Aucun dépôt de devoir, tag, release GitHub ou déploiement ne résulte de sa génération.', '',
-                  '## Contenu', '']
+                  f'Version pédagogique visée : `{version}`. Repère de livraison : `{livraison["tag"]}`.', '',
+                  f'[Release principale]({livraison["release_url"]}) · [Commit du rendu](https://github.com/salahbekkaripro/MINDCRIME/commit/{livraison["commit"]})', '',
+                  f'Commit de base de cet assemblage documentaire : `{commit}`.', '',
+                  'Dossier documentaire préparé localement. Aucun dépôt de devoir, tag, release GitHub ou déploiement ne résulte de sa génération.', '']
+        readme += ['Un seul PDF collectif est le document de référence de ce rendu.', '', '## Correctifs rattachés', '']
+        readme += [f'- [{patch["tag"]} — {patch["titre"]}]({patch["url"]})' for patch in livraison['patchs']]
+        readme += ['', 'Ces correctifs ne constituent pas de nouveaux rendus universitaires.', '', '## Contenu', '']
         if rendu == 'R1':
             readme += ['Copie du PDF R1 historique de quatre pages, conservée octet pour octet. Les liens de la copie Markdown sont adaptés au rangement.', '',
                        '[Bilan IA historique](usage-ia/part-ia.json) · [Araignée R1](usage-ia/part-ia.svg)', '',
@@ -147,8 +168,12 @@ def generate(rendu, destination, update=False):
                    'Ne pas modifier cette copie à la main. Une actualisation refuse d’écraser des fichiers générés qui auraient été modifiés ou complétés manuellement.', '',
                    'La génération et le rangement sont réalisés avec Codex sur demande de l’utilisateur. Le manifeste conserve les empreintes des sources et des copies ; il ne constitue pas une revue humaine.']
         (temporary / 'README.md').write_text('\n'.join(readme) + '\n')
+        source_hashes['rendus/catalogue.json'] = digest(ROOT / 'rendus/catalogue.json')
         manifest = {
             'generateur': OWNER, 'rendu': rendu, 'version': version, 'commit_base': commit,
+            'repere_livraison': livraison['tag'], 'commit_rendu': livraison['commit'],
+            'patchs': [item['tag'] for item in livraison['patchs']],
+            'rendu_pdf_outils': render_sources if rendu == 'R2' else {},
             'modifications_locales': dirty, 'genere_le': datetime.now(timezone.utc).isoformat(),
             'sources_sha256': source_hashes,
             'fichiers': {str(path.relative_to(temporary)): digest(path)
