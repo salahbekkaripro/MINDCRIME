@@ -11,6 +11,7 @@
 	<g id="group" transform="scale(1,-1) translate(0,-300)" style="clip-path: url(#clip)">
 		<g transform="">
 			<rect x="1" y="33" width="509.27559055118115" height="252" rx="12" ry="12" style="stroke: rgb(86%,89%,93%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="147.15729527559057" y="289" style="font-family: Helvetica-Bold; font-size: 9.5px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,578) scale(1,-1)">Équipe MINDCRIME — moyenne des cinq bilans</text>
 			<polygon points="255.6378 176.5, 268.2752 172.3939, 276.0855 161.6439, 276.0855 148.3561, 268.2752 137.6061, 255.6378 133.5, 243.0004 137.6061, 235.1901 148.3561, 235.1901 161.6439, 243.0004 172.3939" style="stroke: rgb(82%,87%,91%); stroke-linecap: butt; stroke-width: 0.65; fill: none; fill-rule: evenodd;"/>
 			<text x="259.6377952755906" y="178.5" style="font-family: Helvetica; font-size: 6.3px;fill: rgb(37%,44%,52%); stroke:none;" transform="translate(0,357) scale(1,-1)">25 %</text>
 			<polygon points="255.6378 198, 280.9126 189.7877, 296.5332 168.2877, 296.5332 141.7123, 280.9126 120.2123, 255.6378 112, 230.363 120.2123, 214.7424 141.7123, 214.7424 168.2877, 230.363 189.7877" style="stroke: rgb(82%,87%,91%); stroke-linecap: butt; stroke-width: 0.65; fill: none; fill-rule: evenodd;"/>

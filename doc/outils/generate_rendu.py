@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OWNER = 'mindcrime-rendus-v1'
 CONFIG = {
     'R1': ('R1-lancement', 'v0.0.1', 'dossier.md', 4),
-    'R2': ('R2-premieres-fonctionnalites', 'v0.1.0', 'rapport-collectif-r2.md', 16),
+    'R2': ('R2-premieres-fonctionnalites', 'v0.1.0', 'rapport-collectif-r2.md', 22),
 }
 
 
@@ -98,6 +98,10 @@ def generate(rendu, destination, update=False):
             if path.name not in ('dossier.md', report_name):
                 mapping[path.resolve()] = Path('references') / path.name
 
+    capture_manifest = ROOT / 'equipe/CAPTURES_R2.json'
+    if rendu == 'R2' and capture_manifest.is_file():
+        mapping[capture_manifest.resolve()] = Path('references/CAPTURES_R2.json')
+
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=f'.{folder}-', dir=destination.parent))
     commit = source_commit()
@@ -121,6 +125,12 @@ def generate(rendu, destination, update=False):
             report.write_text(text)
             inputs = [Path('rapport.md'), *[path.relative_to(temporary) for path in
                       sorted((temporary / 'usage-ia/bilans-individuels').glob('*.json'))]]
+            for link in re.findall(r'!\[[^\]\n]*\]\(([^()\s]+)\)', text):
+                if re.match(r'(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/)', link):
+                    continue
+                asset = (temporary / link).resolve()
+                if asset.is_relative_to(temporary.resolve()) and asset.is_file():
+                    inputs.append(asset.relative_to(temporary))
             previous = json.loads((destination / 'manifest.json').read_text()) if destination.exists() else {}
             unchanged = (destination.is_dir() and
                          all((destination / path).is_file() and

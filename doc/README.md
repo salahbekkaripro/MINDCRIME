@@ -7,7 +7,7 @@
 | R1 — lancement | [Dossier R1](rendus/R1-lancement/README.md) · [PDF historique](rendus/R1-lancement/rapport.pdf) |
 | R2 — premières fonctionnalités | [Dossier R2](rendus/R2-premieres-fonctionnalites/README.md) · [Rapport collectif PDF](rendus/R2-premieres-fonctionnalites/rapport.pdf) · [Markdown](rendus/R2-premieres-fonctionnalites/rapport.md) |
 
-Le [sommaire des rendus](rendus/README.md) explique leur contenu et leur statut. R2 consacre deux pages à chaque membre et rassemble l'araignée collective IA/équipe, les bilans individuels, les contributions, les références et les preuves disponibles. Les résultats déjà obtenus et les vérifications restant à effectuer sont distingués.
+Le [sommaire des rendus](rendus/README.md) explique leur contenu et leur statut. R2 présente chaque membre avec ses explications, ses captures et son araignée individuelle et rassemble l'araignée collective IA/équipe, les bilans individuels, les contributions, les références et les preuves disponibles. Les résultats déjà obtenus et les vérifications restant à effectuer sont distingués.
 
 Seules deux pages Releases sont conservées : R1/v0.0.1 et R2 (base v0.1.0, page de release actualisée sous v0.1.3), avec un PDF collectif chacune. Les correctifs v0.0.2, v0.1.1, v0.1.2 et v0.1.3 restent uniquement des tags ; leurs notes et téléchargements sont regroupés dans leur rendu. Le [catalogue](rendus/catalogue.json) conserve la correspondance des commits et la trace de la normalisation autorisée des anciens noms.
 
@@ -17,6 +17,8 @@ Pour comprendre le socle, lire [l'architecture actuelle](equipe/ARCHITECTURE.md)
 Les étapes anciennes et leurs preuves restent dans [l'historique](equipe/HISTORIQUE_SOCLE.md).
 
 Le [guide de démonstration](equipe/DEMONSTRATION.md) propose un parcours de cinq minutes à exécuter, avec les éléments à observer et les limites à expliquer.
+
+Les [captures et araignées R2](equipe/CAPTURES_R2.md) documentent la préparation locale du rapport illustré, avec les fichiers et leur provenance.
 
 ## Travailler sur les sources
 

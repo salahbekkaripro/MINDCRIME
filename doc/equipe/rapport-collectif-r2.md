@@ -2,7 +2,7 @@
 
 **Master 1 MIAGE en apprentissage — Université Paris Nanterre — 2026–2027**
 
-**Bilan actualisé le 1er décembre 2026 — correctif documentaire v0.1.3.** Première série de fonctionnalités, objectif v0.1.0. Référence applicative intégrée : [main au commit db4929c](https://github.com/salahbekkaripro/MINDCRIME/commit/db4929c1b5a59b22f758e1441905a0cad407e8d0). Les PR documentaires 26 à 29 et le dossier D5 sont repris dans cette actualisation, à raison de deux pages par contribution. Ce bilan décrit le socle applicatif après les intégrations de novembre ; il ne constitue pas une preuve de dépôt à l'échéance R2 du 24 novembre ni une nouvelle release publiée.
+**Bilan actualisé le 1er décembre 2026 — base v0.1.3, captures et graphiques préparés localement.** Première série de fonctionnalités, objectif v0.1.0. Référence applicative intégrée : [main au commit db4929c](https://github.com/salahbekkaripro/MINDCRIME/commit/db4929c1b5a59b22f758e1441905a0cad407e8d0). Les PR documentaires 26 à 29 et le dossier D5 sont repris dans cette actualisation, avec les captures intégrées à chaque contribution et une araignée individuelle par membre. Ce bilan décrit le socle applicatif après les intégrations de novembre ; il ne constitue pas une preuve de dépôt à l'échéance R2 du 24 novembre ni une nouvelle release publiée.
 
 ## Projet et résultats
 
@@ -95,6 +95,20 @@ Sources : [fiche F1](../membres/D1-mohamed-boughmadi/features/v0.1.0-F1-enquete-
 
 <!-- pagebreak -->
 
+# D1 — Démonstration et bilan IA
+
+![Capture réelle D1](../membres/D1-mohamed-boughmadi/preuves/r2/capture-generation-commune.png)
+
+D1 — Enquête réellement générée, graine 42, cinq suspects ; seuls le crime et les indices publics sont affichés.
+
+**Araignée individuelle — Mohamed BOUGHMADI**
+
+![Répartition individuelle IA D1](../membres/D1-mohamed-boughmadi/preuves/r2/araignee-individuelle.svg)
+
+Taux repris du JSON individuel ; N/R reste distinct de zéro. Le complément ne mesure pas le travail manuel.
+
+<!-- pagebreak -->
+
 # Contribution D2 Yacine FERDJALLAH
 
 **Domaine : contraintes. Feature : détecter les contradictions de témoignages.** Yacine traite les déclarations structurées du jeu et explique lesquelles ne peuvent pas être vraies ensemble. Il sépare la détection logique d'une conclusion de culpabilité : une contradiction indique un problème entre faits déclarés, sans désigner automatiquement le menteur ni le coupable.
@@ -166,6 +180,20 @@ Sources : [dossier D2](../membres/D2-yacine-ferdjallah/dossier.md), [fiche F2](.
 
 <!-- pagebreak -->
 
+# D2 — Démonstration et bilan IA
+
+![Capture réelle D2](../membres/D2-yacine-ferdjallah/preuves/r2/capture-contradiction-commune.png)
+
+D2 — Deux présences du même suspect, au même instant UTC et dans deux lieux distincts, ajoutées au dossier ; les incompatibilités sont affichées avec les références des déclarations.
+
+**Araignée individuelle — Yacine FERDJALLAH**
+
+![Répartition individuelle IA D2](../membres/D2-yacine-ferdjallah/preuves/r2/araignee-individuelle.svg)
+
+Taux repris du JSON individuel ; N/R reste distinct de zéro. Le complément ne mesure pas le travail manuel.
+
+<!-- pagebreak -->
+
 # Contribution D3 Melissa BENZIDANE
 
 **Domaine : chronologies. Feature : vérifier un déplacement déclaré.** Melissa permet de confronter un alibi aux durées de déplacement entre les lieux. Le joueur renseigne un départ et une arrivée ; l'application recherche un trajet et distingue ce qui est possible, impossible ou encore indécidable avec les données disponibles.
@@ -231,6 +259,20 @@ Le déplacement isolé est réalisé dans les quatre couches, avec les trois ver
 Melissa décrit avoir porté l'analyse du besoin, le choix de Dijkstra, l'organisation du code et son intégration, avec une assistance ponctuelle de Claude Code pour la compréhension, des suggestions et des tests. Ses estimations sont conservées sans transformation en mesure de temps. Sa fiche prend en compte les retours de lisibilité, d'indépendance et de justification reçus le 1er décembre. Le point positif du module est de garder un verdict prudent en présence d'inconnues ; sa limite fonctionnelle reste le déplacement isolé sur un réseau déclaré.
 
 Sources : [dossier D3](../membres/D3-melissa-benzidane/dossier.md), [fiche D3-A](../membres/D3-melissa-benzidane/features/v0.1.0-F1-deplacement-declare.md), [bilan IA D3](../membres/D3-melissa-benzidane/part-ia.json). Les essais rapportés par l'auteur ne sont pas relancés pendant cette actualisation.
+
+<!-- pagebreak -->
+
+# D3 — Démonstration et bilan IA
+
+![Capture réelle D3](../membres/D3-melissa-benzidane/preuves/r2/capture-deplacement-incompatible.png)
+
+D3 — Deux lieux reliés par une liaison de 60 minutes, pour 30 minutes disponibles : le serveur renvoie un trajet incompatible avec son motif.
+
+**Araignée individuelle — Melissa BENZIDANE**
+
+![Répartition individuelle IA D3](../membres/D3-melissa-benzidane/preuves/r2/araignee-individuelle.svg)
+
+Taux repris du JSON individuel ; N/R reste distinct de zéro. Le complément ne mesure pas le travail manuel.
 
 <!-- pagebreak -->
 
@@ -302,6 +344,20 @@ Sources : [dossier D4 et diagrammes](../membres/D4-mohamet-thiam/dossier.md), [f
 
 <!-- pagebreak -->
 
+# D4 — Démonstration et bilan IA
+
+![Capture réelle D4](../membres/D4-mohamet-thiam/preuves/r2/capture-interrogatoire-commun.png)
+
+D4 — Deux questions posées au même suspect ; les réponses restent visibles dans l’historique de cette partie.
+
+**Araignée individuelle — Mohamet THIAM**
+
+![Répartition individuelle IA D4](../membres/D4-mohamet-thiam/preuves/r2/araignee-individuelle.svg)
+
+Taux repris du JSON individuel ; N/R reste distinct de zéro. Le complément ne mesure pas le travail manuel.
+
+<!-- pagebreak -->
+
 # Contribution D5 Salah-Eddine BEKKARI
 
 **Domaine : déduction. Feature : éliminer les scénarios impossibles et expliquer les conclusions.** Salah-Eddine porte la recherche d'hypothèses à partir des informations visibles. Le module explique les éliminations et conserve les possibilités que les données ne permettent pas de trancher.
@@ -368,6 +424,36 @@ Salah-Eddine indique avoir délégué des tâches qu'il maîtrisait pour privil�
 Il a complété son bilan IA rétrospectivement faute de traces complètes, avec l'aide de Codex pour l'estimation et la reformulation. Les taux reposent sur ses souvenirs et les éléments disponibles, sans reconstituer chaque intervention. Pour la rédaction (70 % IA), il décrit le contenu fourni à l'IA, sa rédaction, puis des corrections humaines.
 
 Sources : [bilan personnel](../membres/D5-salah-eddine-bekkari/bilan-personnel.md), [fiche F5 et diagramme](../membres/D5-salah-eddine-bekkari/features/v0.1.0-F5-hypotheses-expliquees.md), [bilan IA D5](../membres/D5-salah-eddine-bekkari/part-ia.json).
+
+<!-- pagebreak -->
+
+# D5 — Démonstration et bilan IA
+
+![Capture réelle D5](../membres/D5-salah-eddine-bekkari/preuves/r2/capture-deduction-commune.png)
+
+D5 — Après les réponses d'Alice, aucun scénario ne satisfait tous les faits retenus. Les cinq éliminations sont expliquées. Ce résultat conditionnel ne prouve pas l'absence de coupable : un témoignage peut être mensonger.
+
+**Araignée individuelle — Salah-Eddine BEKKARI**
+
+![Répartition individuelle IA D5](../membres/D5-salah-eddine-bekkari/preuves/r2/araignee-individuelle.svg)
+
+Taux repris du JSON individuel ; N/R reste distinct de zéro. Le complément ne mesure pas le travail manuel.
+
+<!-- pagebreak -->
+
+# D5 — Incertitude et élimination expliquée
+
+Les vues suivantes sont des exemples autonomes fictifs prédéfinis du même module D5. Elles ne démontrent ni un véritable multijoueur ni un interrogatoire D4 connecté. Les réponses et leurs motifs ont été calculés par le serveur de démonstration ; le contenu des captures n'a pas été modifié.
+
+![D5 avant : horaire inconnu](../membres/D5-salah-eddine-bekkari/preuves/r2/capture-deduction-exemple-avant.png)
+
+**Avant :** l'horaire manque, Bruno reste à vérifier et la conclusion reste indéterminée.
+
+![D5 après : indice disponible](../membres/D5-salah-eddine-bekkari/preuves/r2/capture-deduction-exemple-apres.png)
+
+**Après :** l'indice I-02 permet d'écarter Bruno, avec huit minutes de trajet pour cinq disponibles. Une absence d'information n'a pas été interprétée comme une preuve.
+
+Ces deux vues sont distinctes de la partie commune présentée à la page précédente. Les essais servent à illustrer les comportements affichés, sans remplacer la validation exhaustive du parcours partagé.
 
 <!-- pagebreak -->
 
@@ -523,7 +609,7 @@ Les objectifs et plafonds du [protocole IA](AI_USAGE.md) restent distincts de ce
 
 Codex a assisté l'analyse des contributions, les résolutions de conflits, des corrections et leurs vérifications, la reprise D5, puis généré les raccordements collectifs à la demande de l'utilisateur. Le moteur D5 et ses tests proviennent d'un travail sauvegardé, lui-même issu d'un prototype assisté par IA. Les contributions manuelles humaines supplémentaires et les revues non documentées ne sont pas présumées.
 
-Le présent rapport et sa mise en forme sont générés par Codex à partir des dossiers étudiants, des fiches et des références Git/CI, sur demande de l'utilisateur. Les contrôles effectués pour ce document portent sur les sources, les liens locaux, la génération et la pagination du PDF. La relecture humaine de cette synthèse reste à effectuer ; ces travaux documentaires ne sont pas ajoutés artificiellement aux pourcentages individuels.
+Le présent rapport et sa mise en forme sont générés par Codex à partir des dossiers étudiants, des fiches et des références Git/CI, sur demande de l'utilisateur. Les contrôles effectués pour ce document portent sur les sources, les liens locaux, la génération et la pagination du PDF. Les sept captures illustrent des actions réellement effectuées sur une base dédiée avec le JAR de la release v0.1.3. Aucune suite de tests n'a été relancée ; ces observations ne valident pas exhaustivement tous les cas du parcours. La relecture humaine de cette synthèse reste à effectuer ; ces travaux documentaires ne sont pas ajoutés artificiellement aux pourcentages individuels.
 
 Le dossier D1 référence une validation par Salah sur la PR 12 ; D2 déclare une relecture Yacine/Salah sans détail daté. Ces mentions conservent leur portée d'origine. Les revues automatisées d'intégration ne remplacent pas une revue par un autre étudiant ; les relectures restantes doivent être renseignées avec leurs observations réelles.
 

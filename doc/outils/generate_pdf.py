@@ -22,7 +22,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.graphics.shapes import Circle, Drawing, Line, Polygon, Rect, String
 from reportlab.graphics import renderSVG
 from reportlab.platypus import (
-    PageBreak, Paragraph, Preformatted, SimpleDocTemplate, Spacer, Table, TableStyle,
+    PageBreak, Paragraph, Preformatted, SimpleDocTemplate, Spacer, Table, TableStyle, Image,
 )
 
 
@@ -213,6 +213,27 @@ def parse(source, data_path, svg_path, source_dir=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             renderSVG.drawToFile(drawing, str(target))
             flow.extend([drawing, Spacer(1, 7)])
+        elif re.fullmatch(r'!\[Répartition individuelle IA D[1-5]\]\([^\n]+\)', line):
+            from ia_radars import individual_comparison
+            member_id = re.search(r'IA (D[1-5])', line).group(1)
+            if source_dir is None:
+                raise ValueError('Répertoire source requis pour le bilan individuel.')
+            data_file = source_dir / 'usage-ia/bilans-individuels' / (member_id + '.json')
+            if not data_file.is_file():
+                catalog = json.loads((ROOT.parent / 'membres/index.json').read_text())['membres']
+                member = next(item for item in catalog if item['id'] == member_id)
+                data_file = ROOT.parent / 'membres' / member['dossier'] / 'part-ia.json'
+            flow.append(individual_comparison(data_file, A4[0] - 84))
+        elif re.fullmatch(r'!\[[^\]\n]*\]\([^\n]+\)', line):
+            if source_dir is None:
+                raise ValueError('Répertoire source requis pour une capture.')
+            target = source_dir / line.split('](', 1)[1][:-1]
+            if target.suffix.lower() not in ('.png', '.jpg', '.jpeg'):
+                raise ValueError(f'Format de capture non pris en charge : {target}')
+            from reportlab.lib.utils import ImageReader
+            width, height = ImageReader(str(target)).getSize()
+            ratio = min((A4[0] - 84) / width, 300 / height)
+            flow.extend([Image(str(target), width=width * ratio, height=height * ratio), Spacer(1, 5)])
         elif line.startswith('# '):
             flow.append(Paragraph(inline(line[2:]), heading))
         elif line.startswith('## '):
