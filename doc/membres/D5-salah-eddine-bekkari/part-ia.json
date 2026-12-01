@@ -6,11 +6,11 @@
   },
   "version": "v0.1.0",
   "feature": "Éliminer les scénarios impossibles et expliquer les déductions",
-  "statut": "Travail D5 intégré au socle commun ; estimation de l'usage réel établie avec l'aide de l'IA le 30 novembre 2026, selon les taux retenus par l'utilisateur. Apports personnels Code, Tests, Rédaction et Algorithmique à préciser ; revue par un autre membre à effectuer.",
+  "statut": "Travail D5 intégré au socle commun. Bilan IA complété rétrospectivement par Salah-Eddine BEKKARI le 1er décembre 2026, faute de traces complètes de son travail antérieur, avec une aide de Codex pour l'estimation et la reformulation. Apports personnels Code, Tests et Algorithmique à étayer ; revue par un autre membre à effectuer.",
   "axes": [
     {
       "nom": "Code",
-      "ia": 70,
+      "ia": 80,
       "objectif": 60,
       "plafond": 70,
       "justification": "Codex a repris le moteur et réalisé les adaptations au socle commun. Apport personnel à préciser : fichiers ou modifications effectivement réalisés par Salah-Eddine.",
@@ -18,7 +18,7 @@
     },
     {
       "nom": "Tests",
-      "ia": 80,
+      "ia": 85,
       "objectif": 50,
       "plafond": 60,
       "justification": "Codex a repris les 19 tests du moteur et complété les vérifications des interfaces, de la persistance et de la cohabitation. Apport personnel à préciser : cas de test conçus ou résultats vérifiés personnellement.",
@@ -33,15 +33,14 @@
     },
     {
       "nom": "Rédaction",
-      "ia": 50,
+      "ia": 70,
       "objectif": 60,
       "plafond": 70,
-      "justification": "Codex a structuré et rédigé les documents techniques. Apport personnel à préciser : sections effectivement rédigées ou remaniées par Salah-Eddine. Le PDF R1 est conservé.",
-      "apport_personnel_a_preciser": true
+      "justification": "Selon le fonctionnement décrit par Salah-Eddine, il fournit à l'IA le récit du travail réalisé ; l'IA structure et rédige le texte, qu'il relit et corrige ensuite. Il estime rétrospectivement la part IA de rédaction à 70 %."
     },
     {
       "nom": "Débogage",
-      "ia": 60,
+      "ia": 70,
       "objectif": 50,
       "plafond": 70,
       "justification": "Salah-Eddine a remonté les difficultés rencontrées et fourni les journaux de lancement. Codex a analysé les erreurs et réalisé les corrections d'intégration, notamment les adaptations Boot/Jackson."
@@ -55,7 +54,7 @@
     },
     {
       "nom": "Algorithmique",
-      "ia": 60,
+      "ia": 80,
       "objectif": 20,
       "plafond": 30,
       "justification": "Le moteur de recherche avec élagage provient du prototype assisté MINDCRIME-demo. Apport personnel à préciser : choix, adaptations ou corrections algorithmiques réellement effectués ; la compréhension du code ne change pas son origine.",
@@ -63,14 +62,14 @@
     },
     {
       "nom": "Spécification",
-      "ia": 60,
+      "ia": 50,
       "objectif": 20,
       "plafond": 40,
       "justification": "L'équipe a défini la fonctionnalité attendue. Codex a précisé les contrats, les résultats possibles et les cas limites."
     },
     {
       "nom": "Conception",
-      "ia": 70,
+      "ia": 60,
       "objectif": 20,
       "plafond": 30,
       "justification": "Salah-Eddine a demandé un module indépendant pouvant être raccordé aux autres domaines. Codex a proposé les ports et les adaptateurs correspondants."
@@ -83,5 +82,5 @@
       "justification": "La fonctionnalité de déduction expliquée provient du concept et du plan définis par l'équipe."
     }
   ],
-  "methode": "Estimation de l'usage réel, établie avec l'aide de l'IA et les taux retenus par l'utilisateur. Il s'agit d'une appréciation qualitative, non d'une mesure calculée à partir de Git ou du temps de travail. Les apports personnels encore à préciser ne sont pas considérés comme vérifiés. Comprendre ou relire un élément généré ne le transforme pas en production manuelle. Les taux restent à étayer ; null signifie non renseigné ou non applicable, jamais 0 %."
+  "methode": "Salah-Eddine BEKKARI a renseigné ce bilan rétrospectivement à partir de ses souvenirs et des éléments encore disponibles, car il ne disposait plus d'une trace complète du travail effectué. Il a retenu les bornes basses des fourchettes proposées par Codex, avec Rédaction à 70 % selon le processus qu'il décrit et Validation à 40 % conservée du bilan précédent. Codex a saisi et reformulé ces informations. Les taux sont des estimations qualitatives, pas des mesures de temps ni de lignes de code ; ils ne permettent pas de reconstituer précisément les contributions manuelles. Les objectifs et plafonds sont conservés séparément ; null signifie non renseigné ou non applicable, jamais 0 %."
 }

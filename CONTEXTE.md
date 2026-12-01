@@ -1,150 +1,145 @@
 # Contexte partagé — MINDCRIME
 
-Ce document donne les repères communs aux assistants utilisés par **les cinq membres de l'équipe**. Il ne représente pas le contexte personnel de D5. Les fichiers et l'état Git de la copie courante priment sur une description devenue ancienne. Les règles de travail figurent dans [AGENTS.md](AGENTS.md).
+Repères communs aux **cinq membres D1 à D5**, actualisés le 1er décembre 2026.
+Ce fichier ne fixe ni l'identité de l'utilisateur ni la branche de sa prochaine
+session. Lire [AGENTS.md](AGENTS.md), puis vérifier le code et l'état Git local.
 
-## Projet et objectifs
+## Le projet aujourd'hui
 
-Projet universitaire M1 MIAGE Apprentissage — Université Paris Nanterre, année 2026–2027. MINDCRIME est un jeu d'enquête à moteur de raisonnement algorithmique Java. Version initiale : **0.0.1**.
+MINDCRIME est un jeu d'enquête universitaire de M1 MIAGE Apprentissage à
+l'Université Paris Nanterre, année 2026–2027.
+Dépôt : https://github.com/salahbekkaripro/MINDCRIME.
 
-Dépôt principal : https://github.com/salahbekkaripro/MINDCRIME
+Le parcours commun permet de générer une enquête, interroger les suspects,
+confronter leurs témoignages, vérifier les déplacements et analyser les
+hypothèses. Les cinq domaines sont raccordés dans le code ; les anciens écrans
+autonomes restent disponibles. La démonstration utilise un compte local unique.
+Le mode Alibi multijoueur reste un objectif, avec des règles de droits à compléter.
+Les moteurs raisonnent en Java, sans appel à une API d'IA.
 
-- **Enquêteur** : génération d'un crime fictif, de suspects, alibis, preuves et chronologie. Le joueur enquête ; la solution doit être unique et déductible des indices accessibles.
-- **Alibi** : les utilisateurs incarnent les suspects et peuvent mentir. Le moteur recherche les contradictions et les scénarios compatibles, sans forcer une conclusion si plusieurs possibilités restent ouvertes.
-- Les deux modes utilisent un moteur commun Java. Aucune API d'IA n'est nécessaire au raisonnement du jeu.
+| Domaine | Référent | Contribution R2 |
+| --- | --- | --- |
+| D1 · Génération | Mohamed BOUGHMADI · [MohamedBoughmadi](https://github.com/MohamedBoughmadi) | Enquête à solution unique, génération et backtracking. |
+| D2 · Contraintes | Yacine FERDJALLAH · [yaciiine78](https://github.com/yaciiine78) | Contradictions de témoignages et provenance des faits. |
+| D3 · Chronologies | Melissa BENZIDANE · [mbenzidane17](https://github.com/mbenzidane17) | Faisabilité des déplacements, graphes et Dijkstra. |
+| D4 · Interrogatoires | Mohamet THIAM · [mhtthiam11](https://github.com/mhtthiam11) | Réponses cohérentes des suspects. |
+| D5 · Déduction | Salah-Eddine BEKKARI · [salahbekkaripro](https://github.com/salahbekkaripro) | Hypothèses possibles, éliminations et explications. |
 
-## Utilisateurs, domaines et premières fonctionnalités
+Chaque membre porte ses features sur BD, backend, API et frontend. Les tests,
+revues, intégrations, documents et livraisons sont des activités collectives.
+Une branche ou un nom de dossier ne prouve pas l'identité de la personne présente.
 
-| ID | Étudiant et compte | Domaine principal | Fonctionnalité prévue pour v0.1.0 |
-| --- | --- | --- | --- |
-| D1 | Mohamed BOUGHMADI — [MohamedBoughmadi](https://github.com/MohamedBoughmadi) | Génération procédurale et backtracking | Générer une enquête à solution unique |
-| D2 | Yacine FERDJALLAH — [yaciiine78](https://github.com/yaciiine78) | Satisfaction et propagation de contraintes | Détecter les contradictions de témoignages |
-| D3 | Melissa BENZIDANE — [mbenzidane17](https://github.com/mbenzidane17) | Graphes temporels et Dijkstra | Vérifier la faisabilité d'un alibi et des déplacements |
-| D4 | Mohamet THIAM — [mhtthiam11](https://github.com/mhtthiam11) | Comportements des suspects et du détective | Interrogatoire cohérent des suspects |
-| D5 | Salah-Eddine BEKKARI — [salahbekkaripro](https://github.com/salahbekkaripro) | Recherche d'hypothèses et explications | Éliminer les scénarios impossibles et expliquer les déductions |
+## Socle effectif et organisation
 
-Ces domaines identifient les contributions individuelles, sans réserver une couche technique à une personne. Tous participent aux tests, aux revues, à la documentation, à la CI/CD et aux livraisons. Chaque feature doit toucher **BD, backend, API REST et frontend**. Le backend et ses tests sont développés en priorité.
-
-## Identifier la session de travail
-
-L'utilisateur de l'assistant peut être D1, D2, D3, D4 ou D5. Le nom de branche et la demande fournissent des indices ; ils ne constituent pas une preuve d'identité. L'identité Git peut être mal configurée ou provenir d'un autre poste.
-
-Pour démarrer une session sans ambiguïté, un membre peut écrire :
-
-> Je suis D2, Yacine. Je travaille sur les contradictions pour v0.1.0. Lis AGENTS.md et CONTEXTE.md, puis examine ma branche et les fichiers avant de commencer.
-
-Une branche par fonctionnalité est prévue. `feature/d5-deduction` existe lors de la rédaction de ce contexte ; les branches des autres membres doivent être vérifiées plutôt qu'inventées. Les noms de classes et packages décrivent le métier, pas l'étudiant ou la release. Le même module évolue entre les versions.
-
-## Architecture cible propre au projet
-
-**React + TypeScript → API REST → backend Java / Spring Boot → PostgreSQL**
-
-Un monolithe modulaire, avec un moteur métier commun, séparé de Spring et de JPA :
+- Java 21, Spring Boot **3.5.0**, Maven Wrapper 3.3.4 / Maven 3.9.11.
+- React 19, TypeScript et Vite ; cinq points d'entrée HTML. Le build frontend
+  est copié dans le JAR, qui sert aussi l'API sous `/api/v1`.
+- Profil `demo` : H2 sur disque et compte `demo / mindcrime-demo`. Flyway gère
+  les migrations ; JDBC et JPA partagent le même DataSource.
+- Profil PostgreSQL : variables d'environnement décrites dans
+  [backend/README.md](backend/README.md). Le rapport R2 consigne des essais sur
+  PostgreSQL 14 antérieurs au raccordement final ; ils ne valident ni PostgreSQL
+  17 ni le parcours commun complet sur cette cible.
 
 ```text
 backend/src/main/java/fr/miage/mindcrime/
-├── api/                         REST, DTO et notifications WebSocket
-├── application/                 cas d'utilisation des deux modes, ports
-├── moteur/
-│   ├── modele/                  Partie et modèles métier communs
-│   ├── generation/              D1
-│   ├── contraintes/             D2
-│   ├── chronologies/            D3
-│   ├── parties/                 D4
-│   ├── agents/                  D4
-│   └── deduction/               D5
-└── infrastructure/              persistance et configuration Spring
-frontend/                        écrans React/TypeScript D1 et D2 ; autres parcours à intégrer
-doc/                             conception, dossier et suivi des livraisons
+├── api/              contrôleurs REST et DTO
+├── application/      cas d'utilisation, ports et coordination enquetecommune
+├── moteur/           modele, generation, contraintes, chronologies,
+│                     interrogatoire et deduction : Java sans Spring/JPA
+└── infrastructure/   adaptateurs de persistance et configuration
+frontend/             accueil commun et parcours autonomes
 ```
 
-Ce découpage est une cible : vérifier quels répertoires existent réellement. **Partie** est l'entité pivot visée. D2 fournit la cohérence logique, D3 la faisabilité temporelle et D5 la recherche et les explications ; les cas d'utilisation pourront coordonner leurs échanges par des contrats explicites. Les premières features restent démontrables de façon autonome : D1 dispose de son contrôle d'unicité et D2 de ses déclarations, sans dépendre des résultats des autres modules. D4 porte les règles de parties et d'agents.
+[ARCHITECTURE.md](doc/equipe/ARCHITECTURE.md) explique les dépendances actuelles.
+OpenAPI/Swagger, WebSocket, Codecov et SonarCloud restent des évolutions ; leur
+présence dans la conception initiale ne signifie pas qu'ils sont installés.
 
-REST est prévu sous `/api/v1`, avec OpenAPI et erreurs `problem+json`. WebSocket complète les notifications ; le frontend ne doit contenir aucun algorithme métier. PostgreSQL, JPA, Flyway et les outils qualité sont prévus, mais ne doivent pas être présentés comme opérationnels sans inspection.
+## Raccordement D1–D5 et garanties
 
-## État au moment de la rédaction
+`ServicePartieLiee` coordonne les moteurs autour d'une partie persistée :
+D1 fournit enquête et réseau ; D4 produit les réponses, enregistrées en faits D2 ;
+D3 vérifie les trajets ; D5 reçoit les indices accessibles et les évaluateurs
+logiques/temporels préparés par `EvaluationsPartieLiee`.
 
-- Le premier dossier R1 est publié au commit `3f51020`, tagué `v0.0.1`. Ne pas modifier ce tag ou réécrire ce commit.
-- Le dossier R1 historique est [doc/equipe/dossier.md](doc/equipe/dossier.md), compilé en [doc/equipe/dossier.pdf](doc/equipe/dossier.pdf), de quatre pages A4. Les contributions courantes sont séparées dans `doc/membres/` et sont assemblées par rendu sous `doc/rendus/` après intégration ; le [sommaire documentaire](doc/README.md) donne les chemins de R1 et R2. Les originaux historiques restent conservés.
-- Un **socle backend non web** est préparé sur la branche D5 : Java 21, Spring Boot 4.0.8, Maven Wrapper 3.3.4 utilisant Maven 3.9.11. Il compile, produit un JAR et initialise le contexte Spring ; il ne fournit pas encore de serveur REST ou de partie jouable.
-- Les sources fournissent désormais le parcours D2 : moteur de contradictions Java pur, cas d'utilisation, stockage JDBC, migrations Flyway, API REST Spring Boot et écran React/TypeScript. Le profil local utilise H2 sur disque ; PostgreSQL reste un profil à tester réellement. Le compte et les référentiels de démonstration sont des adaptateurs provisoires, pas le travail de D1 ou D4. La cible Java reste 21 ; les types et le numéro de migration D2 ne sont pas des contrats communs approuvés. Voir `backend/README.md` et la fiche F2 de D2 pour les commandes, résultats vérifiés et limites.
-- Les sources D1 de `main` sont rapprochées de D2 : génération, persistance JPA, API et écran dans le même serveur et la même interface. Le socle actuel est aligné sur Boot 3.5 de `main`, avec React 19 commun, pour garder les fichiers et tests D1 strictement identiques à GitHub. Les pages sont séparées et la sécurité D2 est limitée à ses routes. Les deux SQL publiés sont inchangés ; Flyway recherche la racine des migrations et accepte la V1 D1 hors ordre sur une ancienne base D2. Les 70 tests de cohabitation et les frontières identifiants/temps sont décrits dans [INTEGRATION_D1_D2.md](doc/equipe/INTEGRATION_D1_D2.md). Aucune passerelle entre enquête D1 et dossier D2 ni intégration des cinq domaines n'est déclarée réalisée. Vérifier Git pour savoir si ces adaptations sont locales ou publiées.
-- La fiche D5-A, lorsqu'elle est présente sur une branche de travail, appartient à `doc/membres/D5-salah-eddine-bekkari/features/`. Sa revue par un autre membre ne doit pas être déclarée effectuée sans preuve. Les fiches des autres domaines appartiennent aux dossiers de leurs membres.
-- La préparation R2 D2 ajoute JaCoCo, Checkstyle ciblé sur 37 sources D2 et une proposition de workflow Maven sous Java 21. Les mesures locales et les points encore collectifs sont dans [le bilan D2](doc/membres/D2-yacine-ferdjallah/R2.md). Le workflow Gradle observé sur une branche D4 ne valide pas cette copie ; ne pas annoncer un succès distant sans exécution du commit correspondant.
-- Les ajouts présents dans un répertoire de travail ne sont pas nécessairement commités, publiés ou disponibles sur les branches des autres membres. Toujours vérifier.
+Les identifiants texte/UUID et les créneaux/instants sont adaptés explicitement.
+Les positions privées restent côté serveur. Les réponses et leurs déclarations
+sont enregistrées dans la même transaction. Une analyse D5 dépend du contenu
+visible et n'est plus actuelle après une nouvelle déclaration.
 
-Les réglages GitHub et invitations peuvent évoluer indépendamment du code. Ils ne se déduisent pas de ce fichier : ne pas affirmer leur état sans vérification si la tâche porte dessus.
+D5 accepte plusieurs variables, mais le parcours commun ne fait varier que le
+suspect, avec lieu et heure du crime fixés. Une information manquante ou une
+recherche interrompue interdit de conclure artificiellement à l'unicité.
+Son parcours autonome conserve une source fictive, distincte du raccordement réel.
+Voir [INTEGRATION_PARCOURS.md](doc/equipe/INTEGRATION_PARCOURS.md).
 
-## Commandes et environnement
+**Limites à conserver dans les rapports :** la suite existante et le build ne
+prouvent pas le parcours commun complet de bout en bout ; les droits multijoueurs
+restent à compléter. Aucune revue humaine ne se déduit d'un succès automatisé.
 
-Depuis la racine, avec `JAVA_HOME` pointant sur un JDK 21 :
+## Lancer et vérifier
+
+Depuis la racine, avec un JDK 21+ et Node.js/npm :
 
 ```bash
-./backend/mvnw -f backend/pom.xml verify
-"$JAVA_HOME/bin/java" -jar backend/target/mindcrime-backend-0.1.0-SNAPSHOT.jar
-make -C doc equipe
-pdfinfo doc/equipe/dossier.pdf
+./lancer.sh
 ```
 
-Le JDK de la session initiale était dans `.tools/jdk-21`, ignoré par Git : sa présence n'est pas garantie chez les autres membres. Ne pas copier un chemin absolu personnel dans les commandes communes. Construire le frontend avant le JAR pour y embarquer l'écran ; voir `backend/README.md` pour les commandes Windows/POSIX, les JDK compatibles et les limites. Le JAR actuel démarre le serveur et le parcours D2 local. L'ancien build du socle sans tests ne validait aucune feature ; les vérifications réelles sont consignées dans le dossier D2, sans annoncer un jeu multijoueur complet.
+Le script construit sans tests et lance http://127.0.0.1:8080/. Les données sont
+conservées dans `.data/lancement-main`, séparément de la base du lancement manuel.
+Les chemins de JDK présents dans `.tools/` sont locaux et ne sont pas garantis
+sur les autres postes. Les commandes manuelles sont dans le README backend.
 
-## Versions et rendus
+`Dockerfile` et `compose.yaml` préparent aussi un conteneur frontend/backend avec
+H2 dans un volume persistant. Compose est validé pour 8080 et 8081 ; la construction
+et le démarrage restent non vérifiés, l'accès au socket Docker étant refusé sur
+le poste de préparation. Voir [DOCKER.md](doc/equipe/DOCKER.md).
 
-| Livraison | Date | Objectifs |
-| --- | --- | --- |
-| R1 | 20 octobre 2026 | Équipe, comptes, concept, usages, architecture et protocole IA ; quatre pages PDF |
-| v0.1.0 / R2 | 24 novembre 2026 | Première feature majeure par étudiant, deux modes visés, CI et dossier actualisé |
-| v0.2.0 / R3 | 8 décembre 2026 | Nouvelle feature par étudiant et conteneurisation |
-| v1.0.0 / R4 | 19 janvier 2027 | Fonctionnalités finales prévues, stabilisation et proof-of-concept |
-| R5 | 19 janvier 2027 | Soutenance ; transparents le 18 janvier à 23 h 59 |
+Lorsque les vérifications applicatives sont demandées, la commande commune est
+`sh backend/mvnw -B -ntp -f backend/pom.xml clean verify`, après construction du
+frontend. Elle exécute les tests et la qualité ; ne pas la lancer si la session
+exclut ces contrôles. Distinguer compilation, démarrage et essai fonctionnel.
 
-Le point intermédiaire est le 1er décembre. R1 est dû à 23 h 59 ; les devoirs R2–R4 affichent 12 h 50 malgré un planning général à 23 h 59. Prévoir le dépôt à l'heure la plus tôt et consulter le devoir. Chaque membre dépose individuellement l'URL du commit exact retenu. Voir [doc/equipe/RELEASES.md](doc/equipe/RELEASES.md) pour les détails et [doc/equipe/PLAN_FEATURES.md](doc/equipe/PLAN_FEATURES.md) pour les quinze objectifs prévisionnels.
+La CI applicative et le déploiement Pages ont réussi sur `f95b051` :
+[CI](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46622246323),
+[documentation](https://github.com/salahbekkaripro/MINDCRIME/actions/runs/46622246033).
+Ces résultats ne couvrent pas les modifications locales ultérieures.
 
-## Assistance IA et limites pédagogiques
+## Documentation, versions et histoire
 
-Les étudiants fournissent idées, contenus, consignes et décisions. L'IA peut expliquer, générer et aider à corriger du texte ou du code, y compris l'algorithmique dans le cadre autorisé. Les étudiants relisent, comprennent, corrigent, optimisent et complètent manuellement ; ils doivent pouvoir expliquer leur travail sans aide.
+- Sources courantes : `doc/equipe/` et `doc/membres/`. Les fiches portent les
+  décisions, contrats, limites, usages IA et prochaines étapes de chaque feature.
+- Dossiers générés : `doc/rendus/`, à actualiser par les outils, jamais à la main.
+  Les pièces déjà publiées sur GitHub restent des références historiques.
+- Releases : R1 / `v0.0.1` et R2 / `v0.1.0`, un PDF collectif chacune. Les correctifs
+  `v0.0.2` et `v0.1.1` sont uniquement des tags. Le
+  [catalogue](doc/rendus/catalogue.json) et la [fiche de classement](doc/equipe/CLASSEMENT_RENDUS.md)
+  expliquent la normalisation autorisée et sa sauvegarde.
+- Le PDF R1 original reste à quatre pages ; une correction du code ne demande pas
+  de le réécrire. `make -C doc equipe` le régénère uniquement si sa source change.
+- Site publié : https://salahbekkaripro.github.io/MINDCRIME/. Les nouvelles sources
+  locales ne sont visibles qu'après un déploiement réussi.
+- [Historique du socle](doc/equipe/HISTORIQUE_SOCLE.md) : ancien socle non web,
+  cohabitation D1/D2, intégrations et preuves successives. Ces états ne décrivent
+  plus le fonctionnement courant.
 
-Le protocole détaillé est [doc/equipe/AI_USAGE.md](doc/equipe/AI_USAGE.md). La fiche pédagogique fournie interdit l'IA lors des évaluations ; les consignes de l'enseignant encadrent les usages pendant le projet. Les objectifs d'assistance et les estimations du bilan documentaire R1 sont distincts ; chaque membre renseigne son propre bilan dans `doc/membres/<membre>/part-ia.json`.
+Les échéances R1–R5 et les fonctionnalités futures restent dans
+[RELEASES.md](doc/equipe/RELEASES.md) et [PLAN_FEATURES.md](doc/equipe/PLAN_FEATURES.md).
+Chaque membre dépose l'URL du commit exact de son rendu ; vérifier les consignes
+et horaires du devoir, sans déduire une remise de la seule présence d'une release.
 
-## Mise à jour de ce contexte
+## Règles pour poursuivre
 
-Après un changement réel du projet, actualiser les rubriques concernées avec le périmètre et les vérifications disponibles. Ne pas inscrire comme terminé un travail seulement planifié. Pour une reprise de session, noter dans la fiche de feature le travail réalisé, les décisions, les tests exécutés et les étapes restantes ; garder ce fichier commun à l'équipe, sans journal privé ni secret.
+Suivre [CONTRIBUTING.md](CONTRIBUTING.md), préserver les changements locaux et
+travailler sur la branche appropriée. Les agents ne committent ni ne publient sans
+instruction couvrant l'action ; ne pas modifier les protections ou réécrire une
+migration publiée. Les permissions GitHub doivent être relues si la tâche les concerne.
 
+Les usages significatifs de l'IA sont tracés selon
+[AI_USAGE.md](doc/equipe/AI_USAGE.md). Conserver les dix axes individuels, distinguer
+objectifs, plafonds et estimations ; `null` ne signifie jamais 0 %. Respecter les
+consignes pédagogiques, notamment l'interdiction lors des évaluations où elle
+s'applique. Les étudiants doivent pouvoir expliquer leurs choix sans assistance.
 
-## Parcours D5 dans le socle commun
-
-Le parcours D5 est documenté dans sa fiche individuelle et `backend/README.md`.
-Il utilise le même socle Boot 3.5/Jackson 2 et une page Vite séparée,
-`deductions.html`, sans remplacer les parcours D1 à D4. La source d’exemple du
-profil demo est fictive et remplaçable ; elle n’est pas un branchement réel aux
-contraintes D2 ou aux déplacements D3. Une recherche interrompue et les informations
-manquantes conservent l’incertitude. Les résultats sont stockés par partie,
-révision et visibilité. L’état de publication et les revues doivent être lus dans
-Git/GitHub et la fiche, sans déduire une approbation humaine du seul succès des tests.
-
-
-## Parcours partagé D1–D5
-
-Le raccordement collectif décrit dans `doc/equipe/INTEGRATION_PARCOURS.md` fournit
-un accueil commun et une partie persistée partagée. D1 génère l’enquête ; les
-positions privées restent côté serveur pour D4. Les réponses deviennent des
-faits D2, le graphe D1 alimente un réseau D3 à un créneau par liaison, et D5 reçoit
-les vrais faits visibles et vérificateurs. Les identifiants et dates sont adaptés
-explicitement ; les anciennes parties restent dans leurs parcours autonomes.
-Les descriptions de démonstrations ci-dessus sont des états historiques. Vérifier
-Git et la fiche pour les références publiées et les limites de vérification.
-
-## Site documentaire
-
-Les sources de `site/` préparent un site GitHub Pages : présentation, cinq contributions,
-rendus PDF et HTML et araignée collective. Voir [site/README.md](site/README.md) et
-[la fiche de préparation](doc/equipe/SITE_WEB.md). La présence du site et du workflow
-ne prouve pas leur publication ; vérifier l'état distant avant d'annoncer une URL active.
-
-## Correspondance entre rendus et correctifs
-
-Le catalogue `doc/rendus/catalogue.json` conserve deux releases principales : R1/v0.0.1
-et R2/v0.1.0. v0.0.2 et v0.1.1 sont uniquement des tags de correctifs, regroupés dans
-leur rendu. Une seule pièce PDF collective est jointe à chaque release.
-La normalisation des anciens noms et la correction de v0.1.0 vers le commit R2
-b4e8a56 ont été explicitement autorisées après sauvegarde. Les commits et leurs URL
-ne sont pas modifiés. Voir `doc/equipe/CLASSEMENT_RENDUS.md` pour la trace et le retour possible.
+Actualiser ce contexte après une évolution réelle, sans figer un utilisateur,
+une branche de session, une revue ou un test non effectué.

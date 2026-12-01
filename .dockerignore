@@ -1,0 +1,23 @@
+# Seuls les deux modules nécessaires entrent dans le contexte de construction.
+**
+!Dockerfile
+!.dockerignore
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+
+# Dépendances locales, résultats, données et configurations personnelles exclus.
+**/target
+**/node_modules
+**/dist
+**/.data
+**/.tools
+**/.git
+**/.env
+**/.env.*
+**/.npmrc
+**/settings.xml
+**/settings-security.xml
+**/*.tsbuildinfo
+**/*.log
