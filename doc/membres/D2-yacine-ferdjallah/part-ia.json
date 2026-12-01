@@ -52,7 +52,7 @@
     },
     {
       "nom": "Algorithmique",
-      "ia": null,
+      "ia": 35,
       "objectif": 20,
       "plafond": 30,
       "justification": "Périmètre présence/absence retenu et transmis par Yacine. Yacine a proposé et expliqué la propagation de contraintes unaires, sa représentation indexée et son implémentation. Codex détaille l’exemple, les invariants, la complexité et les limites nécessaires à son explication."
@@ -66,7 +66,7 @@
     },
     {
       "nom": "Conception",
-      "ia": null,
+      "ia": 30,
       "objectif": 20,
       "plafond": 30,
       "justification": "Démarche guidée par les exigences de Yacine : moteur Java pur, responsabilités séparées et préservation des autres modules"
