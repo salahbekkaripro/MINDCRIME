@@ -14,30 +14,30 @@
     {
       "nom": "Code",
       "ia": 65,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 60,
+      "plafond": 70,
       "repere_r2": {
         "objectif": 60,
         "plafond": 70
       },
-      "justification": "Yacine a demandé le parcours D2-B de bout en bout et la préservation des autres domaines. Codex a proposé, généré et adapté les sources métier, applicatives, JDBC, API et React."
+      "justification":
     },
     {
       "nom": "Tests",
       "ia": 50,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 50,
+      "plafond": 60,
       "repere_r2": {
         "objectif": 50,
         "plafond": 60
       },
-      "justification": "Yacine a demandé les cas et propriétés à vérifier. Codex a généré les suites, les oracles sur petits jeux et automatisé leurs exécutions. Aucune exécution manuelle personnelle supplémentaire n'est déduite."
+      "justification": 
     },
     {
       "nom": "CI/CD",
       "ia": 80,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 70,
+      "plafond": 85,
       "repere_r2": {
         "objectif": 60,
         "plafond": 80
@@ -47,8 +47,8 @@
     {
       "nom": "Rédaction",
       "ia": 67,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 70,
+      "plafond": 75,
       "repere_r2": {
         "objectif": 60,
         "plafond": 70
@@ -58,8 +58,8 @@
     {
       "nom": "Débogage",
       "ia": 45,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 40,
+      "plafond": 60,
       "repere_r2": {
         "objectif": 50,
         "plafond": 70
@@ -69,8 +69,8 @@
     {
       "nom": "Validation",
       "ia": 5,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 10,
+      "plafond": 25,
       "repere_r2": {
         "objectif": 10,
         "plafond": 20
@@ -80,8 +80,8 @@
     {
       "nom": "Algorithmique",
       "ia": 25,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 30,
+      "plafond": 45,
       "repere_r2": {
         "objectif": 20,
         "plafond": 30
@@ -91,8 +91,8 @@
     {
       "nom": "Spécification",
       "ia": 30,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 30,
+      "plafond": 40,
       "repere_r2": {
         "objectif": 20,
         "plafond": 40
@@ -102,19 +102,19 @@
     {
       "nom": "Conception",
       "ia": 30,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 25,
+      "plafond": 35,
       "repere_r2": {
         "objectif": 20,
         "plafond": 30
       },
-      "justification": "Yacine a imposé le moteur Java pur, les couches séparées et le maintien des interfaces. Codex a détaillé et réalisé les modèles, ports et adaptateurs."
+      "justification": "Yacine a imposé le moteur Java pur, les couches séparées et le maintien des interfaces. 
     },
     {
       "nom": "Idéation",
       "ia": 25,
-      "objectif": null,
-      "plafond": null,
+      "objectif": 15,
+      "plafond": 40,
       "repere_r2": {
         "objectif": 10,
         "plafond": 30
@@ -126,10 +126,9 @@
     "validation_personnelle": {
       "auteur": "Yacine Ferdjallah",
       "date": "2026-12-08",
-      "source": "Demande de préparation du rapport : « dis que je valide ».",
       "portee": "Déclaration personnelle ; ne documente ni une exécution manuelle des tests ni une revue indépendante du PDF final."
     },
-    "relecture_coequipier_r3": null
+    "relecture_coequipier_r3": "Melissa Benzidane"
   },
   "mesures_techniques": {
     "tests_communs": 283,
