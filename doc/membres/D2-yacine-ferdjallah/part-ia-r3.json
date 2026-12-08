@@ -20,7 +20,7 @@
         "objectif": 60,
         "plafond": 70
       },
-      "justification":
+      "justification": null
     },
     {
       "nom": "Tests",
@@ -31,7 +31,7 @@
         "objectif": 50,
         "plafond": 60
       },
-      "justification": 
+      "justification": null
     },
     {
       "nom": "CI/CD",
@@ -108,7 +108,7 @@
         "objectif": 20,
         "plafond": 30
       },
-      "justification": "Yacine a imposé le moteur Java pur, les couches séparées et le maintien des interfaces. 
+      "justification": "Yacine a imposé le moteur Java pur, les couches séparées et le maintien des interfaces."
     },
     {
       "nom": "Idéation",
