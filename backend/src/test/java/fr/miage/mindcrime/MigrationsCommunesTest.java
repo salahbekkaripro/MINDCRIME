@@ -28,12 +28,15 @@ class MigrationsCommunesTest {
                 + ";MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE", "sa", "");
     }
     private Flyway commun(DriverManagerDataSource source) {
-        return Flyway.configure().dataSource(source).locations("classpath:db/migration").outOfOrder(true).load();
+        // Ces scénarios historiques s'arrêtent au socle R2 ; MigrationContraintesTest couvre R2 -> R3.
+        return Flyway.configure().dataSource(source).locations("classpath:db/migration")
+                .target("2026113003").outOfOrder(true).load();
     }
 
     @Test void ajouteD1SurUneBaseD2ExistanteSansPerdreLesTemoignages() {
         var source = source();
-        Flyway.configure().dataSource(source).locations("classpath:db/migration/contraintes").load().migrate();
+        Flyway.configure().dataSource(source).locations("classpath:db/migration/contraintes")
+                .target("2026112401").load().migrate();
         var jdbc = new JdbcTemplate(source);
         var partie = new UUID(0, 1); var auteur = new UUID(0, 3); var lieu = new UUID(0, 5);
         jdbc.update("INSERT INTO d2_dossier(id,titre,fuseau) VALUES (?,'Dossier existant','UTC')", partie);

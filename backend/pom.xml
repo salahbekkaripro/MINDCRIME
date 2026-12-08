@@ -90,18 +90,27 @@
                 <include>fr/miage/mindcrime/application/port/IdentiteLecteur*</include>
                 <include>fr/miage/mindcrime/application/port/PortDeclarations*</include>
                 <include>fr/miage/mindcrime/application/port/PortDossierTemoignages*</include>
+                <include>fr/miage/mindcrime/application/port/PortExplicationsContraintes*</include>
                 <include>fr/miage/mindcrime/application/port/ReferenceDossier*</include>
                 <include>fr/miage/mindcrime/application/port/ReferentielDossier*</include>
                 <include>fr/miage/mindcrime/api/dto/AnalyseReponse*</include>
                 <include>fr/miage/mindcrime/api/dto/NouveauTemoignage*</include>
+                <include>fr/miage/mindcrime/api/dto/PresenceParmiRequete*</include>
+                <include>fr/miage/mindcrime/api/dto/DemandeNoyauMinimal*</include>
+                <include>fr/miage/mindcrime/api/dto/DeclarationContrainteReponse*</include>
+                <include>fr/miage/mindcrime/api/dto/InstantaneContraintesReponse*</include>
+                <include>fr/miage/mindcrime/api/dto/NoyauMinimalReponse*</include>
                 <include>fr/miage/mindcrime/api/rest/TemoignagesControleur*</include>
                 <include>fr/miage/mindcrime/api/rest/ErreursApi*</include>
+                <include>fr/miage/mindcrime/api/rest/ContraintesControleur*</include>
+                <include>fr/miage/mindcrime/api/rest/ErreursContraintesApi*</include>
                 <include>fr/miage/mindcrime/infrastructure/configuration/ConfigurationApplication*</include>
                 <include>fr/miage/mindcrime/infrastructure/configuration/ConfigurationSecurite*</include>
                 <include>fr/miage/mindcrime/infrastructure/configuration/DonneesDemonstration*</include>
                 <include>fr/miage/mindcrime/infrastructure/demo/*</include>
                 <include>fr/miage/mindcrime/infrastructure/memoire/*</include>
                 <include>fr/miage/mindcrime/infrastructure/persistence/DepotTemoignagesJdbc*</include>
+                <include>fr/miage/mindcrime/infrastructure/persistence/DepotContraintesJdbc*</include>
               </includes>
             </configuration>
           </execution>
@@ -125,7 +134,7 @@
           <includeTestSourceDirectory>false</includeTestSourceDirectory>
           <consoleOutput>true</consoleOutput>
           <failOnViolation>true</failOnViolation>
-          <includes>**/moteur/contraintes/**/*.java,**/application/alibi/**/*.java,**/IdentiteLecteur.java,**/PortDeclarations.java,**/PortDossierTemoignages.java,**/ReferenceDossier.java,**/ReferentielDossier.java,**/AnalyseReponse.java,**/NouveauTemoignage.java,**/TemoignagesControleur.java,**/ErreursApi.java,**/ConfigurationApplication.java,**/ConfigurationSecurite.java,**/DonneesDemonstration.java,**/infrastructure/demo/**/*.java,**/infrastructure/memoire/**/*.java,**/DepotTemoignagesJdbc.java</includes>
+          <includes>**/moteur/contraintes/**/*.java,**/application/alibi/**/*.java,**/IdentiteLecteur.java,**/PortDeclarations.java,**/PortDossierTemoignages.java,**/PortExplicationsContraintes.java,**/ReferenceDossier.java,**/ReferentielDossier.java,**/AnalyseReponse.java,**/NouveauTemoignage.java,**/PresenceParmiRequete.java,**/DemandeNoyauMinimal.java,**/DeclarationContrainteReponse.java,**/InstantaneContraintesReponse.java,**/NoyauMinimalReponse.java,**/ContraintesControleur.java,**/ErreursContraintesApi.java,**/TemoignagesControleur.java,**/ErreursApi.java,**/ConfigurationApplication.java,**/ConfigurationSecurite.java,**/DonneesDemonstration.java,**/infrastructure/demo/**/*.java,**/infrastructure/memoire/**/*.java,**/DepotTemoignagesJdbc.java,**/DepotContraintesJdbc.java</includes>
         </configuration>
       </plugin>
       <plugin>
