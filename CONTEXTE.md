@@ -73,6 +73,14 @@ recherche interrompue interdit de conclure artificiellement à l'unicité.
 Son parcours autonome conserve une source fictive, distincte du raccordement réel.
 Voir [INTEGRATION_PARCOURS.md](doc/equipe/INTEGRATION_PARCOURS.md).
 
+**D5-B / R3 — contribution du 9 décembre 2026 :** le parcours autonome
+`/deductions.html` propose aussi le prochain indice par gain d'information de
+Shannon. Les examens, candidats et recommandations sont sauvegardés ; le scénario
+est fictif et ne raccorde pas encore les features R3 des autres domaines.
+La [fiche D5-B](doc/membres/D5-salah-eddine-bekkari/features/v0.2.0-F10-prochain-indice.md)
+décrit le contrat et les vérifications ciblées. Les rapports et taux IA R2 restent
+historiques ; cet ajout ne déclare aucune nouvelle publication ou CI distante.
+
 **Limites à conserver dans les rapports :** la suite existante et le build ne
 prouvent pas le parcours commun complet de bout en bout ; les droits multijoueurs
 restent à compléter. Aucune revue humaine ne se déduit d'un succès automatisé.

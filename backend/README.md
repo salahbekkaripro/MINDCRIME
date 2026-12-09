@@ -158,6 +158,13 @@ publications ultérieures sont distinguées dans les guides actuels.
 
 ## D5 — Hypothèses et déductions expliquées
 
+Le panneau **R3 · Quel indice examiner ?** de `/deductions.html` ajoute un parcours
+autonome : connexion demo, nouvelle investigation, classement des indices par gain
+d'information, examen puis reprise en base. Les exemples R2 ci-dessous sont
+conservés. Le scénario R3 est fictif et distinct du jeu commun ; voir la
+[fiche D5-B](../doc/membres/D5-salah-eddine-bekkari/features/v0.2.0-F10-prochain-indice.md)
+et les [vérifications R3](../doc/membres/D5-salah-eddine-bekkari/preuves/r3/README.md).
+
 Le moteur D5 effectue une recherche en profondeur avec retour arrière, élagage
 certain et budget de nœuds. Il distingue scénarios compatibles, non résolus et
 éliminations expliquées ; une recherche incomplète ne prouve jamais l’unicité.
