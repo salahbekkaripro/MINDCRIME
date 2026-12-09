@@ -1,35 +1,39 @@
 # Contribution D1 — Mohamed BOUGHMADI
 
 - Compte GitHub : [MohamedBoughmadi](https://github.com/MohamedBoughmadi)
-- Domaine : Génération procédurale et backtracking
-- Version livrée : v0.1.0 (R2)
-- Statut : implémentée sur les 4 couches, validée par `@salahbekkaripro` (PR #12 et #13) et intégrée sur `develop`.
+- Domaine : Génération procédurale, backtracking et optimisation d'indices
+- Versions livrées :
+  - **v0.1.0 (R2)** : intégrée sur `develop` (PR #12 et #13, validées par `@salahbekkaripro`).
+  - **v0.2.0 (R3)** : développée sur `feat/d1-b-difficulte-budget`, prête pour revue vers `develop`.
 
-## Feature portée
+## Features portées
 
-**F1 — Générer une enquête à solution unique** (parcours autonome S1 sur `/generation.html` et point d'entrée du parcours commun).  
-Fiche complète (scénario autonome avec capture, variables, choix d'algorithme et références, complexité, routes REST, prévu vs réalisé, retour perso et araignée IA) : [v0.1.0-F1-enquete-solution-unique.md](features/v0.1.0-F1-enquete-solution-unique.md).
+1. **F1 (`D1-A`, v0.1.0) — Générer une enquête à solution unique :** génération par backtracking spatio-temporel et vérification d'unicité indépendante.  
+   Fiche : [v0.1.0-F1-enquete-solution-unique.md](features/v0.1.0-F1-enquete-solution-unique.md)
+2. **F2 (`D1-B`, v0.2.0) — Sélection d'indices par difficulté et budget (Branch-and-Bound) + accusation autonome :** optimisation exacte du sous-ensemble d'indices sous contrainte de budget et de score cognitif (`FACILE`, `MOYEN`, `DIFFICILE`) et vérification d'accusation côté serveur sans divulgation du coupable.  
+   Fiche : [v0.2.0-F2-difficulte-budget-indices.md](features/v0.2.0-F2-difficulte-budget-indices.md)
 
-## Réalisation dans les quatre couches
+## Réalisation dans les quatre couches (v0.1.0 + v0.2.0)
 
 | Couche | Travail réalisé | Fichiers principaux |
 | --- | --- | --- |
-| BD | Tables `partie`, `enquete`, `enquete_suspect`, `enquete_indice` (migration `V1__d1_enquetes.sql`) + entités JPA séparées du moteur pur. | `backend/src/main/resources/db/migration/V1__d1_enquetes.sql`, `infrastructure/persistence/` (`EnqueteRepositoryAdapter`, entités JPA) |
-| Backend | Moteur Java 21 pur sans Spring/JPA (backtracking spatio-temporel, sélection gloutonne d'indices, vérificateur d'unicité indépendant) + ports et cas d'utilisation. | `moteur/modele/`, `moteur/generation/` (`GenerateurEnqueteBacktracking`, `VerificateurUnicite`), `application/enqueteur/` |
-| API REST | `POST /api/v1/parties`, `POST /api/v1/parties/{partieId}/enquetes`, `GET /api/v1/parties/{partieId}/enquetes/{enqueteId}` avec DTOs filtrant la vérité terrain et erreurs `application/problem+json` (`400`, `404`, `422`). | `api/rest/EnqueteController.java`, `ApiExceptionHandler.java`, `api/dto/EnqueteVisibleDto.java` |
-| Frontend | Écran React + TypeScript autonome (`/generation.html`) pour créer une partie, générer une enquête (`seed`, `nombreSuspects`), recharger via `GET` et afficher crime, suspects et indices visibles. | `frontend/generation.html`, `frontend/src/App.tsx`, `src/api/enqueteApi.ts`, `src/types/enquete.ts` |
+| BD | Tables `partie`, `enquete`, `enquete_suspect`, `enquete_indice` (`V1__d1_enquetes.sql`) + migration additive `V2026120901__d1_difficulte_budget.sql` (`difficulte`, `budget_indices_max`, `score_difficulte`). | `db/migration/V1__d1_enquetes.sql`, `db/migration/V2026120901__d1_difficulte_budget.sql`, `infrastructure/persistence/` |
+| Backend | Moteur Java 21 pur sans Spring/JPA (`GenerateurEnqueteBacktracking`, `SelecteurIndicesBranchAndBound`, `VerificateurUnicite`, `NiveauDifficulte`) + use cases (`GenererEnqueteUseCase`, `ConsulterEnqueteUseCase`, `AccuserSuspectUseCase`). | `moteur/modele/`, `moteur/generation/`, `application/enqueteur/` |
+| API REST | `POST /api/v1/parties`, `POST /api/v1/parties/{partieId}/enquetes` (paramètres `difficulte` et `budgetIndicesMax`), `GET /api/v1/parties/{partieId}/enquetes/{enqueteId}`, `POST /api/v1/parties/{partieId}/enquetes/{enqueteId}/accusations` ; erreurs `application/problem+json` (`400`, `404`, `422`). | `api/rest/EnqueteController.java`, `ApiExceptionHandler.java`, `api/dto/` |
+| Frontend | Écran autonome React + TypeScript (`/generation.html`) : paramétrage graine / suspects / difficulté / budget, affichage des liaisons du manoir, score cognitif, rechargement via `GET` et soumission d'accusation. | `frontend/generation.html`, `frontend/src/App.tsx`, `src/api/enqueteApi.ts`, `src/types/enquete.ts` |
 
 ## Vérifications et intégration
 
-- **Tests backend :** `mvn -f backend/pom.xml test` → **10/10 réussis** (**5 tests unitaires JUnit 5** `GenerateurEnqueteBacktrackingTest`, 1 test ArchUnit `ArchitectureMoteurTest`, 4 tests d'intégration REST `EnqueteControllerIntegrationTest`), conservés intacts dans la suite globale de `develop`.
-- **Frontend et preuve visuelle :** `npm --prefix frontend run build` OK (`tsc -b`), et scénario autonome S1 capturé en live sur `seed = 42` / 5 suspects (`preuves/generation-s1.png` : `COUPABLE_UNIQUE`, zéro fuite du coupable).
-- **Intégration équipe :** cohabitation D1/D2 réglée sans toucher au code ni au SQL D1 (`INTEGRATION_D1_D2.md`), et moteur D1 réutilisé tel quel dans le parcours commun `/api/v1/enquetes-jeu` (`INTEGRATION_PARCOURS.md`).
+- **Tests backend (`mvn -f backend/pom.xml test`) :** **157/157 réussis** (dont **21 tests D1** : 5 `GenerateurEnqueteBacktrackingTest`, 7 `SelecteurIndicesBranchAndBoundTest`, 1 `ArchitectureMoteurTest`, 8 `EnqueteControllerIntegrationTest`), zéro régression sur D2–D5 et le parcours commun.
+- **Frontend et preuves visuelles :** `npm --prefix frontend run build` OK (`tsc -b`), parcours autonome vérifié en live sur `seed = 42` / 5 suspects en `FACILE` (score `4`), `MOYEN` (score `8`, 3 types d'indices) et `DIFFICILE` (score `12`, budget `4/4`) avec accusation incorrecte puis exacte (`preuves/d1-b-difficile-erreur.png`, `preuves/d1-b-difficile-succes.png`).
+- **Rétrocompatibilité :** les anciens constructeurs `ParametresGeneration`, `Enquete` et `GenererEnqueteUseCase` sont conservés ; `ServicePartieLiee` fonctionne sans modification.
 
 ## Usage de l'IA et prochaines étapes
 
-- Bilan détaillé dans [part-ia.json](part-ia.json) et dans la section retour personnel (méthode d'estimation et biais) de [la fiche F1](features/v0.1.0-F1-enquete-solution-unique.md).
-- **Retenu pour la suite :** valider l'exécution sur un vrai serveur PostgreSQL, éviter les outils ajoutés par mimétisme du modèle (comme Flyway en v0.1.0), puis concevoir `D1-B` (v0.2.0) avec un vrai nouvel algorithme d'optimisation d'indices/difficulté.
+- Bilan v0.1.0 dans [part-ia.json](part-ia.json) ; bilan v0.2.0 à finaliser avant l'assemblage du rapport collectif R3.
+- **Suite pour R3 :** une fois les 5 features v0.2.0 fusionnées sur `develop`, intégration du mode coopératif **Holmes & Watson** (répartition asymétrique des indices entre deux rôles avec triple contrôle `VerificateurUnicite`) et validation collective Docker / PostgreSQL.
 
 ## Références
 
-- Issue : #11 · PR validées : [#12](https://github.com/salahbekkaripro/MINDCRIME/pull/12), [#13](https://github.com/salahbekkaripro/MINDCRIME/pull/13) · Relecteur : `@salahbekkaripro`
+- R2 (v0.1.0) : Issue #11 · PR [#12](https://github.com/salahbekkaripro/MINDCRIME/pull/12), [#13](https://github.com/salahbekkaripro/MINDCRIME/pull/13) · Relecteur : `@salahbekkaripro`
+- R3 (v0.2.0) : Branche `feat/d1-b-difficulte-budget` (PR vers `develop` en cours)
