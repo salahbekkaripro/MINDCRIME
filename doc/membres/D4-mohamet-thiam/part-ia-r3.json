@@ -10,17 +10,17 @@
   "axes": [
     {
       "nom": "Code",
-      "ia": 85,
+      "ia": 80,
       "objectif": 60,
       "plafond": 70,
       "justification": "Les 4 couches, le cœur de l'expectimax (valeurMax, valeurHasard) et l'écran écrits par Claude ; appliqués, compilés et vérifiés par moi. Dépasse le plafond."
     },
     {
       "nom": "Tests",
-      "ia": 80,
+      "ia": 70,
       "objectif": 50,
       "plafond": 60,
-      "justification": "Tests JUnit et MockMvc écrits par Claude ; lancés par moi (164 tests verts sur le projet). Dépasse le plafond."
+      "justification": "Tests JUnit et MockMvc écrits par Claude ; valeurs attendues du moteur (0 ; 0,8 ; 0,6 ; 0,8 ; 0,4 ; 0,96) recalculées à la main par moi ; suite lancée par moi (164 tests verts). Dépasse le plafond."
     },
     {
       "nom": "CI/CD",
