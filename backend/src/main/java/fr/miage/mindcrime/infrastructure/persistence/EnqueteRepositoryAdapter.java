@@ -6,6 +6,7 @@ import fr.miage.mindcrime.moteur.modele.Crime;
 import fr.miage.mindcrime.moteur.modele.Enquete;
 import fr.miage.mindcrime.moteur.modele.Indice;
 import fr.miage.mindcrime.moteur.modele.Lieu;
+import fr.miage.mindcrime.moteur.modele.NiveauDifficulte;
 import fr.miage.mindcrime.moteur.modele.StatutUnicite;
 import fr.miage.mindcrime.moteur.modele.Suspect;
 import fr.miage.mindcrime.moteur.modele.TypeIndice;
@@ -77,7 +78,10 @@ public class EnqueteRepositoryAdapter implements EnqueteRepositoryPort {
                 enquete.crime().creneau().ordre(),
                 enquete.crime().creneau().libelle(),
                 enquete.veriteTerrain().coupableId(),
-                enquete.statutUnicite().name()
+                enquete.statutUnicite().name(),
+                enquete.difficulte().name(),
+                enquete.budgetIndicesMax(),
+                enquete.scoreDifficulte()
         );
 
         for (Suspect s : enquete.suspects()) {
@@ -140,7 +144,10 @@ public class EnqueteRepositoryAdapter implements EnqueteRepositoryPort {
                 CRENEAUX_DEFAUT,
                 indices,
                 new VeriteTerrain(entity.getCoupableId(), Map.of()),
-                StatutUnicite.valueOf(entity.getStatutUnicite())
+                StatutUnicite.valueOf(entity.getStatutUnicite()),
+                NiveauDifficulte.valueOf(entity.getDifficulte()),
+                entity.getBudgetIndicesMax(),
+                entity.getScoreDifficulte()
         );
     }
 }

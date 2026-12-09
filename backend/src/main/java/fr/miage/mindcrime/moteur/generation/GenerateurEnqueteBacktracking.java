@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -47,13 +46,22 @@ public class GenerateurEnqueteBacktracking {
     );
 
     private final VerificateurUnicite verificateur;
+    private final SelecteurIndicesBranchAndBound selecteurIndices;
 
     public GenerateurEnqueteBacktracking() {
         this(new VerificateurUnicite());
     }
 
     public GenerateurEnqueteBacktracking(VerificateurUnicite verificateur) {
+        this(verificateur, new SelecteurIndicesBranchAndBound(verificateur));
+    }
+
+    public GenerateurEnqueteBacktracking(
+            VerificateurUnicite verificateur,
+            SelecteurIndicesBranchAndBound selecteurIndices
+    ) {
         this.verificateur = verificateur;
+        this.selecteurIndices = selecteurIndices;
     }
 
     public Map<String, Set<String>> grapheLieuxParDefaut() {
@@ -108,14 +116,28 @@ public class GenerateurEnqueteBacktracking {
 
         VeriteTerrain verite = new VeriteTerrain(coupable.id(), presences);
         List<Indice> poolIndices = construirePoolIndices(suspects, lieux, creneaux, crime, verite, random);
-        List<Indice> indicesSelectionnes = selectionnerIndicesGlouton(
+        ResultatSelection selection = selecteurIndices.selectionner(
                 suspects,
                 crime,
                 poolIndices,
                 graphe,
-                coupable.id()
+                coupable.id(),
+                parametres.difficulte(),
+                parametres.budgetIndicesMax()
         );
 
+        if (!selection.trouve()) {
+            return new ResultatGeneration(
+                    StatutUnicite.BUDGET_INSUFFISANT,
+                    null,
+                    compteurNoeuds[0],
+                    selection.noeudsExplores(),
+                    selection.branchesElaguees(),
+                    0
+            );
+        }
+
+        List<Indice> indicesSelectionnes = selection.indices();
         List<Indice> visibles = indicesSelectionnes.stream().filter(Indice::visible).toList();
         StatutUnicite statut = verificateur.verifier(suspects, crime, visibles, graphe, coupable.id());
 
@@ -130,10 +152,20 @@ public class GenerateurEnqueteBacktracking {
                 creneaux,
                 indicesSelectionnes,
                 verite,
-                statut
+                statut,
+                parametres.difficulte(),
+                parametres.budgetIndicesMax(),
+                selection.scoreDifficulte()
         );
 
-        return new ResultatGeneration(statut, enquete, compteurNoeuds[0]);
+        return new ResultatGeneration(
+                statut,
+                enquete,
+                compteurNoeuds[0],
+                selection.noeudsExplores(),
+                selection.branchesElaguees(),
+                selection.scoreDifficulte()
+        );
     }
 
     private boolean assignerBacktracking(
@@ -288,65 +320,5 @@ public class GenerateurEnqueteBacktracking {
 
         Collections.shuffle(pool, random);
         return pool;
-    }
-
-    private List<Indice> selectionnerIndicesGlouton(
-            List<Suspect> suspects,
-            Crime crime,
-            List<Indice> pool,
-            Map<String, Set<String>> graphe,
-            String coupableId
-    ) {
-        Set<String> compatibles = new LinkedHashSet<>();
-        for (Suspect s : suspects) {
-            compatibles.add(s.id());
-        }
-
-        List<Indice> resultat = new ArrayList<>(pool);
-        Set<Integer> indicesVisiblesIdx = new LinkedHashSet<>();
-
-        while (compatibles.size() > 1) {
-            int meilleurIdx = -1;
-            int meilleurGain = 0;
-
-            for (int i = 0; i < resultat.size(); i++) {
-                if (indicesVisiblesIdx.contains(i)) {
-                    continue;
-                }
-                Indice candidat = resultat.get(i);
-                if (candidat.suspectId().equals(coupableId)
-                        && verificateur.elimineSuspect(candidat, crime, graphe)) {
-                    continue;
-                }
-                if (compatibles.contains(candidat.suspectId())
-                        && !candidat.suspectId().equals(coupableId)
-                        && verificateur.elimineSuspect(candidat, crime, graphe)) {
-                    meilleurIdx = i;
-                    meilleurGain = 1;
-                    break;
-                }
-            }
-
-            if (meilleurIdx == -1 || meilleurGain == 0) {
-                break;
-            }
-
-            indicesVisiblesIdx.add(meilleurIdx);
-            compatibles.remove(resultat.get(meilleurIdx).suspectId());
-        }
-
-        for (int i = 0; i < resultat.size(); i++) {
-            Indice ind = resultat.get(i);
-            if (!indicesVisiblesIdx.contains(i) && ind.type() == TypeIndice.INDICE_MATERIEL) {
-                indicesVisiblesIdx.add(i);
-                break;
-            }
-        }
-
-        List<Indice> finalList = new ArrayList<>();
-        for (int i = 0; i < resultat.size(); i++) {
-            finalList.add(resultat.get(i).avecVisibilite(indicesVisiblesIdx.contains(i)));
-        }
-        return finalList;
     }
 }
