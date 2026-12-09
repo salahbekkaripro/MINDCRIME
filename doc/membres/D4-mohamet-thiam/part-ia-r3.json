@@ -1,0 +1,84 @@
+{
+  "membre": {
+    "id": "D4",
+    "nom": "Mohamet THIAM",
+    "github": "mht-thiam11"
+  },
+  "version": "v0.2.0",
+  "feature": "D4-B — Mode Alibi : le détective choisit ses questions par expectimax",
+  "statut": "Estimations du membre après implémentation et vérifications locales de D4-B (164 tests verts, démonstration jouée).",
+  "axes": [
+    {
+      "nom": "Code",
+      "ia": 85,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "Les 4 couches, le cœur de l'expectimax (valeurMax, valeurHasard) et l'écran écrits par Claude ; appliqués, compilés et vérifiés par moi. Dépasse le plafond."
+    },
+    {
+      "nom": "Tests",
+      "ia": 80,
+      "objectif": 50,
+      "plafond": 60,
+      "justification": "Tests JUnit et MockMvc écrits par Claude ; lancés par moi (164 tests verts sur le projet). Dépasse le plafond."
+    },
+    {
+      "nom": "CI/CD",
+      "ia": null,
+      "objectif": 60,
+      "plafond": 80,
+      "justification": "Non applicable : la conteneurisation (Dockerfile, compose.yaml) existait déjà sur develop ; je l'ai seulement utilisée pour vérifier D4-B (axe Validation)."
+    },
+    {
+      "nom": "Rédaction",
+      "ia": 70,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "Fiche et dossier rédigés par Claude, relus par une IA sans contexte puis par moi."
+    },
+    {
+      "nom": "Débogage",
+      "ia": 40,
+      "objectif": 50,
+      "plafond": 70,
+      "justification": "Seul blocage (Maven absent du terminal) résolu avec Claude en utilisant mvnw.cmd."
+    },
+    {
+      "nom": "Validation",
+      "ia": 15,
+      "objectif": 10,
+      "plafond": 20,
+      "justification": "Compilation, tests, build du front, application lancée et parties de démonstration jouées par moi."
+    },
+    {
+      "nom": "Algorithmique",
+      "ia": 55,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Expectimax choisi en équipe dès R1 ; modèle du joueur, utilité et comparaison avec glouton, entropie et minimax proposés par Claude. Dépasse le plafond."
+    },
+    {
+      "nom": "Spécification",
+      "ia": 50,
+      "objectif": 20,
+      "plafond": 40,
+      "justification": "Règles du mode Alibi (3 questions, preuves cachées, verdict) proposées par Claude à partir de mon idée, validées par moi. Dépasse le plafond."
+    },
+    {
+      "nom": "Conception",
+      "ia": 55,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Découpage proposé par Claude en réutilisant celui de D4-A. Dépasse le plafond."
+    },
+    {
+      "nom": "Idéation",
+      "ia": 10,
+      "objectif": 10,
+      "plafond": 30,
+      "justification": "Mode Alibi (le joueur incarne le suspect) : mon idée de R1."
+    }
+  ],
+  "methode": "Estimation individuelle à justifier à partir des tâches réellement effectuées ; null signifie non renseigné ou non applicable, jamais 0 % par défaut.",
+  "mode": "bilan"
+}
