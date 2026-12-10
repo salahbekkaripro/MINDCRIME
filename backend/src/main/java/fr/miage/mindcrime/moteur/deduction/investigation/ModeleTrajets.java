@@ -1,10 +1,13 @@
 package fr.miage.mindcrime.moteur.deduction.investigation;
 
-import fr.miage.mindcrime.moteur.interrogatoire.Plan;
 import java.util.*;
 
 /** Modèle contrefactuel public : aucun coupable réel ni position réelle en entrée. */
 public final class ModeleTrajets {
+    public record Reseau(List<String> lieux, java.util.function.ToIntBiFunction<String,String> minutes) {
+        public Reseau { lieux=List.copyOf(lieux); Objects.requireNonNull(minutes); }
+        public int trajet(String a,String b) { return minutes.applyAsInt(a,b); }
+    }
     public record Condition(String suspect, int instant, Set<String> lieux, boolean presence) {
         public Condition { lieux = Set.copyOf(lieux); }
     }
@@ -16,7 +19,7 @@ public final class ModeleTrajets {
     private final long budget;
     public ModeleTrajets(long budget) { this.budget = budget; }
 
-    public Resultat calculer(List<String> suspects, Plan plan, List<Integer> horaires,
+    public Resultat calculer(List<String> suspects, Reseau plan, List<Integer> horaires,
                              String lieuCrime, int instantCrime, List<Condition> conditions) {
         visites = 0;
         if (conditions.stream().anyMatch(c -> !suspects.contains(c.suspect()) || !horaires.contains(c.instant())
@@ -55,7 +58,7 @@ public final class ModeleTrajets {
     }
     public static String id(String suspect, int instant) { return "VERIF-" + suspect + "-" + instant; }
     private void enumerer(int t, List<String> chemin, List<List<String>> routes, String personne,
-                          String hypothese, Plan plan, List<Integer> horaires, String crime, int instantCrime,
+                          String hypothese, Reseau plan, List<Integer> horaires, String crime, int instantCrime,
                           List<Condition> conditions) {
         if (++visites > budget || Thread.currentThread().isInterrupted()) throw new Limite();
         if (t == horaires.size()) { routes.add(List.copyOf(chemin)); return; }

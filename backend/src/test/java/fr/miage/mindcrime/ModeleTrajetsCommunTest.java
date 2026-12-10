@@ -5,7 +5,10 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 class ModeleTrajetsCommunTest {
-    private Plan plan() { return new Plan(List.of("A","B","C")).relier("A","B",60).relier("A","C",60).relier("B","C",60); }
+    private ModeleTrajets.Reseau plan() {
+        var p=new Plan(List.of("A","B","C")).relier("A","B",60).relier("A","C",60).relier("B","C",60);
+        return new ModeleTrajets.Reseau(p.lieux(),p::trajet);
+    }
     @Test void gainConditionnelPrendEnComptePlusieursReponsesParHypothese() {
         var r=new ModeleTrajets(10000).calculer(List.of("S1","S2"),plan(),List.of(1200,1260,1320),"A",1260,List.of());
         assertTrue(r.exhaustive());assertEquals(List.of("S1","S2"),r.candidats());

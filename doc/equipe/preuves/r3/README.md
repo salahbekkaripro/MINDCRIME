@@ -41,6 +41,10 @@ l’absence d’attestation temporelle dans le contexte D5 alors que le modèle 
 vérifié D3. Ces cas ont été corrigés dans le raccordement. Aucun contrôle existant
 n’a été désactivé pour obtenir le succès.
 
+Le modèle de trajectoires D5 est aussi compilé seul avec `javac --release 21`,
+sans les classes des autres domaines : son réseau est un contrat Java public,
+alimenté par l’adaptateur D3.
+
 ## Frontend et parcours réel
 
 ```bash

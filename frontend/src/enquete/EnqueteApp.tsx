@@ -153,7 +153,7 @@ export function EnqueteApp() {
       </>}
       {erreur && <p className="error" role="alert">{erreur}</p>}
       <details className="jeu-ateliers"><summary>Parcours autonomes</summary><nav>
-        <a href="/generation.html">Génération</a><a href="/temoignages.html">Témoignages</a><a href="/chronologies.html">Chronologies</a><a href="/generation.html#interrogatoire">Interrogatoire d’exemple</a><a href="/deductions.html">Déduction d’exemple</a>
+        <a href="/generation.html">Génération</a><a href="/temoignages.html">Témoignages</a><a href="/chronologies.html">Chronologies</a><a href="/generation.html#interrogatoire">Interrogatoire d’exemple</a><a href="/deductions.html">Déduction d’exemple</a><a href="/alibi.html">Alibi d’exemple</a>
       </nav></details>
     </main>
   </>;

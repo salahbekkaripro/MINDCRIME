@@ -33,9 +33,11 @@ public final class ContexteDeductionR3 {
             catch(IllegalArgumentException ex) { connus=false; }
         }
         boolean contradiction = coherence.decision()==DecisionCoherence.UNSAT;
+        var planPublic = new ScenarioPartieLiee().plan(visible,reseau);
+        var reseauModele = new ModeleTrajets.Reseau(planPublic.lieux(),planPublic::trajet);
         var modele = !connus || contradiction ? new ModeleTrajets.Resultat(false,List.of(),List.of(),0)
                 : new ModeleTrajets(100000).calculer(visible.suspects().stream().map(s->s.id()).toList(),
-                    new ScenarioPartieLiee().plan(visible,reseau),visible.creneaux().stream().map(c->PartieLiee.minutes(c.ordre())).toList(),
+                    reseauModele,visible.creneaux().stream().map(c->PartieLiee.minutes(c.ordre())).toList(),
                     visible.crime().lieuId(),PartieLiee.minutes(visible.crime().creneau().ordre()),conditions);
         var references = new LinkedHashSet<String>();
         faits.declarations().forEach(d->references.add(d.id().toString())); references.add("CRIME");
