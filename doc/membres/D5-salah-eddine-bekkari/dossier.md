@@ -43,3 +43,9 @@ python3 -B doc/membres/D5-salah-eddine-bekkari/outils/generer_fiche.py
 
 Actualisation documentaire du 1er décembre 2026 avec Codex, sur consignes de
 l'utilisateur. Les rendus et releases déjà publiés ne sont pas remplacés.
+
+## Contribution suivante : R3
+
+La [fiche D5-B](features/v0.2.0-F10-prochain-indice.md) décrit le choix du prochain
+indice par gain d’information, implémenté en parcours autonome. Le
+[bilan R3 séparé](r3/rapport.md) ne remplace ni ce dossier R2 ni ses estimations IA.

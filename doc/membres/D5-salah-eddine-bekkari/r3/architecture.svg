@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="511.27559055118115" height="282" preserveAspectRatio="xMinYMin meet" viewBox="0 0 511 282" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="511.27559055118115" height="282"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-282)" style="clip-path: url(#clip)">
+		<g transform="">
+			<path d="M 256,238 L 256,205 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="256 205, 259.0448 211.3031, 252.9552 211.3031" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<path d="M 256,168 L 256,135 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="256 135, 259.0448 141.3031, 252.9552 141.3031" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<path d="M 180,116 L 152,116 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="152 116, 158.3031 112.9552, 158.3031 119.0448" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<path d="M 332,116 L 360,116 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="360 116, 353.6969 119.0448, 353.6969 112.9552" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<path d="M 215,98 L 76,49 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="76 49, 82.95686 48.22401, 80.9323 53.96713" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<path d="M 256,98 L 256,49 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="256 49, 259.0448 55.30313, 252.9552 55.30313" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(9%,21%,30%); fill-rule: evenodd;"/>
+			<path d="M 360,30 L 332,30 Z" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.9; stroke-dasharray: 4, 3;"/>
+			<polygon points="332 30, 338.3031 26.95524, 338.3031 33.04476" style="stroke: rgb(9%,21%,30%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="180" y="238" width="152" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="221.031396484375" y="261" style="font-family: Body-Bold; font-size: 7.8px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,522) scale(1,-1)">InvestigationD5</text>
+			<path d="M 185,256 L 327,256 Z" style="stroke: rgb(78%,87%,87%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="228.8666259765625" y="244" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,488) scale(1,-1)">« React » écran</text>
+			<rect x="180" y="168" width="152" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="199.00439453125" y="191" style="font-family: Body-Bold; font-size: 7.8px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,382) scale(1,-1)">InvestigationD5Controller</text>
+			<path d="M 185,186 L 327,186 Z" style="stroke: rgb(78%,87%,87%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="240.5710205078125" y="174" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,348) scale(1,-1)">API REST</text>
+			<rect x="180" y="98" width="152" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="210.769140625" y="121" style="font-family: Body-Bold; font-size: 7.8px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,242) scale(1,-1)">ServiceInvestigation</text>
+			<path d="M 185,116 L 327,116 Z" style="stroke: rgb(78%,87%,87%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="234.4054931640625" y="104" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,208) scale(1,-1)">coordination</text>
+			<rect x="0" y="98" width="152" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="37.811230468750004" y="121" style="font-family: Body-Bold; font-size: 7.8px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,242) scale(1,-1)">MoteurDeduction</text>
+			<path d="M 5,116 L 147,116 Z" style="stroke: rgb(78%,87%,87%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="37.0476806640625" y="104" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,208) scale(1,-1)">candidats et motifs R2</text>
+			<rect x="360" y="98" width="152" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="401.5474609375" y="121" style="font-family: Body-Bold; font-size: 7.8px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,242) scale(1,-1)">ClasseurIndices</text>
+			<path d="M 365,116 L 507,116 Z" style="stroke: rgb(78%,87%,87%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="401.1950927734375" y="104" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,208) scale(1,-1)">gain de Shannon R3</text>
+			<rect x="0" y="12" width="152" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="24.762988281250003" y="35" style="font-family: Body-Bold; font-size: 7.8px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,70) scale(1,-1)">CatalogueInvestigation</text>
+			<path d="M 5,30 L 147,30 Z" style="stroke: rgb(78%,87%,87%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="25.078808593749997" y="18" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,36) scale(1,-1)">« interface » modèle autorisé</text>
+			<rect x="180" y="12" width="152" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="215.33564453125" y="35" style="font-family: Body-Bold; font-size: 7.8px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,70) scale(1,-1)">PortInvestigations</text>
+			<path d="M 185,30 L 327,30 Z" style="stroke: rgb(78%,87%,87%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="217.5193603515625" y="18" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,36) scale(1,-1)">« interface » stockage</text>
+			<rect x="360" y="12" width="152" height="37" rx="5" ry="5" style="stroke: rgb(0%,56%,58%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,96%,96%); fill-rule: evenodd;"/>
+			<text x="395.314697265625" y="35" style="font-family: Body-Bold; font-size: 7.8px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,70) scale(1,-1)">InvestigationsJdbc</text>
+			<path d="M 365,30 L 507,30 Z" style="stroke: rgb(78%,87%,87%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="394.7566650390625" y="18" style="font-family: Body; font-size: 6.9px;fill: rgb(9%,21%,30%); stroke:none;" transform="translate(0,36) scale(1,-1)">adaptateur de stockage</text>
+		</g>
+	</g>
+</svg>
