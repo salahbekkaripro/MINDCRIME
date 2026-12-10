@@ -28,7 +28,9 @@ public class ConfigurationSecurite {
         // Protéger le parcours D2, sans changer le contrat public existant de D1.
         http.securityMatcher("/api/v1/enquetes-jeu/**", "/api/v1/enquetes-jeu", "/api/v1/session", "/api/v1/parties/*/referentiel",
                         "/api/v1/parties/*/temoignages", "/api/v1/parties/*/temoignages/**",
-                        "/api/v1/parties/*/contradictions")
+                        "/api/v1/parties/*/contradictions", "/api/v1/parties/*/presences-parmi",
+                        "/api/v1/parties/*/contraintes", "/api/v1/parties/*/contraintes/**",
+                        "/api/v1/parties/*/explications/noyau-minimal")
                 .authorizeHttpRequests(acces -> acces.anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

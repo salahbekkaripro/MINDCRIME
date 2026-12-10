@@ -1,5 +1,10 @@
 import type { Session } from '../types/session';
 
+/** Le statut reste disponible pour gérer une révision obsolète, sans changer les messages existants. */
+export class ErreurApi extends Error {
+  constructor(message: string, public readonly statut: number) { super(message); }
+}
+
 /** Transport commun aux parcours ; ne dépend d'aucun calcul D1 ou D2. */
 export class ClientApi {
   private jetonCsrf = '';
@@ -10,10 +15,12 @@ export class ClientApi {
       ...options, credentials: 'same-origin', cache: 'no-store',
       headers: { Authorization: this.authorization, ...options.headers },
     });
-    const corps = await reponse.json();
-    if (!reponse.ok) throw new Error(reponse.status === 401
+    let corps;
+    try { corps = await reponse.json(); }
+    catch { throw new ErreurApi('La réponse du serveur est illisible. Actualisez le dossier puis réessayez.', reponse.status); }
+    if (!reponse.ok) throw new ErreurApi(reponse.status === 401
       ? 'Identifiant ou mot de passe incorrect.'
-      : corps.detail ?? corps.title ?? 'Le service est momentanément indisponible.');
+      : corps.detail ?? corps.title ?? 'Le service est momentanément indisponible.', reponse.status);
     return corps as T;
   }
 
