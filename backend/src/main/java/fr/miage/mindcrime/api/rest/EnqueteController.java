@@ -1,10 +1,14 @@
 package fr.miage.mindcrime.api.rest;
 
+import fr.miage.mindcrime.api.dto.AccusationResponse;
+import fr.miage.mindcrime.api.dto.AccuserSuspectRequest;
 import fr.miage.mindcrime.api.dto.CreerPartieResponse;
 import fr.miage.mindcrime.api.dto.EnqueteVisibleDto;
 import fr.miage.mindcrime.api.dto.GenererEnqueteRequest;
+import fr.miage.mindcrime.application.enqueteur.AccuserSuspectUseCase;
 import fr.miage.mindcrime.application.enqueteur.ConsulterEnqueteUseCase;
 import fr.miage.mindcrime.application.enqueteur.GenererEnqueteUseCase;
+import fr.miage.mindcrime.application.enqueteur.ResultatAccusation;
 import fr.miage.mindcrime.application.port.EnqueteRepositoryPort;
 import fr.miage.mindcrime.moteur.modele.Enquete;
 import jakarta.validation.Valid;
@@ -26,15 +30,18 @@ public class EnqueteController {
     private final EnqueteRepositoryPort repository;
     private final GenererEnqueteUseCase genererEnqueteUseCase;
     private final ConsulterEnqueteUseCase consulterEnqueteUseCase;
+    private final AccuserSuspectUseCase accuserSuspectUseCase;
 
     public EnqueteController(
             EnqueteRepositoryPort repository,
             GenererEnqueteUseCase genererEnqueteUseCase,
-            ConsulterEnqueteUseCase consulterEnqueteUseCase
+            ConsulterEnqueteUseCase consulterEnqueteUseCase,
+            AccuserSuspectUseCase accuserSuspectUseCase
     ) {
         this.repository = repository;
         this.genererEnqueteUseCase = genererEnqueteUseCase;
         this.consulterEnqueteUseCase = consulterEnqueteUseCase;
+        this.accuserSuspectUseCase = accuserSuspectUseCase;
     }
 
     @PostMapping("/parties")
@@ -53,7 +60,9 @@ public class EnqueteController {
         Enquete enquete = genererEnqueteUseCase.executer(
                 partieId,
                 req.seedOuDefaut(),
-                req.nombreSuspectsOuDefaut()
+                req.nombreSuspectsOuDefaut(),
+                req.difficulteOuDefaut(),
+                req.budgetIndicesMaxOuDefaut()
         );
         return ResponseEntity.status(HttpStatus.CREATED).body(EnqueteVisibleDto.depuisDomaine(enquete));
     }
@@ -65,5 +74,15 @@ public class EnqueteController {
     ) {
         Enquete enquete = consulterEnqueteUseCase.executer(partieId, enqueteId);
         return ResponseEntity.ok(EnqueteVisibleDto.depuisDomaine(enquete));
+    }
+
+    @PostMapping("/parties/{partieId}/enquetes/{enqueteId}/accusations")
+    public ResponseEntity<AccusationResponse> accuserSuspect(
+            @PathVariable String partieId,
+            @PathVariable String enqueteId,
+            @Valid @RequestBody AccuserSuspectRequest request
+    ) {
+        ResultatAccusation resultat = accuserSuspectUseCase.executer(partieId, enqueteId, request.suspectId());
+        return ResponseEntity.ok(AccusationResponse.depuisResultat(resultat));
     }
 }

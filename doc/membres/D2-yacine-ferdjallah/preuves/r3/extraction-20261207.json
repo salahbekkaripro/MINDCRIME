@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-07",
+  "validation": "locale",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "perimetre": "Extraction par suppression successive D2-B, sans persistance, API ou frontend R3",
+  "commande": ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml clean verify",
+  "environnement": {
+    "jdk": "23.0.2",
+    "cible_java": 21,
+    "maven": "3.9.11"
+  },
+  "build": "BUILD SUCCESS",
+  "tests_communs": {
+    "tests": 228,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suite_ajoutee": {
+    "name": "fr.miage.mindcrime.moteur.contraintes.ExtracteurNoyauMinimalTest",
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites_d2b_total": 82,
+  "exploration": {
+    "jeux": 11111,
+    "taille_max": 4,
+    "oracle": "Enumeration de tous les sous-ensembles et des positions possibles, independante de la suppression",
+    "comptabilisation": "Un seul test JUnit de la nouvelle suite"
+  },
+  "appels_assertes_par_les_tests": {
+    "entree_vide": 0,
+    "entrees_uniquement_non_exploitables": 0,
+    "ensemble_coherent_non_vide": 1,
+    "paire_incompatible": 3,
+    "triple_minimal": 4,
+    "triple_et_deux_declarations_inutiles": 6,
+    "quatre_occurrences_de_deux_identites_incompatibles": 3
+  },
+  "complexite": {
+    "m": "Candidats exploitables distincts par identifiant, m <= n",
+    "appels": "m + 1 si entree incompatible et extraction aboutie ; au plus n + 1",
+    "temps_attendu": "O(n * L + m log m + m^2 * L), donc O(n^2 * L)",
+    "memoire": "O(n * L)"
+  },
+  "checkstyle": {
+    "fichiers": 47,
+    "violations": 0
+  },
+  "jacoco_trois_nouvelles_sources": {
+    "LINE": {
+      "covered": 82,
+      "missed": 6
+    },
+    "BRANCH": {
+      "covered": 75,
+      "missed": 24
+    }
+  },
+  "compilation_isolee": {
+    "cible_java": 21,
+    "dependances_jdeps": [
+      "java.base"
+    ],
+    "perimetre": "Toutes les sources moteur/contraintes"
+  },
+  "sha256": {
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/NatureContrainte.java": "7f27bf44c400bb779957863a5fab466f28bb76c5ba3c3efb322fe58d451127b6",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationContrainte.java": "22ee32a2f86a46baac88da9fa00fbee4ec59c5d1fd646d38748e81c37409cf9c",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneContraintes.java": "f0a18a5eee62aacfafb3b0000ec35e32ed900dcfe83df81c8e3ec15767de0c49",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ContexteVerification.java": "f6dd396413c5b3267e5fd4f48e425d06a3a0c87dc985f839e8735a5145ab76ab",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DecisionCoherence.java": "1d9badb98a3c8246f68526db6da5190b74a162eb55ce4fd3685cbc49af9954fd",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatCoherence.java": "f133dd1a0aca09c068567a1aa8f573feb39668f8e598a85f1b6fd4757ae0d3f4",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerificateurCoherenceDomaines.java": "ada792aecc94e331ee3040850b0a2b526b4041b4df514c9e817a2f142509647b",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/StatutExtraction.java": "d7296ca3687fcbff9eb1468b29c8eba796482a96e811480e865de7206bc9ad7a",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatExtraction.java": "6a4b34840d9e02ed05895591e6bc12795edc3a4a8ca1ef3d2e6bd4eb5f70dca2",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ExtracteurNoyauMinimal.java": "b2ff075ee8df8ef4f1a7714164863b0cb479890911e7d182341b7fa71703703e",
+    "backend/src/test/java/fr/miage/mindcrime/moteur/contraintes/ExtracteurNoyauMinimalTest.java": "7aafb6566de27d8d99ff8017072a5b4f5e80f8c0c45d350f685fae1dfbae5eeb",
+    "backend/src/test/java/fr/miage/mindcrime/moteur/contraintes/ModeleContraintesTest.java": "c25edd2423421476b210ce3152ff308e50fa6f3bcc7526a9f009a8441136b67d",
+    "backend/src/test/java/fr/miage/mindcrime/moteur/contraintes/VerificateurCoherenceDomainesTest.java": "3d3e276803934e8f1b8c53d308b0d4933cd61606c8d59db7a6baec8931728974"
+  },
+  "limites": [
+    "Minimalite par inclusion, pas taille minimum globale ni unicite",
+    "Aucun noyau provisoire publie en cas d interruption",
+    "Pas de CI distante de ces ajouts locaux",
+    "Pas de benchmark de performance"
+  ]
+}

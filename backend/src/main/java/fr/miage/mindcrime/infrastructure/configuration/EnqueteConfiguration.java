@@ -1,5 +1,6 @@
 package fr.miage.mindcrime.infrastructure.configuration;
 
+import fr.miage.mindcrime.application.enqueteur.AccuserSuspectUseCase;
 import fr.miage.mindcrime.application.enqueteur.ConsulterEnqueteUseCase;
 import fr.miage.mindcrime.application.enqueteur.GenererEnqueteUseCase;
 import fr.miage.mindcrime.application.port.EnqueteRepositoryPort;
@@ -28,6 +29,11 @@ public class EnqueteConfiguration {
     @Bean
     public ConsulterEnqueteUseCase consulterEnqueteUseCase(EnqueteRepositoryPort repository) {
         return new ConsulterEnqueteUseCase(repository);
+    }
+
+    @Bean
+    public AccuserSuspectUseCase accuserSuspectUseCase(EnqueteRepositoryPort repository) {
+        return new AccuserSuspectUseCase(repository);
     }
 
     @Bean
