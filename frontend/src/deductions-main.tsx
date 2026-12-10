@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { InvestigationD5 } from './InvestigationD5';
 import { Deductions } from './Deductions';
 import { InterrogatoireExemple } from './InterrogatoireExemple';
 import './styles.css';
@@ -24,6 +25,7 @@ function Page() {
       <header><h1>MINDCRIME · Hypothèses et déductions</h1>
         <p>Le moteur conserve les scénarios possibles et explique les éliminations certaines.</p></header>
       <p>Les exemples ci-dessous sont des scénarios fictifs autonomes. Ils ne correspondent pas aux parties des autres parcours.</p>
+      <InvestigationD5/>
       <section className="panel">
         <form onSubmit={e => { e.preventDefault(); setSelection(id.trim()); }}>
           <label>Partie de démonstration <select value={id} onChange={e => setId(e.target.value)}>

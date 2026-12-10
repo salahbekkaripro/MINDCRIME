@@ -26,7 +26,8 @@ public class ConfigurationSecurite {
     }
     @Bean SecurityFilterChain securite(HttpSecurity http) throws Exception {
         // Protéger le parcours D2, sans changer le contrat public existant de D1.
-        http.securityMatcher("/api/v1/enquetes-jeu/**", "/api/v1/enquetes-jeu", "/api/v1/session", "/api/v1/parties/*/referentiel",
+        http.securityMatcher("/api/v1/enquetes-jeu-r3", "/api/v1/enquetes-jeu-r3/**", "/api/v1/d5/investigations", "/api/v1/d5/investigations/**",
+                        "/api/v1/enquetes-jeu/**", "/api/v1/enquetes-jeu", "/api/v1/session", "/api/v1/parties/*/referentiel",
                         "/api/v1/parties/*/temoignages", "/api/v1/parties/*/temoignages/**",
                         "/api/v1/parties/*/contradictions", "/api/v1/parties/*/presences-parmi",
                         "/api/v1/parties/*/contraintes", "/api/v1/parties/*/contraintes/**",

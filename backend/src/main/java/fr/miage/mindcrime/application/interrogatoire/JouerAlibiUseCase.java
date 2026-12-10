@@ -47,7 +47,11 @@ public class JouerAlibiUseCase {
     }
 
     public PartieAlibi demarrer() {
-        PartieAlibi vide = new PartieAlibi(UUID.randomUUID().toString(), suspect.id(), List.of(),
+        return demarrer(UUID.randomUUID().toString());
+    }
+
+    public PartieAlibi demarrer(String partieId) {
+        PartieAlibi vide = new PartieAlibi(partieId, suspect.id(), List.of(),
                 QUESTIONS_PAR_PARTIE, null, 0, StatutAlibi.EN_COURS, null);
         return parties.enregistrer(questionSuivante(vide, List.of(), QUESTIONS_PAR_PARTIE));
     }

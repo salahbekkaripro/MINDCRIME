@@ -1,0 +1,83 @@
+{
+  "membre": {
+    "id": "D5",
+    "nom": "Salah-Eddine BEKKARI",
+    "github": "salahbekkaripro"
+  },
+  "version": "v0.2.0",
+  "feature": "Choisir le prochain indice à examiner",
+  "statut": "Implémentation autonome du 9 décembre 2026 proposée pour intégration vers develop. Interventions documentées ; parts R3 non chiffrées, sans reprise des taux R2.",
+  "axes": [
+    {
+      "nom": "Code",
+      "ia": null,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "Codex a généré le classeur, le service, les ports, le stockage JDBC, la migration additive, le contrôleur et le composant React. Les moteurs R2 sont réutilisés ; aucune saisie manuelle de ce nouveau code n’est attestée ici. Codex a ajouté la présentation explicative des groupes et la projection des motifs R2, à la demande de l’utilisateur."
+    },
+    {
+      "nom": "Tests",
+      "ia": null,
+      "objectif": 50,
+      "plafond": 60,
+      "justification": "Codex a écrit les onze nouveaux tests JUnit répartis en quatre classes et exécuté les tests ciblés incluant la régression R2. Les cas couvrent calcul, HTTP, persistance, concurrence et informations manquantes. Les ajouts vérifient les explications sans fuite et comparent cinq scénarios Shannon/minimax/hasard avec des espérances exactes."
+    },
+    {
+      "nom": "CI/CD",
+      "ia": null,
+      "objectif": 60,
+      "plafond": 80,
+      "justification": "Aucun workflow CI/CD modifié ou exécuté à distance pour cette contribution locale. Les builds locaux sont décrits dans les preuves."
+    },
+    {
+      "nom": "Rédaction",
+      "ia": null,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "Codex a rédigé la fiche, le bilan Markdown et les preuves à partir de la demande et des choix de l’utilisateur. Aucune relecture humaine du texte final n’est présumée. Le rapport R3 a été complété à la demande de l’utilisateur avec le prévu/réalisé, l’architecture, les contrats et le bilan de session. Codex a ensuite généré le PDF individuel R3 depuis le Markdown, avec trois captures, diagramme et araignée, puis inspecté la mise en page."
+    },
+    {
+      "nom": "Débogage",
+      "ia": null,
+      "objectif": 50,
+      "plafond": 70,
+      "justification": "Codex a corrigé une attente de statut HTTP dans un test, nettoyé des classes locales obsolètes et renforcé le traitement des prédictions manquantes. La sécurité CSRF et les contrôles existants sont conservés."
+    },
+    {
+      "nom": "Validation",
+      "ia": null,
+      "objectif": 10,
+      "plafond": 20,
+      "justification": "Codex a exécuté les tests, le build et le parcours Chromium. L’utilisateur a déclaré un retour favorable de D2 sur la conception ; cela ne vaut pas revue du code final. Salah-Eddine a ensuite confirmé le lancement et l’accès au panneau R3 dans la conversation, sans décrire tous les cas du parcours manuel."
+    },
+    {
+      "nom": "Algorithmique",
+      "ia": null,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Codex a proposé et implémenté le classement par entropie de Shannon prévu par le plan R1, puis adapté la somme pour préserver le départage stable et le coût annoncé. Le backtracking R2 est réutilisé. Le comparatif ajouté par Codex distingue gain de Shannon, minimax et moyenne exacte du hasard ; il expose un contre-exemple à la minimisation du nombre moyen de candidats."
+    },
+    {
+      "nom": "Spécification",
+      "ia": null,
+      "objectif": 20,
+      "plafond": 40,
+      "justification": "L’utilisateur a demandé le D5 R3 conforme au plan R1, sélectionné le parcours autonome interactif et les vérifications ciblées. Codex a détaillé les contrats et critères."
+    },
+    {
+      "nom": "Conception",
+      "ia": null,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Codex a proposé la séparation moteur/service/ports/adaptateurs et les garanties de révision, de secret et de reprise. L’utilisateur a signalé l’avis favorable de D2 sur la conception."
+    },
+    {
+      "nom": "Idéation",
+      "ia": null,
+      "objectif": 10,
+      "plafond": 30,
+      "justification": "Le choix du prochain indice par gain d’information vient du plan universitaire R1 ; l’utilisateur a demandé sa réalisation au R3. Codex a proposé le scénario de démonstration interactif."
+    }
+  ],
+  "methode": "Périmètre : nouvelle feature D5-B R3, distinct du R2. Les interventions sont décrites à partir de cette session ; aucun chronométrage ou calcul de pourcentage n’a été réalisé. null indique non renseigné ou non applicable, pas 0 %. Objectifs/plafonds repris du modèle commun comme références prévisionnelles, sans attester leur respect."
+}

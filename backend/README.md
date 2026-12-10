@@ -158,6 +158,13 @@ publications ultérieures sont distinguées dans les guides actuels.
 
 ## D5 — Hypothèses et déductions expliquées
 
+Le panneau **R3 · Quel indice examiner ?** de `/deductions.html` ajoute un parcours
+autonome : connexion demo, nouvelle investigation, classement des indices par gain
+d'information, examen puis reprise en base. Les exemples R2 ci-dessous sont
+conservés. Le scénario R3 est fictif et distinct du jeu commun ; voir la
+[fiche D5-B](../doc/membres/D5-salah-eddine-bekkari/features/v0.2.0-F10-prochain-indice.md)
+et les [vérifications R3](../doc/membres/D5-salah-eddine-bekkari/preuves/r3/README.md).
+
 Le moteur D5 effectue une recherche en profondeur avec retour arrière, élagage
 certain et budget de nœuds. Il distingue scénarios compatibles, non résolus et
 éliminations expliquées ; une recherche incomplète ne prouve jamais l’unicité.
@@ -224,3 +231,15 @@ parties et leurs migrations ; elle ne fabrique pas de positions historiques manq
 Ce raccordement reste un parcours local à compte unique. Aucun nouveau test
 d’intégration n’est ajouté ni exécuté localement à la demande de l’utilisateur.
 Les builds sont vérifiés et la CI existante s’exécute normalement lors du push.
+
+## Parcours collectif R3
+
+L’accueil utilise `/api/v1/enquetes-jeu-r3` avec une Partie commune, les modes
+Enquête/Alibi, difficulté et budget D1, faits D2-B, trajets D3, interrogatoires et
+expectimax D4, puis déduction et recommandation D5. Les anciennes API restent
+accessibles pour leurs exemples ; les routes publiques D1/D4 refusent les parties
+R3 liées pour préserver leur contrôle d’accès.
+
+Les [contrats R3](../doc/equipe/INTEGRATION_R3.md) expliquent les migrations, les
+anciennes bases D1 et la procédure de reprise sur copie. Les preuves du parcours
+et les commandes sont dans [le bilan de validation](../doc/equipe/preuves/r3/README.md).

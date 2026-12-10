@@ -11,9 +11,15 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-@RestControllerAdvice(assignableTypes = EnqueteJeuController.class)
+@RestControllerAdvice(assignableTypes = {EnqueteJeuController.class, ParcoursR3Controller.class})
 @Order(Ordered.HIGHEST_PRECEDENCE)
 class ErreursEnqueteJeu {
+    @ExceptionHandler({fr.miage.mindcrime.application.enquetecommune.ServiceParcoursR3.Conflit.class,
+            fr.miage.mindcrime.application.alibi.RevisionContraintesDepassee.class,
+            fr.miage.mindcrime.application.interrogatoire.PartieAlibiTermineeException.class})
+    ProblemDetail conflit(RuntimeException e) { return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,e.getMessage()); }
+    @ExceptionHandler(fr.miage.mindcrime.application.enqueteur.GenerationEnqueteException.class)
+    ProblemDetail generation() { return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY,"La difficulté et le budget demandés ne permettent pas cette génération."); }
     @ExceptionHandler(ContexteInaccessible.class) ProblemDetail absente() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "Partie absente ou inaccessible.");
     }

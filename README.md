@@ -24,6 +24,11 @@ L’application s’ouvre sur **http://127.0.0.1:8080/**.
 Le compte de démonstration est **`demo` / `mindcrime-demo`**.
 Choisir l’une des méthodes suivantes.
 
+Le parcours commun propose deux modes : **Enquête** (détective) et **Alibi**
+(suspect). La difficulté et le budget viennent de D1 ; les déclarations, trajets,
+explications et recommandations utilisent la même partie. Les exemples autonomes
+restent accessibles en bas de l’écran. Voir le [raccordement R3](doc/equipe/INTEGRATION_R3.md).
+
 ### Sur votre poste, avec le script
 
 Prérequis : **Linux/Bash, JDK 21 ou plus récent, Node.js 22.12+ et npm**.
