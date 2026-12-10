@@ -15,7 +15,10 @@ public record EnqueteVisibleDto(
         List<SuspectDto> suspects,
         List<LieuDto> lieux,
         List<IndiceVisibleDto> indicesVisibles,
-        String statutUnicite
+        String statutUnicite,
+        String difficulte,
+        int budgetIndicesMax,
+        int scoreDifficulte
 ) {
     public static EnqueteVisibleDto depuisDomaine(Enquete enquete) {
         Map<String, String> nomsLieux = enquete.lieux().stream()
@@ -55,7 +58,10 @@ public record EnqueteVisibleDto(
                 suspectsDto,
                 lieuxDto,
                 indicesDto,
-                enquete.statutUnicite().name()
+                enquete.statutUnicite().name(),
+                enquete.difficulte().name(),
+                enquete.budgetIndicesMax(),
+                enquete.scoreDifficulte()
         );
     }
 }
