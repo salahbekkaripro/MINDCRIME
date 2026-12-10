@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -23,6 +24,11 @@ public class ApiExceptionHandler {
                 .findFirst()
                 .orElse("Parametres de requete invalides");
         return problem(HttpStatus.BAD_REQUEST, "Parametres invalides", detail, "validation-erreur");
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ProblemDetail> handleUnreadable(HttpMessageNotReadableException ex) {
+        return problem(HttpStatus.BAD_REQUEST, "Parametres invalides", "Corps JSON invalide ou valeur non reconnue", "json-invalide");
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
