@@ -16,11 +16,11 @@ sh backend/mvnw -q -f backend/pom.xml \
   test
 ```
 
-**52 tests : zéro échec, zéro erreur, zéro ignoré**, d’après Surefire.
+**53 tests : zéro échec, zéro erreur, zéro ignoré**, d’après Surefire.
 
 | Périmètre | Nombre |
 | --- | ---: |
-| Parcours commun R3 : D1 → D5 → D2, D4/D3, multi-lieux, droits, révisions et Alibi | 5 |
+| Parcours commun R3 : D1 → D5 → D2, D4/D3, multi-lieux, droits, révisions et Alibi | 6 |
 | Modèle de trajectoires public et information conditionnelle | 2 |
 | Reprise d’anciennes bases D1 et D5 | 2 |
 | Migrations historiques R2 | 4 |

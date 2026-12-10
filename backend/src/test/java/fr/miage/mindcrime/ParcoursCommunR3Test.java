@@ -92,6 +92,18 @@ class ParcoursCommunR3Test {
         assertTrue(analyse.get("coupableUnique").asBoolean());assertTrue(analyse.get("exhaustive").asBoolean());
         assertEquals(1,analyse.get("compatibles").size());assertEquals(0,analyse.get("nonResolus").size());
     }
+    @Test void absenceDeTrajectoireD3EstDistingueeDuManqueInformation() throws Exception {
+        var e=creer("ENQUETE");UUID id=UUID.fromString(e.get("dossier").get("partieId").asText());
+        var p=parties.chargerPrive(id,identite.acteurId()).orElseThrow();
+        var plan=new ScenarioPartieLiee().plan(p,reseaux.trouver(p.reseauId()).orElseThrow());
+        String a=null,b=null;
+        for(String x:plan.lieux())for(String y:plan.lieux())if(plan.trajet(x,y)>60){a=x;b=y;}
+        assertNotNull(a);String url=BASE+"/"+id;
+        poster(url+"/declarations",json.writeValueAsString(Map.of("suspectId","S1","instant",1200,"nature","PRESENCE","lieux",List.of(a))));
+        poster(url+"/declarations",json.writeValueAsString(Map.of("suspectId","S1","instant",1260,"nature","PRESENCE","lieux",List.of(b))));
+        assertEquals("AUCUN_CANDIDAT",poster(url+"/recommandations","{}").get("statut").asText());
+        assertEquals("AUCUN_SCENARIO",poster(url+"/deduction","{}").get("dossier").get("deduction").get("conclusion").asText());
+    }
     @Test void modeleNeLitPasLaVeritePrivee() throws Exception {
         var e=creer("ENQUETE");UUID id=UUID.fromString(e.get("dossier").get("partieId").asText());
         var p=parties.chargerPrive(id,identite.acteurId()).orElseThrow();

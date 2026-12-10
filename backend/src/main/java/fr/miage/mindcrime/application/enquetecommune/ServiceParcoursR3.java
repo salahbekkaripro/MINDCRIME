@@ -125,7 +125,7 @@ public class ServiceParcoursR3 {
             var examens=parcours.examens(id);
             var scores=calcul.modele().questions().stream().filter(q->examens.stream().noneMatch(e->e.suspect().equals(q.suspect())&&e.instant()==q.instant())).toList();
             String statut=calcul.contradiction()?"CONTRADICTIONS":!calcul.modele().exhaustive()?"INCOMPLET":
-                depenses(p)>=metadata(p).budgetIndicesMax()?"BUDGET_EPUISE":calcul.modele().candidats().size()==1?"UN_CANDIDAT":
+                calcul.modele().candidats().isEmpty()?"AUCUN_CANDIDAT":depenses(p)>=metadata(p).budgetIndicesMax()?"BUDGET_EPUISE":calcul.modele().candidats().size()==1?"UN_CANDIDAT":
                 scores.stream().noneMatch(q->q.gainBits()>1e-10)?"AUCUN_GAIN":"RECOMMANDATION";
             var recommande=statut.equals("RECOMMANDATION")?scores.stream().filter(q->q.gainBits()>1e-10).findFirst().orElseThrow().id():null;
             String texte=recommande==null?"Aucune recommandation : "+statut+". Une incertitude ne constitue pas une preuve.":
