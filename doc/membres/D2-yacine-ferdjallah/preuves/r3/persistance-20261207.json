@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-07",
+  "validation": "locale",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "branche": "yacine_ferdjallah",
+  "perimetre": "Raccordement JDBC et application D2-B ; sans API ni frontend R3",
+  "commandes": [
+    "git -c http.sslBackend=schannel fetch origin",
+    "git for-each-ref --format=%(refname) refs/remotes/origin ; git ls-tree -r --name-only <reference> -- backend/src/main/resources/db/migration",
+    ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml -Dtest=fr.miage.mindcrime.d2b.*Test,MigrationsCommunesTest test",
+    ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml clean verify",
+    "python .tools/preuve-persistance-d2b.py",
+    "git diff --check"
+  ],
+  "environnement": {
+    "jdk": "23.0.2",
+    "cible_java": 21,
+    "maven": "3.9.11",
+    "h2": "2.4.240",
+    "flyway": "11.14.1"
+  },
+  "build": "BUILD SUCCESS",
+  "tests_communs": {
+    "tests": 257,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites_ajoutees": [
+    {
+      "name": "fr.miage.mindcrime.d2b.ApplicationContraintesTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "fr.miage.mindcrime.d2b.MigrationContraintesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "fr.miage.mindcrime.d2b.PersistanceContraintesTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "fr.miage.mindcrime.d2b.RaccordementContraintesSpringTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests_ajoutes": 29,
+  "tests_d2b_total": 111,
+  "verifications": {
+    "stockage": "JDBC réel ; bases H2 uniques en mémoire et pool dédié ; fichier sous @TempDir pour migration et redémarrage",
+    "migration": "7 migrations antérieures, puis ajout de la huitième ; versions/scripts/checksums/données R2 inchangés ; redémarrage et validation Flyway",
+    "concurrence": "Écriture des deux formats suspendue ; la lecture attend le verrou et retourne les deux déclarations ensemble",
+    "donnees_privees": "Filtrées avant construction et empreinte ; modification cachée sans effet sur instantané et noyau du lecteur",
+    "erreurs": "Références, contexte, collision, rollback, limite combinée, révision obsolète, stockage indisponible et interruption",
+    "hashes_avant": {
+      "fichiers": 10,
+      "migrations": 7,
+      "bases_personnelles": 3,
+      "tous_inchanges": true
+    },
+    "moteur_precedent": {
+      "fichiers": 13,
+      "tous_inchanges": true
+    }
+  },
+  "migrations_distantes": {
+    "references": [
+      "refs/remotes/origin/HEAD",
+      "refs/remotes/origin/backup/avant-classement-rendus-20261201-091351",
+      "refs/remotes/origin/backup/avant-normalisation-20261201-095018",
+      "refs/remotes/origin/develop",
+      "refs/remotes/origin/docs/classement-rendus",
+      "refs/remotes/origin/docs/corrections-r1-d4",
+      "refs/remotes/origin/docs/d1-r2-correction",
+      "refs/remotes/origin/docs/d4-dossier-r2",
+      "refs/remotes/origin/docs/r1-d2-contradictions",
+      "refs/remotes/origin/docs/rapport-r2-v014",
+      "refs/remotes/origin/docs/reorganisation-documentation",
+      "refs/remotes/origin/docs/site-github-pages",
+      "refs/remotes/origin/docs/versions-rendus",
+      "refs/remotes/origin/feature/d4-interrogatoire",
+      "refs/remotes/origin/feature/d4-interrogatoire-v2",
+      "refs/remotes/origin/feature/d5-hypotheses-r2",
+      "refs/remotes/origin/fix/lancement-application",
+      "refs/remotes/origin/integration/parcours-commun-main",
+      "refs/remotes/origin/main",
+      "refs/remotes/origin/melissa-D3",
+      "refs/remotes/origin/mhtthiam11-patch-1",
+      "refs/remotes/origin/mhtthiam11-patch-2",
+      "refs/remotes/origin/mohamed_boughmadi",
+      "refs/remotes/origin/salah-eddine",
+      "refs/remotes/origin/yacine_ferdjallah"
+    ],
+    "nombre": 25,
+    "versions": [
+      "1",
+      "2026112401",
+      "2026112901",
+      "2026113001",
+      "2026113002",
+      "2026113003",
+      "4"
+    ],
+    "numero_ajoute": "2026120702",
+    "collision_observee": false,
+    "accord_collectif_atteste": false
+  },
+  "checkstyle": {
+    "fichiers": 54,
+    "violations": 0
+  },
+  "jacoco_sept_nouvelles_sources": {
+    "LINE": {
+      "covered": 128,
+      "missed": 8
+    },
+    "BRANCH": {
+      "covered": 54,
+      "missed": 7
+    }
+  },
+  "choix_resultats": "Recalcul à la demande sur instantané visible immuable, aucune table de noyaux ; révision SHA-256 canonique du contenu visible et du contexte",
+  "sha256": {
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/CommandeContrainte.java": "7990522771ecb20fdbb724c25833c55e99c26b43685c8ded412e0c13cf475840",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/ConsulterContraintes.java": "407bac93533965cccce96c5cb93c861066f9747fb3918784ca3d52bece78df4a",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/ExpliquerContradiction.java": "4ef0e804ed4d562eb4e3390638f4edf69503dcb8f07e11d7187c505ed3f9dcd8",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/RevisionContraintesDepassee.java": "a0c23ebd7be1b7fbc3cb836c9672d8dde61c5d5460dfeca200c5f693a582d968",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/SoumettreContrainte.java": "1085cacf71010466f65b88ff85159ea5a0070972b4b1a06e77f4fc34b8f296e8",
+    "backend/src/main/java/fr/miage/mindcrime/application/port/PortExplicationsContraintes.java": "9c3f66b45fb114fec97b4a84b862ccde1a9c3424466e626edd939b89c9936008",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/persistence/DepotContraintesJdbc.java": "88598284c71912b867c82878ac25ceec7639a3118cc5ad50bd284913558ca440",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/ApplicationContraintesTest.java": "be7f5267c4db62d809f9faca2937b6062e3d320b05fe5aa1871f89ba95d17c02",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/BaseContraintesTest.java": "8c274840cd2e87db9a3923d21cb2e4ef45f3e9b8422c2b7e9163824eb6a7e6ed",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/MigrationContraintesTest.java": "da8a04477561b2e3989ca9ea977f61b40c7b310719c79df5e9af15b1faa83ec7",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/PersistanceContraintesTest.java": "d81aac9825bff727e1a10c2336ba4f395cd503cfb8f9ee1c3cab4e16cf96a5f8",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/RaccordementContraintesSpringTest.java": "05c1250e04f2e71a681408fcdcf19cb2b3faf6a17f9e03c8fcc34676b0fbd058",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/ConfigurationApplication.java": "29a05409ef55d4a22ae92e2d3bbfb65184ff17727e02d37db988828cf978891f",
+    "backend/src/test/java/fr/miage/mindcrime/MigrationsCommunesTest.java": "045a5375be4815a2ae87afbd92727e77a4ef65f84d276163f80cc25ee575cca3",
+    "backend/pom.xml": "358ba71c15064249b5eaaf9c55aa301df1b0af75a050de9013e48b9cca2244df",
+    "config/qualite/d2-sources.txt": "3087c62d2abed0a34ff6c97330a3c9098b4ad119243de2f8ff496244a56f6bf5",
+    "backend/src/main/resources/db/migration/contraintes/V2026120702__d2_presences_parmi.sql": "98e47ae8e710ca249737cccecd3b2fe20c4695444aef5e6a217c4d31c8d0c149"
+  },
+  "limites": [
+    "Validation H2 uniquement pour cette étape, pas de test PostgreSQL",
+    "Le verrou de partie doit être respecté par toutes les voies de mutation ; pas de garantie contre SQL externe le contournant",
+    "Soumissions PUBLIC ; droits du socle D2, pas de nouvelles règles multijoueurs D4",
+    "Pas de CI distante, de benchmark, de revue de coéquipier ni de parcours web R3 validés"
+  ]
+}
