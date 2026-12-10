@@ -45,6 +45,14 @@ public class PartiesLieesJdbc implements PortPartiesLiees {
         } catch (JsonProcessingException e) { throw new IllegalStateException("Instantané non enregistrable", e); }
     }
     @Override @Transactional(readOnly = true) public Optional<PartieLiee> charger(UUID partie, UUID lecteur) {
+        var modes = jdbc.queryForList("SELECT mode_jeu FROM jeu_r3 WHERE partie_id=?",String.class,partie.toString());
+        if (modes.contains("ALIBI")) return Optional.empty();
+        var original = chargerPrive(partie,lecteur);
+        if (modes.isEmpty()) return original;
+        var reveles = jdbc.queryForList("SELECT indice_id FROM jeu_indice_revele WHERE partie_id=?",String.class,partie.toString());
+        return original.map(p -> p.avecIndices(p.indices().stream().filter(i -> reveles.contains(i.id())).toList()));
+    }
+    @Override @Transactional(readOnly = true) public Optional<PartieLiee> chargerPrive(UUID partie, UUID lecteur) {
         return jdbc.query("SELECT instantane_prive FROM jeu_partie WHERE partie_id=? AND lecteur_id=?",
                 (ligne, n) -> decoder(ligne.getString(1)), partie.toString(), lecteur).stream().findFirst();
     }

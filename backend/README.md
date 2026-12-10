@@ -231,3 +231,15 @@ parties et leurs migrations ; elle ne fabrique pas de positions historiques manq
 Ce raccordement reste un parcours local à compte unique. Aucun nouveau test
 d’intégration n’est ajouté ni exécuté localement à la demande de l’utilisateur.
 Les builds sont vérifiés et la CI existante s’exécute normalement lors du push.
+
+## Parcours collectif R3
+
+L’accueil utilise `/api/v1/enquetes-jeu-r3` avec une Partie commune, les modes
+Enquête/Alibi, difficulté et budget D1, faits D2-B, trajets D3, interrogatoires et
+expectimax D4, puis déduction et recommandation D5. Les anciennes API restent
+accessibles pour leurs exemples ; les routes publiques D1/D4 refusent les parties
+R3 liées pour préserver leur contrôle d’accès.
+
+Les [contrats R3](../doc/equipe/INTEGRATION_R3.md) expliquent les migrations, les
+anciennes bases D1 et la procédure de reprise sur copie. Les preuves du parcours
+et les commandes sont dans [le bilan de validation](../doc/equipe/preuves/r3/README.md).

@@ -20,9 +20,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AlibiController {
 
     private final JouerAlibiUseCase jouerAlibi;
+    private final AccesParcoursAutonome acces;
 
-    public AlibiController(JouerAlibiUseCase jouerAlibi) {
+    public AlibiController(JouerAlibiUseCase jouerAlibi,AccesParcoursAutonome acces) {
         this.jouerAlibi = jouerAlibi;
+        this.acces=acces;
     }
 
     @GetMapping("/scenario")
@@ -38,11 +40,13 @@ public class AlibiController {
 
     @GetMapping("/parties/{partieId}")
     public PartieAlibiDto consulter(@PathVariable String partieId) {
+        acces.verifier(partieId);
         return PartieAlibiDto.depuisDomaine(jouerAlibi.consulter(partieId));
     }
 
     @PostMapping("/parties/{partieId}/reponses")
     public PartieAlibiDto repondre(@PathVariable String partieId, @Valid @RequestBody ReponseAlibiRequest request) {
+        acces.verifier(partieId);
         return PartieAlibiDto.depuisDomaine(jouerAlibi.repondre(partieId, request.lieu()));
     }
 }

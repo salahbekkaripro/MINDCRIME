@@ -28,6 +28,9 @@ public record PartieLiee(String id, String enqueteId, long seed, String jour, Cr
                 e.veriteTerrain().coupableId(), positions, graphe);
     }
     public UUID uuid() { return UUID.fromString(id); }
+    public PartieLiee avecIndices(List<Indice> visibles) {
+        return new PartieLiee(id,enqueteId,seed,jour,crime,suspects,lieux,creneaux,visibles,coupable,positions,graphe);
+    }
     public String reseauId() { return "JEU-" + id; }
     public static int minutes(int ordre) { return 20 * 60 + ordre * 60; }
     public Instant instant(int minutes) { return LocalDate.parse(jour).atStartOfDay().plusMinutes(minutes).toInstant(ZoneOffset.UTC); }

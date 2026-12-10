@@ -31,17 +31,20 @@ public class EnqueteController {
     private final GenererEnqueteUseCase genererEnqueteUseCase;
     private final ConsulterEnqueteUseCase consulterEnqueteUseCase;
     private final AccuserSuspectUseCase accuserSuspectUseCase;
+    private final AccesParcoursAutonome acces;
 
     public EnqueteController(
             EnqueteRepositoryPort repository,
             GenererEnqueteUseCase genererEnqueteUseCase,
             ConsulterEnqueteUseCase consulterEnqueteUseCase,
-            AccuserSuspectUseCase accuserSuspectUseCase
+            AccuserSuspectUseCase accuserSuspectUseCase,
+            AccesParcoursAutonome acces
     ) {
         this.repository = repository;
         this.genererEnqueteUseCase = genererEnqueteUseCase;
         this.consulterEnqueteUseCase = consulterEnqueteUseCase;
         this.accuserSuspectUseCase = accuserSuspectUseCase;
+        this.acces = acces;
     }
 
     @PostMapping("/parties")
@@ -57,6 +60,7 @@ public class EnqueteController {
             @Valid @RequestBody(required = false) GenererEnqueteRequest request
     ) {
         GenererEnqueteRequest req = request != null ? request : new GenererEnqueteRequest(null, null);
+        acces.verifier(partieId);
         Enquete enquete = genererEnqueteUseCase.executer(
                 partieId,
                 req.seedOuDefaut(),
@@ -72,6 +76,7 @@ public class EnqueteController {
             @PathVariable String partieId,
             @PathVariable String enqueteId
     ) {
+        acces.verifier(partieId);
         Enquete enquete = consulterEnqueteUseCase.executer(partieId, enqueteId);
         return ResponseEntity.ok(EnqueteVisibleDto.depuisDomaine(enquete));
     }
@@ -82,6 +87,7 @@ public class EnqueteController {
             @PathVariable String enqueteId,
             @Valid @RequestBody AccuserSuspectRequest request
     ) {
+        acces.verifier(partieId);
         ResultatAccusation resultat = accuserSuspectUseCase.executer(partieId, enqueteId, request.suspectId());
         return ResponseEntity.ok(AccusationResponse.depuisResultat(resultat));
     }
