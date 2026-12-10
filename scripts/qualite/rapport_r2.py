@@ -15,6 +15,17 @@ D2_TESTS = {
     "fr.miage.mindcrime.ContratsAnalyseTest",
     "fr.miage.mindcrime.PersistanceDisqueTest",
     "fr.miage.mindcrime.TemoignagesApiTest",
+    "fr.miage.mindcrime.moteur.contraintes.ModeleContraintesTest",
+    "fr.miage.mindcrime.moteur.contraintes.VerificateurCoherenceDomainesTest",
+    "fr.miage.mindcrime.moteur.contraintes.ExtracteurNoyauMinimalTest",
+    "fr.miage.mindcrime.d2b.ApplicationContraintesTest",
+    "fr.miage.mindcrime.d2b.ContratNoyauMinimalTest",
+    "fr.miage.mindcrime.d2b.MigrationContraintesTest",
+    "fr.miage.mindcrime.d2b.NoyauMinimalApiTest",
+    "fr.miage.mindcrime.d2b.NoyauMinimalInterrompuApiTest",
+    "fr.miage.mindcrime.d2b.PersistanceContraintesTest",
+    "fr.miage.mindcrime.d2b.RaccordementContraintesSpringTest",
+    "fr.miage.mindcrime.d2b.RaccordementsD2BTest",
 }
 
 
@@ -99,6 +110,7 @@ def collect(target):
         "sources": sources,
         "tests_total": tests,
         "tests_suites_d2": d2_tests,
+        "suites_d2": sorted(seen),
         "checkstyle": {"files": len(checked), "violations": violations},
         "coverage_d2": totals,
         "coverage_moteur_d2": counters(moteur),
@@ -117,12 +129,13 @@ def write(result, directory):
             total = c["covered"] + c["missed"]
             rows.append(f'| {label} | {kind} | {c["covered"]}/{total} | {ratio(c)} % |')
     content = (
-        "# Mesures R2 — contribution D2\n\n"
+        "# Mesures D2 — sources courantes R2 et R3\n\n"
         f'Mesure UTC : {result["measured_at_utc"]}. HEAD : `{result["git_head"]}`. '
         f'Arbre modifié : {result["working_tree_dirty"]}. Cette mesure décrit les sources locales, pas un succès GitHub Actions.\n\n'
         f'Empreinte SHA-256 des sources D2 : `{result["d2_sources_sha256"]}`.\n\n'
-        f'{result["tests_total"]} tests réussis au total, dont {result["tests_suites_d2"]} dans les cinq suites D2 '
-        '(incluant deux scénarios de cohabitation). Zéro échec, erreur ou test ignoré.\n\n'
+        f'{result["tests_total"]} tests réussis au total, dont {result["tests_suites_d2"]} dans '
+        f'{len(result["suites_d2"])} suites D2 (R2 et D2-B/R3). Zéro échec, erreur ou test ignoré.\n\n'
+        'Les noms de fichiers r2-d2.* sont conservés pour les appels CI existants ; les mesures portent sur les sources courantes.\n\n'
         '| Périmètre | Compteur JaCoCo | Couvert/total | Taux |\n| --- | --- | --- | --- |\n'
         + "\n".join(rows)
         + f'\n\nCheckstyle : {result["checkstyle"]["files"]} fichiers D2, zéro violation des règles configurées. '
@@ -154,7 +167,7 @@ def main():
         print(f'{result["tests_total"]} tests ; D2 : {ratio(result["coverage_d2"]["LINE"])} % lignes, '
               f'{ratio(result["coverage_d2"]["BRANCH"])} % branches ; Checkstyle : 0 violation.')
     except (OSError, ValueError, ET.ParseError, KeyError) as error:
-        parser.exit(1, f"Mesure R2 refusée : {error}\n")
+        parser.exit(1, f"Mesure D2 refusée : {error}\n")
 
 
 if __name__ == "__main__":
