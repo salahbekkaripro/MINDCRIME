@@ -36,6 +36,7 @@ class ParcoursCommunR3Test {
     @Test void enqueteD1D2D3D4D5EtReprisePartagentLaMemePartie() throws Exception {
         var e=creer("ENQUETE");String id=e.get("dossier").get("partieId").asText(),url=BASE+"/"+id;
         assertEquals(0,e.get("dossier").get("enquete").get("indicesVisibles").size());assertEquals("FACILE",e.get("difficulte").asText());
+        assertEquals("NON_ANALYSE",e.get("dossier").get("enquete").get("statutUnicite").asText());
         var conseil=poster(url+"/recommandations","{}");assertEquals("RECOMMANDATION",conseil.get("statut").asText());
         var question=conseil.get("scores").get(0);assertTrue(question.get("gainBits").asDouble()>0);
         poster(url+"/deduction","{}");

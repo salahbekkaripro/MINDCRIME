@@ -43,7 +43,16 @@ public class ParcoursR3Controller {
         var publique=new Enquete(m.id(),m.partieId(),m.seed(),m.crime(),m.suspects(),m.lieux(),m.creneaux(),p.indices(),
                 new VeriteTerrain("NON_EXPOSE",Map.of()),e.dossier().deduction().map(a->a.coupableUnique()?StatutUnicite.COUPABLE_UNIQUE:StatutUnicite.SOLUTIONS_MULTIPLES)
                     .orElse(StatutUnicite.SOLUTIONS_MULTIPLES),m.difficulte(),m.budgetIndicesMax(),m.scoreDifficulte());
-        var dossier=new EtatEnqueteJeu(ancien.partieId(),ancien.jour(),EnqueteVisibleDto.depuisDomaine(publique),ancien.suspects(),ancien.lieux(),ancien.horaires(),
+        var affichage=EnqueteVisibleDto.depuisDomaine(publique);
+        String statut=e.dossier().deduction().map(a->switch(a.conclusion()) {
+            case SCENARIO_UNIQUE -> "COUPABLE_UNIQUE";
+            case PLUSIEURS_SCENARIOS -> "SOLUTIONS_MULTIPLES";
+            case AUCUN_SCENARIO -> "AUCUNE_SOLUTION";
+            case INDETERMINE -> "INDETERMINE";
+        }).orElse("NON_ANALYSE");
+        affichage=new EnqueteVisibleDto(affichage.id(),affichage.partieId(),affichage.seed(),affichage.crime(),affichage.suspects(),affichage.lieux(),
+            affichage.indicesVisibles(),statut,affichage.difficulte(),affichage.budgetIndicesMax(),affichage.scoreDifficulte());
+        var dossier=new EtatEnqueteJeu(ancien.partieId(),ancien.jour(),affichage,ancien.suspects(),ancien.lieux(),ancien.horaires(),
             ancien.temoignages(),ancien.contradictions(),ancien.reponses(),ancien.reseau(),ancien.deplacements(),ancien.deduction());
         PartieAlibiDto a=e.alibi()==null?null:PartieAlibiDto.depuisDomaine(e.alibi());
         return new Vue(dossier,e.mode().name(),m.difficulte().name(),m.budgetIndicesMax(),m.scoreDifficulte(),
