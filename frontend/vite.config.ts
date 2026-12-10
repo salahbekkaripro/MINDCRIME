@@ -11,6 +11,7 @@ export default defineConfig({
         generation: 'generation.html',
         chronologies: 'chronologies.html',
         deductions: 'deductions.html',
+        alibi: 'alibi.html',
       },
     },
   },
