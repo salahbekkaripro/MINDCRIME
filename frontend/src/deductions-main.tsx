@@ -17,6 +17,7 @@ function Page() {
       <a href="/generation.html">Génération · D1</a>
       <a href="/chronologies.html">Déplacements · D3</a>
       <a href="/generation.html#interrogatoire">Interrogatoire · D4</a>
+      <a href="/alibi.html">Alibi · D4-B</a>
       <a href="/deductions.html" aria-current="page">Hypothèses · D5</a>
     </nav>
     <main className="container">
