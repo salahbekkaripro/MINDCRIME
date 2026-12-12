@@ -1,4 +1,12 @@
-import { ReseauLieuxDto, VerificationDeplacementDto, VerifierDeplacementRequest } from "./types";
+import {
+  AccusationDto,
+  AffaireChronometreeDto,
+  EtapeEmploiDuTempsDto,
+  ReseauLieuxDto,
+  VerificationDeplacementDto,
+  VerificationEmploiDuTempsDto,
+  VerifierDeplacementRequest
+} from "./types";
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 
@@ -52,4 +60,39 @@ export async function historique(partieId: string): Promise<VerificationDeplacem
   return lire(
     await fetch(`${API_BASE}/api/v1/parties/${encodeURIComponent(partieId)}/deplacements/verifications`)
   );
+}
+
+// ---------------------------------------------------------------- D3-B
+
+export async function consulterAffaire(affaireId: string): Promise<AffaireChronometreeDto> {
+  return lire(await fetch(`${API_BASE}/api/v1/affaires-chronometrees/${encodeURIComponent(affaireId)}`));
+}
+
+export async function verifierEmploiDuTemps(
+  partieId: string,
+  reseauId: string,
+  suspect: string,
+  etapes: EtapeEmploiDuTempsDto[]
+): Promise<VerificationEmploiDuTempsDto> {
+  const reponse = await fetch(
+    `${API_BASE}/api/v1/parties/${encodeURIComponent(partieId)}/emplois-du-temps/verifications`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reseauId, suspect, etapes })
+    }
+  );
+  return lire(reponse);
+}
+
+export async function accuser(partieId: string, affaireId: string, suspectCode: string): Promise<AccusationDto> {
+  const reponse = await fetch(
+    `${API_BASE}/api/v1/parties/${encodeURIComponent(partieId)}/affaires-chronometrees/${encodeURIComponent(affaireId)}/accusations`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ suspectCode })
+    }
+  );
+  return lire(reponse);
 }

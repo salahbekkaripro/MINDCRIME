@@ -21,7 +21,8 @@ class MigrationR3RepriseTest {
         var j=jdbc(url);j.update("INSERT INTO partie(id) VALUES ('D5-EXISTANT')");
         j.update("INSERT INTO d5_investigation(id,proprietaire,catalogue,resultat_prive,revision,observations) VALUES ('D5-EXISTANT',?,'D5_DEMO_V1','Alice',0,'{}')",UUID.randomUUID().toString());
         int checksum=j.queryForObject("SELECT \"checksum\" FROM \"flyway_schema_history\" WHERE \"version\"='2026120901'",Integer.class);
-        assertEquals(3,flyway(url).migrate().migrationsExecuted);
+        // +1 : migration D3-B V2026121201 (emplois du temps).
+        assertEquals(4,flyway(url).migrate().migrationsExecuted);
         assertEquals("Alice",j.queryForObject("SELECT resultat_prive FROM d5_investigation WHERE id='D5-EXISTANT'",String.class));
         assertEquals(checksum,j.queryForObject("SELECT \"checksum\" FROM \"flyway_schema_history\" WHERE \"version\"='2026120901'",Integer.class));
         assertEquals(0,flyway(url).migrate().migrationsExecuted);
@@ -48,7 +49,8 @@ class MigrationR3RepriseTest {
         assertTrue(process.waitFor(30,TimeUnit.SECONDS));assertEquals(0,process.exitValue(),Files.readString(sortie));
         assertArrayEquals(avant,MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Path.of(origine+".mv.db"))));
         String dst="jdbc:h2:file:"+copie+";MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE";
-        assertEquals(4,flyway(dst).migrate().migrationsExecuted);
+        // +1 : migration D3-B V2026121201 (emplois du temps).
+        assertEquals(5,flyway(dst).migrate().migrationsExecuted);
         assertEquals("PARTIE-A-CONSERVER",jdbc(dst).queryForObject("SELECT id FROM partie",String.class));
         assertEquals("V2026120901__d1_difficulte_budget.sql",jdbc(src).queryForObject("SELECT \"script\" FROM \"flyway_schema_history\" WHERE \"version\"='2026120901'",String.class));
         assertEquals("V2026120902__d1_difficulte_budget.sql",jdbc(dst).queryForObject("SELECT \"script\" FROM \"flyway_schema_history\" WHERE \"version\"='2026120902'",String.class));
