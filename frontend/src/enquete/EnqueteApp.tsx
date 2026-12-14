@@ -1,3 +1,4 @@
+import { HorairesSuspect } from './HorairesSuspect';
 import { useState } from 'react';
 import { NoyauMinimalPanel } from '../d2b/NoyauMinimalPanel';
 import type { NoyauMinimal } from '../d2b/types';
@@ -128,6 +129,8 @@ export function EnqueteApp() {
                 <label>Heure d’arrivée<input type="time" required value={arriveeHeure} onChange={e => setArriveeHeure(e.target.value)}/></label>
                 <button disabled={occupe}>Vérifier le trajet</button></form>
               <ul className="jeu-liste">{etat.deplacements.map(d => <li key={d.id}><strong>{nomId(etat.suspects,d.suspect)} · {d.statut}</strong><p>{d.motif}</p></li>)}</ul>
+              <HorairesSuspect key={etat.partieId} etat={etat} occupe={occupe}
+                verifier={(personne, etapes) => effectuer(() => api.verifierHoraires(etat.partieId, personne, etapes))}/>
               <details><summary>Voir les liaisons du plan</summary><ul>{etat.reseau.liaisons.map((l,i) => <li key={i}>{nomId(etat.lieux,l.lieuA)} ↔ {nomId(etat.lieux,l.lieuB)} : {l.dureeMinutes} min</li>)}</ul></details></>}
             {onglet === 'Déductions' && <><h2>Les hypothèses de cette enquête</h2><p>Les conclusions sont conditionnelles aux indices accessibles et aux témoignages retenus. Une contradiction ou une information manquante conserve l’incertitude.</p>
               <button disabled={occupe} onClick={() => void effectuer(async () => { await api.analyser(etat.partieId); return api.etat(etat.partieId); })}>Analyser le dossier</button>
@@ -153,7 +156,7 @@ export function EnqueteApp() {
       </>}
       {erreur && <p className="error" role="alert">{erreur}</p>}
       <details className="jeu-ateliers"><summary>Parcours autonomes</summary><nav>
-        <a href="/generation.html">Génération</a><a href="/temoignages.html">Témoignages</a><a href="/chronologies.html">Chronologies</a><a href="/generation.html#interrogatoire">Interrogatoire d’exemple</a><a href="/deductions.html">Déduction d’exemple</a><a href="/alibi.html">Alibi d’exemple</a>
+        <a href="/generation.html">Génération</a><a href="/temoignages.html">Témoignages</a><a href="/chronologies.html">Chronologies</a><a href="/emplois-du-temps.html">Affaire chronométrée</a><a href="/generation.html#interrogatoire">Interrogatoire d’exemple</a><a href="/deductions.html">Déduction d’exemple</a><a href="/alibi.html">Alibi d’exemple</a>
       </nav></details>
     </main>
   </>;

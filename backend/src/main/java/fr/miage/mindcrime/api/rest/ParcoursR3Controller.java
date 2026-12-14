@@ -1,6 +1,9 @@
 package fr.miage.mindcrime.api.rest;
 
 import fr.miage.mindcrime.api.dto.*;
+import fr.miage.mindcrime.api.dto.chronologies.EtapeEmploiDuTempsDto;
+import fr.miage.mindcrime.api.dto.chronologies.VerificationEmploiDuTempsDto;
+import fr.miage.mindcrime.moteur.chronologies.EmploiDuTemps;
 import fr.miage.mindcrime.api.dto.chronologies.VerificationDeplacementDto;
 import fr.miage.mindcrime.application.enquetecommune.*;
 import fr.miage.mindcrime.application.port.IdentiteLecteur;
@@ -27,6 +30,8 @@ public class ParcoursR3Controller {
     }
     @ModelAttribute void pasDeCache(jakarta.servlet.http.HttpServletResponse reponse) { reponse.setHeader("Cache-Control","no-store"); }
     public record Creation(@Valid GenererEnqueteRequest generation,PortParcoursR3.Mode mode) { }
+    public record HoraireSuspect(@NotBlank String suspectId,
+            @NotNull @Size(min = 1, max = EmploiDuTemps.ETAPES_MAX) List<@NotNull @Valid EtapeEmploiDuTempsDto> etapes) { }
     public record Question(@NotBlank String suspectId,@Min(1200) @Max(1320) int instant) { }
     public record Declaration(@NotBlank String suspectId,@NotNull List<String> lieux,@Min(1200) @Max(1320) int instant,@NotNull NatureContrainte nature) { }
     public record Reponse(@NotBlank String lieu,@NotNull Integer questionInstant) { }
@@ -37,7 +42,7 @@ public class ParcoursR3Controller {
     public record Vue(EtatEnqueteJeu dossier,String mode,String difficulte,int budgetIndicesMax,int scoreDifficulte,
                       int budgetRestant,InstantaneContraintesReponse contraintes,ConseilR3 conseil,
                       List<ServiceParcoursR3.Piece> pieces,List<PortParcoursR3.Examen> examens,
-                      AlibiPublic alibi,ScenarioAlibiDto scenarioAlibi) { }
+                      AlibiPublic alibi,ScenarioAlibiDto scenarioAlibi, List<VerificationEmploiDuTempsDto> emploisDuTemps) { }
     private Vue vue(ServiceParcoursR3.Etat e) {
         var ancien=EtatEnqueteJeu.depuis(e.dossier());var p=e.dossier().partie();var m=e.metadonnees();
         var publique=new Enquete(m.id(),m.partieId(),m.seed(),m.crime(),m.suspects(),m.lieux(),m.creneaux(),p.indices(),
@@ -60,7 +65,9 @@ public class ParcoursR3Controller {
             InstantaneContraintesReponse.depuis(e.contraintes()),e.conseil(),e.pieces(),e.examens(),
             a==null?null:new AlibiPublic(a.statut(),a.questionsRestantes(),a.questionInstant(),a.questionLibelle(),a.reponses(),a.verdict()),
             e.scenarioAlibi()==null?null:ScenarioAlibiDto.depuisDomaine(e.scenarioAlibi(),
-                e.scenarioAlibi().suspects().stream().filter(s->s.coupable()).findFirst().orElseThrow(),JouerAlibiUseCase.QUESTIONS_PAR_PARTIE));
+                e.scenarioAlibi().suspects().stream().filter(s->s.coupable()).findFirst().orElseThrow(),JouerAlibiUseCase.QUESTIONS_PAR_PARTIE),
+            e.emploisDuTemps().stream().map(v -> VerificationEmploiDuTempsDto.depuisDomaine(v,
+                    VerificationDeplacementDto.nomsDepuis(e.dossier().reseau()))).toList());
     }
     @PostMapping ResponseEntity<Vue> creer(@Valid @RequestBody Creation c,Principal p) {
         lecteur(p);var r=c.generation()==null?new GenererEnqueteRequest(null,null):c.generation();
@@ -78,6 +85,12 @@ public class ParcoursR3Controller {
     @PostMapping("/{id}/questions") Vue interroger(@PathVariable UUID id,@Valid @RequestBody Question q,Principal p) {return vue(service.interroger(id,lecteur(p),q.suspectId(),q.instant()));}
     @PostMapping("/{id}/alibi/reponses") Vue repondre(@PathVariable UUID id,@Valid @RequestBody Reponse r,Principal p) {return vue(service.repondreAlibi(id,lecteur(p),r.lieu(),r.questionInstant()));}
     @PostMapping("/{id}/accusations") fr.miage.mindcrime.application.enqueteur.ResultatAccusation accuser(@PathVariable UUID id,@Valid @RequestBody Accusation a,Principal p) {return service.accuser(id,lecteur(p),a.suspectId());}
+    @PostMapping("/{id}/emplois-du-temps")
+    Vue verifierEmploiDuTemps(@PathVariable UUID id, @Valid @RequestBody HoraireSuspect horaire, Principal p) {
+        var emploi = new EmploiDuTemps(horaire.etapes().stream().map(EtapeEmploiDuTempsDto::versDomaine).toList());
+        return vue(service.verifierEmploiDuTemps(id, lecteur(p), horaire.suspectId(), emploi));
+    }
+
     @PostMapping("/{id}/deplacements") VerificationDeplacementDto trajet(@PathVariable UUID id,@Valid @RequestBody EnqueteJeuController.Deplacement d,Principal p) {
         return VerificationDeplacementDto.depuisDomaine(service.deplacement(id,lecteur(p),d.suspectId(),d.lieuDepart(),d.lieuArrivee(),LocalTime.parse(d.heureDepart()),LocalTime.parse(d.heureArrivee())),x->x);
     }

@@ -1,3 +1,4 @@
+import type { EtapeEmploiDuTempsDto, VerificationEmploiDuTempsDto } from '../chronologies/types';
 import { ClientApi } from '../http/ClientApi';
 import type { EnqueteVisibleDto } from '../types/enquete';
 import type { Analyse as Deduction } from '../Deductions';
@@ -11,6 +12,7 @@ export type Etat = {
   temoignages: Declaration[]; contradictions: Analyse;
   reponses: { suspectId: string; instant: number; lieuId: string | null; texte: string; declarationId: string | null }[];
   reseau: { nom: string; liaisons: { lieuA: string; lieuB: string; dureeMinutes: number | null }[] };
+  emploisDuTemps: VerificationEmploiDuTempsDto[];
   deplacements: { id: number; suspect: string; statut: string; motif: string }[];
   deduction: Deduction | null;
   mode: 'ENQUETE'|'ALIBI'; difficulte: string; budgetIndicesMax: number; scoreDifficulte: number; budgetRestant:number;
@@ -36,6 +38,9 @@ export class ClientEnquete extends ClientApi {
   }
   deplacement(id: string, suspectId: string, lieuDepart: string, heureDepart: string, lieuArrivee: string, heureArrivee: string) {
     return this.poster(`${base}/${id}/deplacements`, { suspectId, lieuDepart, heureDepart, lieuArrivee, heureArrivee });
+  }
+  verifierHoraires(id: string, suspectId: string, etapes: EtapeEmploiDuTempsDto[]) {
+    return this.adapter(this.poster<Etat & {dossier:Etat}>(`${base}/${id}/emplois-du-temps`, { suspectId, etapes }));
   }
   analyser(id:string) {return this.adapter(this.poster<Etat & {dossier:Etat}>(`${base}/${id}/deduction`));}
   recommander(id:string) {return this.poster<Conseil>(`${base}/${id}/recommandations`);}
