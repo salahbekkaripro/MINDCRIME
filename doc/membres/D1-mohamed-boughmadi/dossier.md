@@ -30,7 +30,7 @@
 
 ## Usage de l'IA et prochaines étapes
 
-- Bilan v0.1.0 dans [part-ia.json](part-ia.json) ; bilan v0.2.0 à finaliser avant l'assemblage du rapport collectif R3.
+- Bilan v0.1.0 dans [part-ia.json](part-ia.json) ; bilan v0.2.0 renseigné dans [part-ia-r3.json](part-ia-r3.json) et dans [la fiche F2](features/v0.2.0-F2-difficulte-budget-indices.md).
 - **Suite pour R3 :** une fois les 5 features v0.2.0 fusionnées sur `develop`, intégration du mode coopératif **Holmes & Watson** (répartition asymétrique des indices entre deux rôles avec triple contrôle `VerificateurUnicite`) et validation collective Docker / PostgreSQL.
 
 ## Références
