@@ -1,6 +1,6 @@
 # Livraisons et responsabilités
 
-MINDCRIME — planning prévisionnel établi au rendu R1, le 20 octobre 2026. La version initiale est **0.0.1**. Le calendrier ci-dessous conserve les objectifs initiaux. R1 et R2 ont depuis été publiés ; leur correspondance actuelle avec les tags figure dans le catalogue et en fin de page. Le premier état documentaire R1 est publié au [commit `3f51020`](https://github.com/salahbekkaripro/MINDCRIME/commit/3f510204be40aec7ed44b90e1880e4603c6a38c2), tagué `v0.0.1`. Les corrections documentaires ultérieures ont leurs propres commits ; le tag initial est conservé.
+MINDCRIME — planning prévisionnel établi au rendu R1, le 20 octobre 2026. La version initiale est **0.0.1**. Le calendrier ci-dessous conserve les objectifs initiaux. La correspondance des rendus publiés avec les tags figure dans le catalogue et en fin de page. Le premier état documentaire R1 est publié au [commit `3f51020`](https://github.com/salahbekkaripro/MINDCRIME/commit/3f510204be40aec7ed44b90e1880e4603c6a38c2), tagué `v0.0.1`. Les corrections documentaires ultérieures ont leurs propres commits ; le tag initial est conservé.
 
 Source des échéances : texte de CoursEnLigne transmis par l’équipe. Le [guide du professeur](https://github.com/pascalpoizat/template-projet-m1-miage/blob/main/documentation.md) complète les règles de travail. La lecture de `documentation.pdf` à la racine du template est demandée par le cours ; l’équipe doit s’appuyer sur ce guide pour ses livraisons.
 
@@ -66,12 +66,11 @@ restent respectivement dans `doc/equipe/` et `doc/membres/`.
 R2 uniquement si sa copie générée est intacte. Les originaux R1 restent inchangés.
 Le manifeste consigne les sources, le commit de base et les modifications locales ;
 il ne prouve pas une publication, un dépôt à l'échéance ou une revue humaine.
-Les futurs rendus seront ajoutés avec leur contenu réel. L'ancien répertoire
-`doc/releases/` conserve un renvoi, sans deuxième copie des dossiers.
+Le [rapport collectif R3](rapport-collectif-r3.pdf) est distribué depuis sa source dans `doc/equipe/` et repris sur GitHub Pages. L’ancien répertoire `doc/releases/` conserve un renvoi.
 
 ## Correspondance des releases et correctifs
 
-Le [catalogue](../rendus/catalogue.json) distingue deux releases principales : R1/v0.0.1 et R2/v0.1.0. Chaque release possède un seul PDF collectif. Les correctifs v0.0.2 (documentation R1) et v0.1.1 (lancement R2) sont uniquement des tags ; leurs notes et fichiers sont regroupés dans la release du rendu.
+Le [catalogue](../rendus/catalogue.json) distingue trois releases principales, R1/v0.0.1, R2/v0.1.0 et R3/v0.2.0. Chaque release possède un seul PDF collectif. Les correctifs v0.0.2 (documentation R1) et v0.1.1 (lancement R2) sont uniquement des tags ; leurs notes et fichiers sont regroupés dans la release du rendu.
 
 La normalisation du 1er décembre 2026 a été explicitement autorisée après sauvegarde. v0.0.2 reprend le commit de l'ancien nom v0.0.1-docs.1 ; v0.1.0 reprend le commit intégré b4e8a56, auparavant nommé rendu-r2. L'ancienne valeur documentaire a1b28ad du tag v0.1.0 reste restaurable depuis le bundle et les métadonnées sauvegardés. Aucun commit n'est supprimé et les URL de commit restent valides.
 
