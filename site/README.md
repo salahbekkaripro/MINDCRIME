@@ -1,6 +1,6 @@
 # Site documentaire MINDCRIME
 
-Le site présente le projet, les contributions D1 à D5, les rendus R1/R2 et l'araignée collective. Les rapports et annexes disposent d'une lecture HTML et de leurs fichiers téléchargeables. Il ne lance pas le backend Java.
+Le site présente le projet, les contributions D1 à D5, les rendus R1 à R3 et l’araignée collective R2. Les rapports et annexes disposent d'une lecture HTML et de leurs fichiers téléchargeables. Il ne lance pas le backend Java.
 
 ## Construire et consulter localement
 
@@ -13,7 +13,7 @@ python3 -m venv .tools/site-docs
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
 ```
 
-Ouvrir http://127.0.0.1:8000/. Le répertoire `site/dist/` est généré et ignoré par Git. La construction régénère les dossiers documentaires depuis leurs sources, avec leurs protections contre l'écrasement de modifications manuelles. Elle contrôle les liens locaux, les ressources et les ancres des pages HTML ; elle ne lance aucun test applicatif Java/React.
+Ouvrir http://127.0.0.1:8000/. Le répertoire `site/dist/` est généré et ignoré par Git. La construction copie les dossiers R1 et R2 archivés dans le dépôt et ajoute le PDF de référence du R3. Elle contrôle les liens locaux, les ressources et les ancres des pages HTML ; elle ne lance aucun test applicatif Java/React.
 
 Les dépendances Python sont isolées dans `.tools/`. Les polices DejaVu doivent être disponibles pour reproduire la pagination du rapport ; le workflow les installe explicitement.
 
@@ -30,7 +30,7 @@ le collectif utilise une copie D2 éditée pour retirer deux commentaires de bro
 
 - Présentation et structure : `site/index.html`.
 - Résumés des contributions : `site/content.json` ; identités lues dans `doc/membres/index.json`.
-- Rendus principaux et correctifs : `doc/rendus/catalogue.json` ; deux cartes principales, un lien PDF par rendu et les patchs listés dans leur carte.
+- Rendus principaux et correctifs : `doc/rendus/catalogue.json` ; une carte et un rapport PDF par rendu. Le PDF R3 est copié depuis la source collective lors de la construction du site.
 - Apparence et menu accessible : `site/site.css`, `site/site.js`.
 - Rapports et bilans IA : sources de `doc/equipe/` et `doc/membres/`, assemblées par les outils documentaires.
 - Construction : `site/build.py`. Les liens relatifs fonctionnent aussi sous le préfixe `/MINDCRIME/` de GitHub Pages.

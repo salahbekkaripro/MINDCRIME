@@ -68,6 +68,21 @@
       ],
       "dernier_correctif": "v0.1.4",
       "correctif_courant_ref": "refs/tags/v0.1.4"
+    },
+    {
+      "id": "R3",
+      "titre": "Enquêtes et alibis",
+      "version_cours": "v0.2.0",
+      "tag": "v0.2.0",
+      "commit_ref": "refs/tags/v0.2.0",
+      "dossier": "R3-enquetes-et-alibis",
+      "pdf": "R3-enquetes-et-alibis/rapport.pdf",
+      "pdf_source": "doc/equipe/rapport-collectif-r3.pdf",
+      "release_url": "https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.2.0",
+      "resume": "Six fonctionnalités autour des indices, des contradictions, des emplois du temps, des interrogatoires et de l’enquête à deux.",
+      "date_document": "14 décembre 2026",
+      "pages": 32,
+      "patchs": []
     }
   ],
   "normalisation": {

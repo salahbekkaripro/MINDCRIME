@@ -114,10 +114,6 @@ def check_links(output):
 def build(destination):
     if destination.exists() and not (destination / '.mindcrime-build').is_file():
         raise ValueError(f'Dossier non reconnu, aucun écrasement : {destination}')
-    # Le générateur conserve R1 et refuse de remplacer des copies modifiées à la main.
-    for rendu in ('R1', 'R2'):
-        subprocess.run([sys.executable, '-B', str(ROOT / 'doc/outils/generate_rendu.py'),
-                        rendu, '--actualiser'], check=True)
     destination.parent.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix='.mindcrime-site-', dir=destination.parent))
     try:
@@ -141,21 +137,32 @@ def build(destination):
             rows.append(f"<tr><th scope=\"row\">{escape(row['nom'])}</th><td>{percentage(row['ia'])}</td><td>{percentage(row['equipe'])}</td><td>{row['renseignes']}/{row['total']}</td></tr>")
         releases = []
         delivery_catalog = json.loads((RENDUS / 'catalogue.json').read_text())
+        latest = delivery_catalog['rendus'][-1]
         for item in delivery_catalog['rendus']:
+            pdf_path = 'rendus/' + item['pdf']
+            folder = 'rendus/' + item['dossier']
+            source_pdf = item.get('pdf_source')
+            read_link = f'<a class="text-link" href="{escape(folder)}/rapport.html">Lire en ligne</a>'
+            if source_pdf:
+                pdf_destination = output / pdf_path
+                pdf_destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / source_pdf, pdf_destination)
+                read_link = ''
             patches = ''.join(f'<li><a href="{escape(patch["url"])}">{escape(patch["tag"])} — {escape(patch["titre"])}</a></li>'
                               for patch in item['patchs'])
-            folder = 'rendus/' + item['dossier']
-            featured = ' featured' if item['id'] == 'R2' else ''
+            featured = ' featured' if item is latest else ''
+            patch_list = f'<div class="release-patches"><strong>Correctifs de ce rendu</strong><ul>{patches}</ul></div>' if patches else ''
             releases.append(f'''<article class="release-card{featured}" data-rendu="{escape(item['id'])}">
 <span class="release-label">{escape(item['id'])} · Release principale</span><h3>{escape(item['titre'])}</h3>
 <p>{escape(item['resume'])}</p><p class="release-meta">{escape(item['date_document'])} · {item['pages']} pages · repère {escape(item['tag'])}</p>
-<div class="actions"><a class="button primary" href="rendus/{escape(item['pdf'])}">Rapport PDF</a><a class="text-link" href="{folder}/rapport.html">Lire en ligne</a></div>
+<div class="actions"><a class="button primary" href="{escape(pdf_path)}">Rapport PDF</a>{read_link}</div>
 <p class="release-main-link"><a href="{escape(item['release_url'])}">Release principale et téléchargements</a></p>
-<div class="release-patches"><strong>Correctifs de ce rendu</strong><ul>{patches}</ul></div></article>''')
+{patch_list}</article>''')
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
         home = (SITE / 'index.html').read_text()
         for key, value in {'MEMBERS': '\n'.join(members), 'RADAR_ROWS': '\n'.join(rows),
-                           'RENDUS': '\n'.join(releases), 'BUILD_SHA': commit[:7]}.items():
+                           'RENDUS': '\n'.join(releases), 'BUILD_SHA': commit[:7],
+                           'LATEST_PDF': escape('rendus/' + latest['pdf'])}.items():
             home = home.replace('{{' + key + '}}', value)
         if re.search(r'\{\{\w+\}\}', home):
             raise ValueError('Variable non remplacée dans la page principale.')
