@@ -1,0 +1,735 @@
+# D2-B / F2 - Expliquer une contradiction par un noyau minimal
+
+**Yacine Ferdjallah · R3 / v0.2.0 · conception du 7 décembre 2026**
+
+- Statut : moteur Java pur, extraction, stockage JDBC, cas d'utilisation, API REST et écran D2-B implémentés localement. Parcours navigateur vérifié en section 17. Validation Docker bloquée au 8 décembre 2026 : CLI absent sur le poste, aucun démarrage conteneur revendiqué (section 19). Intégration de livraison et relecture de coéquipier R3 non consignées.
+- Socle examiné : `94c71d3`, branche `yacine_ferdjallah`.
+- Issue et PR spécifiques R3 : à créer ; les références R2 ne prouvent pas la livraison de D2-B.
+- Références : [plan D2-B](../../../equipe/PLAN_FEATURES.md), [architecture](../../../equipe/ARCHITECTURE.md), [fiche D2-A/R2](v0.1.0-F2-contradictions.md), [modèle de fiche](../../../modeles/feature.md).
+
+## 1. Besoin utilisateur et apport par rapport à R2
+
+MINDCRIME est un jeu d'enquête développé à cinq. Le domaine D2 contrôle les déclarations sur la position des suspects. Le joueur doit pouvoir demander : **« Quelles déclarations suffisent à expliquer cette contradiction ? »**
+
+Le résultat attendu est un groupe incompatible dans lequel chaque déclaration est nécessaire : retirer n'importe laquelle rend ce groupe cohérent. Il ne désigne ni menteur ni coupable et ne répare pas automatiquement les données.
+
+Un témoignage, appelé aussi déclaration, est une affirmation enregistrée. Un fait normalisé regroupe les affirmations identiques ; ce mot ne garantit pas leur vérité. Les sources sont les identifiants des témoignages qui les affirment. Une partie est une session de jeu, analysée indépendamment des autres.
+
+### Ce que fait réellement le code R2
+
+| Source examinée | Comportement actuel | Conséquence pour R3 |
+| --- | --- | --- |
+| [`Declaration`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Declaration.java) et `NatureDeclaration` | Un lieu par déclaration, avec PRESENCE ou ABSENCE. | Une affirmation portant sur plusieurs lieux nécessite un nouveau contrat. |
+| [`DomainePresence`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DomainePresence.java) | Indexe les présences/absences et produit leurs conflits directs par paires. | Chaque paire incompatible est déjà minimale dans ce modèle ; la réafficher ne démontre pas une nouvelle extraction générale. |
+| [`Conflit`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Conflit.java) | Exige exactement deux clés de faits. | Un noyau de trois déclarations ne peut pas être forcé dans ce type. |
+| [`AnalyseurContraintesUnaires`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/AnalyseurContraintesUnaires.java) | Conserve les sources et construit tous les conflits, avec un coût attendu O(T + K). | Les essais de suppression ont seulement besoin d'une décision de cohérence ; ils n'ont pas à produire tous ces conflits à chaque appel. |
+
+**Choix proposé pour R3 :** un extracteur par suppression successive, utilisant un vérificateur de domaines finis, et une extension bornée « présent parmi plusieurs lieux ». Elle donne un exemple réellement contradictoire à trois déclarations, sans changer les algorithmes D1/D3/D4/D5. Son adéquation pédagogique reste à faire apprécier par le correcteur.
+
+## 2. Scénario démontrant un noyau de trois déclarations
+
+Dans la même partie, au même instant précis, Camille témoigne au sujet d'Alicia. L'auteur et le suspect concerné sont distincts. A, B et C sont ici des étiquettes de lecture, pas des identifiants techniques.
+
+| Déclaration | Affirmation structurée |
+| --- | --- |
+| A | Alicia est présente dans l'un des lieux : cuisine ou jardin. |
+| B | Alicia est absente de la cuisine. |
+| C | Alicia est absente du jardin. |
+
+L'ensemble {A, B, C} est incompatible. Chaque retrait permet pourtant une position :
+
+| Groupe contrôlé | Position encore possible | Conclusion |
+| --- | --- | --- |
+| A, B, C | Aucune | Incompatible. |
+| B, C, sans A | Un autre lieu | Cohérent. |
+| A, C, sans B | Cuisine | Cohérent. |
+| A, B, sans C | Jardin | Cohérent. |
+
+La déclaration A impose une disjonction : Alicia est dans au moins un des lieux cités, donc son lieu appartient à cet ensemble. Elle n'affirme pas une présence simultanée dans tous ces lieux et ne représente pas une probabilité.
+
+**Aucune exhaustivité de la carte n'est supposée.** C'est A qui exclut les autres lieux dans ce scénario. Sans A, les absences B et C ne suffisent pas à prouver une contradiction.
+
+## 3. Périmètre et garantie du résultat
+
+La feature porte sur des contraintes unaires : chacune concerne le lieu d'un seul suspect à un instant donné, dans une partie. Les présences et absences R2 sont conservées ; les trajets, intervalles, relations entre suspects, texte libre et corrections automatiques restent hors périmètre.
+
+Pour un ensemble de déclarations S, un noyau M doit satisfaire :
+
+```text
+M est inclus dans S
+M est incompatible
+pour chaque déclaration d de M : M sans d est cohérent
+```
+
+Cette propriété est la **minimalité par inclusion**. Elle ne garantit pas la plus petite taille parmi tous les noyaux de S. Plusieurs noyaux peuvent convenir ; R3 en retourne un seul, choisi par un ordre déterministe. Retirer une déclaration de M rend M cohérent, mais peut laisser un autre conflit dans le reste de la partie.
+
+### Minimalité sur les déclarations et traitement des doublons
+
+L'unité minimisée est **la déclaration complète identifiée**, pas le fait normalisé ni une ligne interne de contrainte. Une présence parmi plusieurs lieux reste une seule déclaration ; ses lieux ne sont pas minimisés séparément.
+
+- Même identifiant et même contenu : une seule déclaration candidate, sans multiplier les sources.
+- Même identifiant avec des contenus différents : erreur de contrat, sans verdict métier.
+- Identifiants différents mais même affirmation : deux déclarations candidates ; la suppression élimine les occurrences devenues inutiles. Le contenu peut être normalisé pour les comparaisons, mais les occurrences ne sont pas toutes réinjectées dans le noyau.
+- L'auteur n'appartient pas à la clé sémantique du fait. Des auteurs différents peuvent affirmer la même chose ; leurs identités restent attachées aux sources.
+
+Exemple : si A est affirmé sous deux identifiants A1 et A2, {A1, A2, B, C} n'est pas minimal. L'extracteur conservera un seul des deux, selon l'ordre choisi. Les autres sources équivalentes peuvent être présentées à part, clairement étiquetées « hors du noyau », sans compter comme membres nécessaires.
+
+## 4. Données et compatibilité avec le socle
+
+Le modèle de contraintes et son instantané sont implémentés comme décrit ci-dessous. Le stockage et les cas d'utilisation de la section 9 sont raccordés (section 15), ainsi que les DTO et les opérations REST (section 16). Les objets métier sont immuables et Java purs.
+
+| Donnée | Contrat proposé |
+| --- | --- |
+| Déclaration de contrainte | UUID de déclaration et de partie, auteur, suspect concerné, Instant à la seconde, nature et ensemble de UUID de lieux. |
+| PRESENCE | Exactement un lieu ; même sens que R2. |
+| ABSENCE | Exactement un lieu exclu ; même sens que R2. |
+| PRESENCE_PARMI | Au moins deux lieux distincts, tous appartenant à la partie. Ensemble vide ou réduit à un lieu après déduplication : entrée rejetée, pas contradiction. L'ordre des lieux n'a pas d'effet. |
+| Instantané de contraintes | Partie, révision visible, périmètre du lecteur, profil de règles `D2B_PRESENCE_ENSEMBLES`, déclarations et signalements non exploitables. |
+| Informations de visibilité | Contrôlées par l'application et le stockage, jamais fixées librement par une demande d'analyse du client. |
+
+Tous les champs nécessaires sont obligatoires pour une nouvelle saisie. UUID inconnus ou inaccessibles, ensembles trop grands et précision temporelle incorrecte sont rejetés avant le calcul. Une donnée historique non exploitable est signalée séparément ; aucune position n'est inventée pour la compléter.
+
+### Préserver les interfaces R2
+
+Ne pas ajouter simplement PRESENCE_PARMI à `NatureDeclaration` : le code actuel de `DomainePresence` traite toute nature autre que PRESENCE comme une absence. Conserver `Declaration`, `Conflit`, les DTO et les ports R2 pour leurs consommateurs existants.
+
+Proposer un type de contrainte distinct, par exemple `DeclarationContrainte`, et un adaptateur qui convertit les déclarations R2 en contraintes à un lieu. Le nouveau type fait l'objet d'un traitement exhaustif ; un type inconnu n'est pas ramené à ABSENCE.
+
+Le nouveau `PortExplicationsContraintes` réunit les données anciennes et nouvelles dans un seul instantané visible. `PortDeclarations`, qui retourne un `InstantaneDeclarations` R2, garde son contrat pour ses appelants. Les classes s'organisent par responsabilité, sans recopier tout le moteur dans un dossier « version 0.2 ».
+
+Les endpoints R2 gardent leur portée présence/absence. Le parcours D2-B doit utiliser les nouvelles opérations pour une analyse comprenant PRESENCE_PARMI. Tant que les raccordements D4/D5 ne sont pas validés, la saisie R3 reste dans le parcours D2 et ne donne pas lieu à une promesse de contrôle de ces nouvelles contraintes par le parcours commun R2.
+
+## 5. Variables et représentation des domaines
+
+| Symbole | Sens |
+| --- | --- |
+| S | Ensemble des déclarations candidates exploitables, après contrôle des identités. |
+| M | Groupe conservé pendant la réduction, puis noyau final si l'extraction aboutit. |
+| d | Déclaration actuellement essayée à la suppression. |
+| v | Clé `(partie, suspect concerné, instant)`, réutilisable depuis `CleVariable`. |
+| X_v | Lieu inconnu associé à v ; chaque contrainte impose ou interdit ses valeurs. |
+| U_v | Ensemble fini des lieux mentionnés pour v dans l'instantané exploitable, augmenté de AUTRE_LIEU. Il est fixé pour toute l'extraction. |
+| D(v) | Valeurs encore possibles de X_v pendant une vérification d'un sous-ensemble. |
+| n | Nombre d'entrées reçues, y compris répétitions et signalements non exploitables ; le nombre de candidats distincts est au plus n. |
+| m | Nombre de déclarations candidates exploitables distinctes par identifiant, après préparation ; m est au plus n. |
+| L | Taille maximale d'un U_v, symbole AUTRE_LIEU compris ; L est au moins 1. |
+| G | Nombre de variables distinctes ; G est au plus n. |
+| C(n, L) | Coût d'un appel au vérificateur sur au plus n déclarations. |
+
+AUTRE_LIEU représente toutes les positions non mentionnées pour la variable, sans révéler ni créer un lieu réel. Cette abstraction suffit ici : les contraintes ne distinguent pas ces positions entre elles. Elle n'est ni stockée comme lieu ni sélectionnable par le joueur.
+
+**Représentation de référence :** maps par variable et ensembles de lieux, avec un marqueur distinct pour AUTRE_LIEU. Les ensembles U_v sont construits une fois sur les seules données exploitables visibles et ne changent pas entre les essais de suppression.
+
+Une vérification repart de copies de U_v et applique les contraintes :
+
+| Contrainte | Opération sur D(v) |
+| --- | --- |
+| PRESENCE en un lieu | Intersection avec ce singleton. |
+| ABSENCE d'un lieu | Retrait de ce lieu ; AUTRE_LIEU reste possible. |
+| PRESENCE_PARMI des lieux | Intersection avec l'ensemble fourni, qui ne contient pas AUTRE_LIEU. |
+
+Dès qu'un domaine devient vide, l'ensemble est incompatible. Sinon, il est satisfiable dans ce modèle : chaque variable indépendante peut choisir une valeur de son domaine non vide. Le vérificateur est donc complet pour ces contraintes unaires, sans explorer des scénarios ni solliciter D3.
+
+## 6. Extraction par suppression successive
+
+Cette extraction est désormais implémentée dans [`ExtracteurNoyauMinimal`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ExtracteurNoyauMinimal.java). Elle réutilise le même contexte de vérification pendant tous les essais ; aucune paire de conflits n'est construite. La section 14 donne les résultats de cette étape.
+
+### Déroulement de référence
+
+```text
+extraire(instantane):
+    valider contexte, champs, références, identités et limites
+    séparer les entrées non exploitables
+    S = déclarations exploitables distinctes par identifiant
+    ordre = S trié par représentation canonique de son UUID
+    fixer les univers U_v à partir de S
+
+    si S est vide : traiter liste vide ou NON_VERIFIABLE
+    si verifier(S, U_v) vaut SAT : retourner AUCUN_NOYAU
+    si ce contrôle est interrompu : retourner INTERROMPUE
+
+    M = copie de ordre
+    pour chaque d dans ordre :
+        candidat = copie de M sans d
+        décision = verifier(candidat, U_v)
+        si décision vaut UNSAT : M = candidat
+        si décision vaut SAT : conserver d dans M
+        si le contrôle est interrompu : retourner INTERROMPUE
+
+    retourner NOYAU_TROUVE, M et minimalité GARANTIE
+```
+
+SAT signifie satisfiable dans le modèle ; UNSAT signifie incompatible. Une erreur de contrat n'est ni SAT ni UNSAT. L'interface du vérificateur doit distinguer une décision aboutie d'une interruption ; un dépassement de budget ne devient pas un résultat cohérent.
+
+Le tri des UUID sert seulement à la reproductibilité, pas à classer la crédibilité des auteurs. Permuter les mêmes entrées identifiées conserve le noyau choisi. Les ensembles internes de lieux ne donnent pas d'ordre de préférence.
+
+### Pourquoi un passage suffit
+
+1. Au départ, M est incompatible ; une suppression est acceptée seulement si cette incompatibilité subsiste. Le groupe final reste donc incompatible.
+2. Si d est conservée, le groupe sans d est satisfiable à cet instant. Les retraits ultérieurs ne font qu'enlever des contraintes : ils ne peuvent pas rendre cet ensemble insatisfiable. Le groupe final sans d est donc satisfiable.
+3. Chaque déclaration restante est nécessaire. Tout sous-ensemble strict du noyau est inclus dans un ensemble obtenu en retirant l'une de ces déclarations et est donc satisfiable.
+
+Cette preuve utilise la monotonie de la conjonction des contraintes et un vérificateur complet. Elle ne vaut pas pour des règles dont la suppression déclencherait de nouvelles obligations, ni pour un calcul interrompu.
+
+### Choix et alternatives
+
+| Approche | Décision pour cette conception |
+| --- | --- |
+| Réafficher une paire de conflits R2 | Insuffisant pour le scénario à trois déclarations et pour montrer une nouvelle extraction. |
+| Suppression successive | Retenue : un nombre borné d'appels, une preuve courte et un résultat traçable sur les déclarations. |
+| Énumérer tous les sous-ensembles | Jusqu'à 2^n sous-ensembles ; utile comme référence indépendante sur de très petits jeux, pas pour l'interface. |
+| QuickXplain | Alternative par division du problème ; à envisager après mesure, si le nombre d'appels devient un problème. Elle demande une gestion plus délicate du contexte des sous-problèmes. |
+| SAT/CSP général ou recherche de la taille minimum | Dépasse le besoin de ces contraintes unaires et la garantie retenue pour R3. |
+
+Junker décrit la réduction par retraits, l'exigence d'un contrôleur complet et l'alternative QuickXplain dans [*QuickXplain*, AAAI 2004](https://cdn.aaai.org/AAAI/2004/AAAI04-027.pdf). La preuve et les coûts ci-dessous sont appliqués au modèle D2 proposé ; ils ne sont pas des résultats mesurés sur le projet.
+
+## 7. Complexité et limites de calcul
+
+La conception de référence utilise des ensembles explicites et vérifie les domaines sans produire toutes les paires de conflits.
+
+| Étape | Justification | Borne attendue |
+| --- | --- | --- |
+| Validation, normalisation et univers | Parcourir les entrées et leurs lieux, indexer par identifiant/variable. | O(n × L) |
+| Ordre des candidats | Tri des m UUID distincts exploitables par leur représentation canonique. | O(m log m) |
+| Un contrôle de cohérence | Copier les domaines utiles et appliquer au plus m intersections/retraits. Les univers sont déjà fixés. | O(m × L), au plus C(n, L) = O(n × L) |
+| Extraction complète | Si l'ensemble initial est incompatible et la réduction aboutit : exactement m + 1 appels, donc au plus n + 1. | O(n × L + m log m + m² × L), donc O(n² × L) |
+
+La mémoire totale du moteur, entrées comprises, est **O(n × L)** : ensembles des contraintes et domaines, index et listes de références. Chaque candidat réutilise les objets immuables ; les états des vérifications précédentes ne sont pas conservés. Une copie de liste par tentative coûte O(n), déjà incluse dans les bornes, sans créer un historique quadratique.
+
+Le compteur `nombreAppels` est incrémenté immédiatement avant chaque appel effectif à `VerificateurCoherenceDomaines.verifier`, y compris si cet appel est interrompu. Il ne compte ni la préparation du contexte, ni un appel refusé par le budget, ni les vérifications supplémentaires des tests. Une entrée sans candidat nécessite zéro appel ; une entrée exploitable cohérente en nécessite un seul. Les répétitions d'une même identité n'augmentent pas m. Les budgets bornent l'exécution sans améliorer la borne asymptotique de l'extraction complète.
+
+Ces bornes supposent des accès de hachage en temps constant attendu et des identifiants de taille bornée. Elles excluent SQL, empreinte de révision, tri/sérialisation des lieux pour l'API et affichage. Si l'implémentation change de représentation, la complexité sera réévaluée.
+
+Réutiliser l'analyseur R2 qui produit tous les conflits à chaque essai ne justifierait pas cette borne : avec un nombre quadratique de conflits, les appels répétés pourraient coûter O(n³). Le nouveau vérificateur se limite à SAT/UNSAT.
+
+**Limites proposées, non mesurées :** 200 entrées au total par instantané, comme la limite par défaut R2, et 20 lieux distincts par PRESENCE_PARMI. Les seuils doivent être mesurés et confirmés ; toute limite d'entrée dépassée provoque un refus explicite, sans troncature. Un budget d'appels ou une annulation peut interrompre l'extraction ; aucun noyau n'est alors publié comme minimal garanti. Le coût quadratique est le compromis de cette première conception, pas une promesse de temps de réponse.
+
+## 8. Résultat, complétude et explication
+
+| Champ proposé | Contenu |
+| --- | --- |
+| `statut` | NOYAU_TROUVE, AUCUN_NOYAU, NON_VERIFIABLE ou INTERROMPUE. |
+| `minimalite` | GARANTIE uniquement après extraction aboutie ; NON_APPLICABLE sans noyau, NON_GARANTIE si interrompue. |
+| `declarationsNoyau` | Déclarations identifiées de M, avec les lieux concernés ; vide en cas d'interruption. |
+| `explication` | Motif sur les domaines incompatibles et rappel de la minimalité par inclusion. Aucun diagnostic de mensonge. |
+| `completude` / `nonExploitables` | Étendue du contrôle sur l'instantané reçu et raisons accessibles des entrées exclues. |
+| `partieId`, `revision`, `perimetre`, `profilRegles` | Partie, version des données visibles, contexte du lecteur et règles réellement analysées. |
+| `nombreAppels` | Nombre d'appels effectifs au vérificateur durant cette extraction. |
+| `causeInterruption` | LIMITE_APPELS, BUDGET_VERIFICATION ou ANNULATION si le calcul n'aboutit pas ; absente sinon. |
+
+Une liste vide valide donne AUCUN_NOYAU et COMPLETE. Des entrées uniquement non exploitables donnent NON_VERIFIABLE et INCOMPLETE. Un sous-ensemble exploitable satisfiable donne AUCUN_NOYAU ; si d'autres entrées sont non exploitables, le message précise « parmi les déclarations exploitables ».
+
+Un noyau peut être minimal garanti et l'analyse globale INCOMPLETE : sa garantie porte sur ses propres déclarations valides, alors que d'autres entrées sont exclues. En revanche, une interruption d'un contrôle nécessaire à sa réduction interdit de garantir sa minimalité.
+
+## 9. Impacts BD, backend, API et frontend
+
+### Base de données et transactions
+
+Les témoignages R2 sont réutilisés pour les contraintes à un lieu. Deux tables supplémentaires stockent les ensembles : `d2_presence_parmi` pour l'en-tête (id, partie, auteur, suspect, instant, visibilité), et `d2_presence_parmi_lieu` pour ses lieux. Les données R2 ne sont pas copiées.
+
+Les clés étrangères composées doivent garantir l'appartenance des acteurs et lieux à la même partie ; la table des lieux doit aussi référencer son en-tête dans cette partie. Le serveur vérifie la cardinalité, les limites et l'absence de collision d'identité avec les déclarations chargées.
+
+[`V2026112401__d2_temoignages.sql`](../../../../backend/src/main/resources/db/migration/contraintes/V2026112401__d2_temoignages.sql) est préservée, même si son commentaire historique dit « jamais publiée » : elle appartient au socle publié. La migration additive `V2026120702` et la vérification de son numéro sont décrites en section 15 ; une validation collective du numéro n'est pas inventée.
+
+Le port R3 charge anciennes et nouvelles déclarations visibles dans une transaction cohérente. Ses écritures utilisent le même verrou `d2_dossier` que [`DepotTemoignagesJdbc`](../../../../backend/src/main/java/fr/miage/mindcrime/infrastructure/persistence/DepotTemoignagesJdbc.java). L'instantané est matérialisé sous ce verrou, puis le calcul peut se faire hors transaction sur les objets immuables. Toute voie d'écriture doit respecter cette coordination.
+
+La révision R3 est calculée sur le contenu visible des deux sources, avec représentation canonique des lieux. Une écriture exclusivement privée d'un autre auteur ne change ni révision, ni compteur, ni résultat public. Les membres d'un ensemble privé ne sont pas chargés dans l'univers d'un autre lecteur.
+
+Les noyaux sont recalculés à la demande : aucune table de résultats n'est maintenue. Une erreur technique annule la soumission ; une contradiction métier conserve les déclarations. La section 15 précise la migration et l'implémentation.
+
+### Backend et ports
+
+Les responsabilités du moteur, des ports, des cas d'utilisation, de l'API et du frontend D2 sont implémentées :
+
+| Responsabilité | Emplacement proposé |
+| --- | --- |
+| `DeclarationContrainte` et `InstantaneContraintes` | `moteur/contraintes/` : objets et invariants, distincts des types R2. |
+| `VerificateurCoherenceDomaines` | Même module : décision complète sur les trois natures, sans Spring/JPA/réseau. |
+| `ExtracteurNoyauMinimal` et résultat | Même module : réduction, limites et garantie. |
+| `ExpliquerContradiction` et soumission multi-lieux | `application/alibi/` : orchestrer droits, stockage et calcul. |
+| `PortExplicationsContraintes` | `application/port/` : instantané visible et écritures coordonnées. |
+| Adaptateur JDBC / doublure en mémoire | `infrastructure/` : source réelle / données fictives explicitement provisoires. |
+| DTO et contrôleur R3 | `api/` : requêtes, réponses et traduction des erreurs. |
+
+### API REST implémentée, sous `/api/v1`
+
+| Opération | Rôle |
+| --- | --- |
+| `POST /parties/{id}/presences-parmi` | Soumettre suspect, instant et `lieuIds`. Auteur issu du serveur ; 201 signifie créé, même si les données sont contradictoires. |
+| `GET /parties/{id}/contraintes` | Consulter l'union visible des déclarations R2 et multi-lieux, sa révision et son profil. |
+| `GET /parties/{id}/contraintes/{declarationId}` | Retrouver une déclaration accessible ; cible de l'en-tête Location après création. |
+| `POST /parties/{id}/explications/noyau-minimal` | Analyser cet ensemble visible ; corps avec `revisionAttendue`, sans choix libre d'auteur ou de périmètre. |
+
+Le référentiel D2 existant peut fournir les lieux accessibles. L'application compare la révision attendue à celle du chargement cohérent : un décalage donne 409 et demande une actualisation ; un changement après le chargement rend seulement le résultat historique à sa révision.
+
+Proposer 200 pour une extraction aboutie, y compris un noyau trouvé ou une absence de noyau ; le conflit n'est pas une erreur HTTP. Une interruption contrôlée retourne un statut métier explicite sans noyau garanti. Aligner les erreurs sur les conventions actuelles : 400 pour format illisible, 422 pour données/limites invalides, 404 pour contexte ou référence inaccessible, 503 pour indisponibilité technique. Authentification et CSRF doivent couvrir les nouvelles routes ; leur présence sur R2 ne le prouve pas automatiquement.
+
+Les [requêtes, réponses, droits et erreurs sont documentés avec un exemple complet](../api/v0.2.0-D2-B.md). Les routes et DTO restent à faire relire ; aucun accord intermodule n'est déclaré obtenu.
+
+### Frontend
+
+Le parcours D2 existant permet la saisie PRESENCE/ABSENCE et la sélection multiple pour PRESENCE_PARMI, une liste unifiée, puis l'action « Expliquer la contradiction ». Le navigateur ne calcule ni domaines ni minimalité. Voir le [guide du parcours](../api/parcours-D2-B.md) et les vérifications en section 17.
+
+Afficher les déclarations de M, leurs références et le message : « Ces déclarations ne peuvent pas être vraies ensemble ; retirer n'importe laquelle rend ce groupe cohérent. » Distinguer chargement, erreur, aucun noyau, résultat garanti, interruption et résultat périmé. Les autres sources éventuelles sont séparées des membres du noyau. Aucun état de l'écran ne prétend que toute la partie devient cohérente après un retrait.
+
+## 10. Autonomie et contrats avec les autres domaines
+
+**L'autonomie porte sur le calcul D2-B.** Il reçoit un `InstantaneContraintes` immuable et retourne un `ResultatExtraction`, sans appeler D1, D3, D4 ou D5. La démonstration préparée en section 18 compile uniquement le moteur D2 et son point d'entrée ; elle ne nécessite ni Spring, ni base, ni réseau. Le serveur REST complet reste l'assemblage des cinq domaines : son démarrage après suppression des autres modules n'est pas revendiqué.
+
+| Domaine | Données et conventions | Raccordement réellement vérifié et limite |
+| --- | --- | --- |
+| D1 - Mohamed | Partie, suspects et lieux. Les codes texte D1 deviennent des UUID D2 propres à cette partie, grâce à `PartieLiee.reference(type, code)`. | La création commune appelle les vrais services D1 et `PartiesLieesJdbc`, qui installent le référentiel D2 et les accès. Les indices visibles possèdent un adaptateur R2 dans `EvaluationsPartieLiee.indices`, mais ne sont pas automatiquement chargés par le port D2-B. Les positions et le coupable privés ne sont pas des entrées du moteur D2. |
+| D4 - Mohamet | Réponse située : suspect, lieu et minute de l'interrogatoire. Le service commun crée une déclaration PRESENCE R2 avec un UUID exact. | `DepotContraintesJdbc` relit cette déclaration via le port R2 et la convertit pour D2-B. Un noyau associant une réponse D4 à une saisie multi-lieux a été obtenu sur la même partie. La sélection des réponses D4 utilise encore le vérificateur R2 ; aucune production D4 de PRESENCE_PARMI ni prise en compte de cette nature dans son choix n'est intégrée. |
+| D3 - Melissa | UUID de partie commun, correspondance des lieux, jour UTC et instants. Les créneaux D1 0/1/2 deviennent 20 h/21 h/22 h ; D4 utilise les minutes 1200/1260/1320. D2 conserve des instants à la seconde, sans arrondi. | Le réseau de la partie D1 est accessible par le vrai port D3. Deux positions à des instants différents sont cohérentes pour D2-B alors qu'un trajet de 59 minutes entre ces lieux est refusé par D3 sur ce réseau : les deux calculs gardent leurs responsabilités. Un réseau de liaisons complet ne ferme pas la possibilité AUTRE_LIEU dans D2. |
+| D5 - Salah | Peut utiliser les déclarations et références exactes du noyau, le motif, la partie, la révision, le périmètre, le profil et la garantie de minimalité. | Cette consommation du résultat D2-B reste un contrat à raccorder. Les évaluateurs réellement fournis à D5 utilisent encore les indices D1 et les témoignages R2. Un ajout uniquement PRESENCE_PARMI change la révision D2-B, mais laisse l'analyse D5 R2 consultable : le test le constate comme une limite, sans la corriger dans les fichiers de Salah. |
+
+Dans la réponse D4 enregistrée par le service commun, **l'auteur D2 est le lecteur qui consigne la réponse** et le suspect concerné est la personne interrogée. Le moteur conserve ces deux identifiants ; il ne remplace pas l'auteur par le sujet du témoignage. La réponse et sa déclaration sont écrites dans la transaction commune, avec les verrous existants.
+
+La lecture D2-B passe par `PortExplicationsContraintes` et `DepotContraintesJdbc`, qui réutilise `PortDossierTemoignages` et son filtrage d'accès. Aucun accès aux tables privées D1/D4 n'est ajouté au moteur. Les données de la démonstration CLI sont fictives et explicitement préparées ; les six tests de raccordement, eux, emploient les vrais services, ports et adaptateurs Spring/JDBC du parcours commun sur une base H2 dédiée.
+
+**La révision et le périmètre doivent accompagner toute exploitation par D5.** Son contexte actuel possède une révision numérique et une empreinte de visibilité, différentes de la révision SHA-256 D2-B. Un futur raccordement devra intégrer le contenu multi-lieux et le profil de règles dans ce contexte et son invalidation. Une base contradictoire ne suffit pas à éliminer tous les suspects ; un noyau minimal explique une incompatibilité de déclarations, sans identifier un menteur ou un coupable.
+
+Les connexions observées sont donc D1 vers les références D2 et D4 vers les déclarations relues par D2-B. Le [service commun](../../../../backend/src/main/java/fr/miage/mindcrime/application/enquetecommune/ServicePartieLiee.java) et ses [évaluateurs](../../../../backend/src/main/java/fr/miage/mindcrime/application/enquetecommune/EvaluationsPartieLiee.java) restent en R2 pour leurs décisions. L'accueil commun ne propose pas encore l'action D2-B ; l'écran autonome ouvre le dossier configuré dans la session. Les routes REST D2-B peuvent analyser une partie commune autorisée, mais leur présence ne prouve pas un parcours commun complet en interface. Aucun adaptateur commun n'a été modifié dans cette vérification ; les essais et commandes sont détaillés en section 18.
+
+## 11. Critères d'acceptation et tests prévus
+
+| ID | Vérification à implémenter | Résultat attendu |
+| --- | --- | --- |
+| B01 | Scénario A/B/C et chacun des trois retraits | Trois déclarations nécessaires ; chaque retrait rend le groupe satisfiable. |
+| B02 | Deux absences seules dans tous les lieux référencés | Satisfiable grâce à AUTRE_LIEU, sans supposer la carte exhaustive. |
+| B03 | Conflits classiques R2, ensemble cohérent, liste vide | Paires encore explicables ; aucun noyau inventé sur entrée cohérente/vide. |
+| B04 | Ajouter une déclaration sans rapport avec le conflit | Elle est exclue du noyau. Les parties et variables ne sont pas mélangées. |
+| B05 | Deux auteurs affirment A sous des identifiants différents | Une seule occurrence équivalente reste nécessaire ; sources affichées sans gonfler M. |
+| B06 | Même identité répétée / réutilisée avec contenu différent | Sans effet / erreur de contrat, respectivement. |
+| B07 | Permutations des entrées et de l'ordre des lieux | Même noyau identifié avec l'ordre canonique ; même verdict de cohérence. |
+| B08 | Plusieurs noyaux, dont certains de tailles différentes | Un noyau valide et minimal par inclusion, sans promesse de taille minimum. |
+| B09 | Types inconnus, ensemble vide ou singleton, références invalides, précision temporelle incorrecte | Erreurs distinctes d'une contradiction ; jamais de conversion implicite en ABSENCE. |
+| B10 | Entrées non exploitables, noyau valide et contrôle partiel | Complétude séparée de la garantie sur le noyau. |
+| B11 | Limite dépassée, budget épuisé, annulation | Refus ou interruption explicite ; aucun groupe annoncé minimal sans preuve. |
+| B12 | Propriété générale sur chaque résultat garanti M | Vérifier UNSAT(M), puis SAT(M sans d) pour chaque membre d. |
+| B13 | Petits jeux avec oracle indépendant | Énumérer les lieux possibles et tous les sous-ensembles pour valider la minimalité, sans réutiliser seulement le code de l'extracteur comme référence. |
+| B14 | Compteur d'appels et bornes d'entrée | Au plus n + 1 appels dans le parcours normal défini ; pas de construction de tous les conflits. |
+| B15 | Lecture JDBC, migration additive, transaction, redémarrage | Données R2 conservées, ensembles fidèles, pas d'instantané hybride. |
+| B16 | Déclaration privée modifiée pour un autre lecteur | Liste, lieux d'univers, révision, compteurs et résultat public identiques. |
+| B17 | Révision devenue ancienne, autorisations, CSRF et API | 409 sur décalage attendu ; accès refusés et erreurs distinctes du résultat métier. |
+| B18 | Formulaire puis explication réelle, répétition et nouvelle saisie | Noyau lisible et état périmé distingué ; aucun raisonnement refait côté navigateur. |
+
+Les tests R2 doivent rester exécutables. Les nouvelles sources seront ajoutées au manifeste qualité/couverture D2 lors du développement. Une compilation, un compteur de cas explorés ou un build Docker sans tests ne remplacent pas ces vérifications métier.
+
+## 12. État de conception et prochaine étape
+
+| Point | État au 7 décembre 2026 |
+| --- | --- |
+| Inspection technique | Codex a lu le modèle, le moteur R2, le port, l'adaptateur JDBC, la migration et l'orchestration commune, puis vérifié la cohérence de cette proposition. C'est une revue technique assistée, pas une revue indépendante de coéquipier. |
+| Relecture de conception par un autre membre | Non renseignée pour D2-B ; nom, date, remarques et décisions à consigner après une action réelle. Les mentions R2 ne sont pas réutilisées comme validation R3. |
+| Extension PRESENCE_PARMI et contrats | Retenue pour le modèle backend dans la demande explicite de réalisation de Yacine du 7 décembre ; accords intermodules et appréciation pédagogique non attestés. |
+| Réalisation et preuves R3 | Moteur, persistance, application, API et interface D2-B implémentés localement. Résultats datés des étapes en sections 13 à 17. |
+
+Yacine a explicitement demandé l'implémentation du modèle, du vérificateur, de l'extraction, du stockage, de l'application, de l'API puis de l'interface. Ces instructions ne constituent pas une attestation de relecture par un autre membre. Les règles du projet prévoient une relecture de conception ; sa trace réelle reste à compléter. Les prochaines étapes concernent la démonstration conteneurisée et l'intégration de livraison communes.
+
+**Usage IA de cette étape :** demandes de Yacine, outil Codex ; inspection des sources, proposition et rédaction de la conception, puis génération du modèle, du vérificateur, de l'extracteur et de leurs tests, exécution des vérifications et mise à jour des résultats. Les arbitrages humains futurs ne sont pas attribués à une personne sans preuve. Les pourcentages R2 du `part-ia.json` ne sont pas transférés comme mesure de ces travaux R3.
+
+Cette fiche reste locale et non publiée à ce stade. La conteneurisation et le tag v0.2.0 restent des livrables communs ultérieurs ; aucun fichier des autres membres ni rendu R2 historique n'est modifié.
+
+## 13. Première étape : modèle et vérificateur, le 7 décembre 2026
+
+### Ce qui fonctionne
+
+- [`DeclarationContrainte`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationContrainte.java) valide champs, précision à la seconde, nature et cardinalité des lieux. PRESENCE_PARMI exige 2 à 20 lieux distincts ; les ensembles sont copiés et immuables.
+- `DeclarationContrainte.depuis(Declaration)` adapte les deux natures R2 sans modifier leurs types, interfaces ou consommateurs.
+- [`InstantaneContraintes`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneContraintes.java) conserve le contexte et les données non exploitables ; le profil est explicitement `D2B_PRESENCE_ENSEMBLES`. Les droits et l'existence des références en base restent à contrôler par l'application future, pas par ce moteur sans accès au stockage.
+- [`ContexteVerification`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ContexteVerification.java) vérifie toutes les identités et parties avant la première décision, conserve les candidats identifiés et fixe les univers pour plusieurs contrôles. Les doublons d'identifiant au contenu identique sont regroupés ; les faits équivalents sous des identifiants distincts restent candidats distincts.
+- [`VerificateurCoherenceDomaines`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerificateurCoherenceDomaines.java) répond SAT, UNSAT ou INDETERMINE sans produire de conflits. Un booléen représente AUTRE_LIEU, séparément des UUID réels. Chaque contrôle utilise des domaines locaux ne modifiant pas le contexte.
+
+Le vérificateur peut être appelé sur tout l'instantané, ou sur les seuls identifiants sélectionnés dans un contexte préparé :
+
+```java
+var verificateur = new VerificateurCoherenceDomaines();
+var contexte = verificateur.preparer(instantane);
+var resultat = verificateur.verifier(contexte, contexte.declarations().keySet());
+```
+
+Un identifiant de sélection inconnu ou une donnée invalide provoque une `ErreurContratAnalyse`. La limite d'entrée, configurable et fixée à 200 par défaut, compte aussi les répétitions et les signalements non exploitables ; elle n'entraîne jamais de troncature.
+
+La surcharge avec budget et `BooleanSupplier` d'annulation compte les contraintes appliquées, pas la durée CPU. L'annulation, y compris un thread interrompu, est observée avant chaque contrainte ; elle retourne INDETERMINE avec une cause typée sans consommer le signal d'interruption du thread. Un budget épuisé a une cause distincte. Un sous-ensemble vide est immédiatement SAT, sans consommer de budget.
+
+La décision porte sur le sous-ensemble exploitable ; la complétude décrit les données non exploitables de l'instantané. SAT avec INCOMPLETE ne prouve donc pas la cohérence de toutes les données d'origine. Le statut métier NON_VERIFIABLE prévu en section 8 sera porté par le futur cas d'extraction lorsque aucune déclaration n'est exploitable ; il ne remplace pas la propriété logique SAT de l'ensemble vide.
+
+La préparation coûte O(n × L) attendu. Chaque contrôle de sous-ensemble coûte au plus O(n × L) attendu et utilise O(n × L) mémoire avec le contexte. L'extracteur O(n² × L) reste une conception, pas une implémentation livrée ici. Aucun temps de réponse n'est déduit des tests.
+
+### Vérifications réellement exécutées
+
+Le Java système est Java 8. Pour cette exécution seulement, le JDK 23.0.2 installé a été sélectionné par JAVA_HOME ; Maven 3.9.11 compile avec `--release 21`. Les paramètres de certificats Windows décrits dans le README backend ont été utilisés sans modifier le système.
+
+```powershell
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify
+```
+
+Résultat : **BUILD SUCCESS ; 204 tests, aucun échec, aucune erreur et aucun test ignoré**. Les deux suites ajoutées contiennent :
+
+| Suite | Tests JUnit | Vérifications principales |
+| --- | ---: | --- |
+| [`ModeleContraintesTest`](../../../../backend/src/test/java/fr/miage/mindcrime/moteur/contraintes/ModeleContraintesTest.java) | 31 | Champs obligatoires, cardinalités, immutabilité, ordre des lieux et adaptation R2. |
+| [`VerificateurCoherenceDomainesTest`](../../../../backend/src/test/java/fr/miage/mindcrime/moteur/contraintes/VerificateurCoherenceDomainesTest.java) | 27 | Cas classiques, triple contradiction et retraits, univers fixes, isolation, identités, données partielles, limites, budget et annulation. |
+
+Un seul test JUnit explore **11 111 séquences**, de longueur 0 à 4, sur dix formes de contraintes. Son oracle énumère indépendamment les positions cuisine, jardin, salon ou ailleurs, au lieu de réutiliser l'intersection du vérificateur. Ces séquences ne sont pas comptées comme 11 111 tests distincts.
+
+Checkstyle : **44 sources D2, zéro violation**, après ajout des sept nouvelles sources au manifeste. JaCoCo, sur ces seules sept nouvelles sources : **126 lignes couvertes sur 128 (98,44 %) et 109 branches sur 113 (96,46 %)**. Les anciennes preuves R2 sont conservées ; ces compteurs locaux ne sont pas un succès de CI distant.
+
+Enfin, toutes les sources de `moteur/contraintes/` ont été compilées isolément avec `javac --release 21` ; `jdeps --print-module-deps` indique **java.base uniquement**. Le modèle et le calcul ne nécessitent donc ni Spring, ni JPA, ni accès réseau. La [preuve locale JSON](../preuves/r3/verificateur-20261207.json) conserve les compteurs, l'environnement et les empreintes des sources/tests.
+
+Ces résultats décrivent la première étape, complétée depuis par les sections 14 et 15. Ils ne constituent pas une démonstration du parcours web ou Docker R3.
+
+## 14. Extraction réalisée le 7 décembre 2026
+
+### Résultat et garanties
+
+[`ExtracteurNoyauMinimal`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ExtracteurNoyauMinimal.java) prépare et valide toutes les données une seule fois, trie les UUID sous leur forme canonique puis applique les suppressions successives de la section 6. Il réutilise le vérificateur existant sans modifier ses interfaces ou ses tests.
+
+[`ResultatExtraction`](../../../../backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatExtraction.java) conserve les déclarations exactes sélectionnées, leurs auteurs et lieux, la partie, la révision, le périmètre et le profil de règles. La liste du noyau est immuable et suit l'ordre canonique ; aucune source équivalente non retenue n'y est ajoutée.
+
+La garantie de minimalité est dérivée du statut : GARANTIE pour NOYAU_TROUVE, NON_APPLICABLE pour AUCUN_NOYAU/NON_VERIFIABLE et NON_GARANTIE pour INTERROMPUE. Un résultat interrompu ne contient aucun noyau provisoire. La complétude décrit les données d'entrée : elle peut être COMPLETE même lorsque l'exécution est INTERROMPUE ; les deux informations ne sont pas interchangeables.
+
+```java
+var extracteur = new ExtracteurNoyauMinimal();
+var resultat = extracteur.extraire(instantane);
+// resultat.declarationsNoyau(), resultat.minimalite(), resultat.nombreAppels()
+```
+
+Une surcharge accepte un budget global d'appels, un budget de contraintes par appel et un signal d'annulation. Les budgets négatifs sont invalides ; zéro signifie qu'aucun travail correspondant n'est autorisé. Les entrées sans candidat sont résolues sans appel. Pour les autres, un budget épuisé ou une interruption du thread produit une cause typée sans prétendre avoir terminé. Le signal d'interruption du thread n'est pas effacé.
+
+### Propriétés et compteurs vérifiés
+
+La nouvelle suite [`ExtracteurNoyauMinimalTest`](../../../../backend/src/test/java/fr/miage/mindcrime/moteur/contraintes/ExtracteurNoyauMinimalTest.java) contient **24 tests JUnit**. Elle contrôle l'incompatibilité de M, la satisfiabilité de chaque M sans un membre, les références exactes et l'appartenance de M aux données d'origine. Ces propriétés sont confrontées à une énumération indépendante des positions possibles, et pas seulement au même vérificateur que celui de l'extracteur.
+
+| Cas testé | Candidats distincts m | Appels effectifs de l'extraction |
+| --- | ---: | ---: |
+| Entrée vide ou uniquement non exploitable | 0 | 0 |
+| Ensemble cohérent non vide | Au moins 1 | 1 |
+| Paire incompatible | 2 | 3 |
+| Noyau A/B/C de trois déclarations | 3 | 4 |
+| A/B/C et deux déclarations inutiles | 5 | 6 |
+| Quatre occurrences répétant deux identités incompatibles | 2 | 3 |
+
+Un cas comporte une paire incompatible et un autre noyau de trois déclarations : l'ordre canonique retient le noyau de trois. Il vérifie donc qu'une sortie minimale par inclusion n'est pas nécessairement de taille minimum. Retirer un membre de ce noyau ne répare pas le conflit indépendant restant dans la partie.
+
+Un seul test explore **11 111 jeux de zéro à quatre déclarations**, avec dix formes de présence/absence/présence parmi. Pour chacun, il énumère tous les sous-ensembles et détermine tous les noyaux minimaux à partir des positions possibles. Le noyau produit doit appartenir à cet ensemble de référence. Sur chaque jeu incompatible, le compteur doit valoir exactement m + 1 ; sur les autres, zéro ou un selon le cas. Ces 11 111 jeux comptent comme un test JUnit, pas comme autant de tests séparés.
+
+Les tests couvrent également les doublons d'auteurs différents, les permutations et UUID à bits de poids fort différents, les données partielles, les identités incohérentes, la limite d'entrée, l'annulation, le budget d'appels et le budget du vérificateur. Les interruptions après une preuve initiale de contradiction restent sans noyau garanti.
+
+### Vérification complète et preuve locale
+
+Commande réellement exécutée :
+
+```powershell
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify
+```
+
+**BUILD SUCCESS : 228 tests, aucun échec, aucune erreur et aucun test ignoré.** Les trois suites D2-B totalisent 82 tests : 31 pour le modèle, 27 pour le vérificateur et 24 pour l'extraction. JDK 23.0.2, cible Java 21 et Maven 3.9.11, sélectionnés pour le processus sans changer le Java système.
+
+Checkstyle : **47 sources D2, zéro violation**, après ajout des trois sources d'extraction au manifeste. JaCoCo sur ces trois nouvelles sources uniquement : **82 lignes couvertes sur 88 (93,18 %) et 75 branches sur 99 (75,76 %)**. La compilation isolée de tout `moteur/contraintes/` avec `--release 21` réussit ; `jdeps` indique uniquement `java.base`.
+
+La [preuve locale d'extraction](../preuves/r3/extraction-20261207.json) conserve résultats, compteurs et empreintes des dix sources R3 et des trois suites. La preuve de la première étape est conservée séparément. Ces résultats ne sont ni un benchmark de durée ni une réussite de CI distante.
+
+À cette étape d'extraction, seuls le moteur D2, ses tests, son manifeste qualité et cette documentation étaient adaptés. Le stockage et l'API ont été ajoutés aux étapes suivantes. Aucun écran R3 n'est encore fourni ; les fichiers métier D1/D3/D4/D5 et les preuves R2 sont préservés.
+
+## 15. Stockage et couche application — 7 décembre 2026
+
+### Parcours réalisé
+
+Le stockage R3 rassemble les témoignages R2 à un lieu et les nouvelles présences parmi plusieurs lieux. Le cas d'utilisation prend une copie immuable des seules déclarations accessibles au lecteur, libère la transaction de lecture, puis demande au moteur d'en extraire un noyau. Le résultat désigne les déclarations exactes de cette copie et conserve sa partie, sa révision et son périmètre. Il décrit donc cet état des données, même si d'autres témoignages sont ajoutés ensuite.
+
+| Élément | Rôle concret |
+| --- | --- |
+| [`PortExplicationsContraintes`](../../../../backend/src/main/java/fr/miage/mindcrime/application/port/PortExplicationsContraintes.java) | Contrat de lecture visible et d'écriture transactionnelle ; ne modifie pas les ports R2. |
+| [`DepotContraintesJdbc`](../../../../backend/src/main/java/fr/miage/mindcrime/infrastructure/persistence/DepotContraintesJdbc.java) | Réutilise l'adaptateur R2 pour l'accès, son verrou et les témoignages existants ; ajoute les ensembles de lieux. |
+| [`SoumettreContrainte`](../../../../backend/src/main/java/fr/miage/mindcrime/application/alibi/SoumettreContrainte.java) | Valide la saisie, attribue un UUID côté application et conserve l'auteur fourni par le contexte serveur, distinct du suspect. |
+| [`ConsulterContraintes`](../../../../backend/src/main/java/fr/miage/mindcrime/application/alibi/ConsulterContraintes.java) | Charge l'instantané et refuse une réponse d'un autre lecteur ou d'une autre partie. |
+| [`ExpliquerContradiction`](../../../../backend/src/main/java/fr/miage/mindcrime/application/alibi/ExpliquerContradiction.java) | Charge une seule fois puis extrait ; peut refuser une révision devenue différente de celle attendue. |
+
+Exemple d'appel **applicatif**, sans endpoint R3 à ce stade :
+
+```java
+var instantane = consulterContraintes.charger(partieId, lecteurId);
+var resultat = expliquerContradiction.executer(partieId, lecteurId, instantane.revision());
+```
+
+### Migration compatible et conservation de R2
+
+La migration [`V2026120702__d2_presences_parmi.sql`](../../../../backend/src/main/resources/db/migration/contraintes/V2026120702__d2_presences_parmi.sql) crée seulement les deux tables d'ensembles. Une déclaration conserve un seul identifiant, quel que soit son nombre de lieux. Les clés étrangères composées imposent que l'auteur, le suspect, les lieux et l'en-tête appartiennent à la même partie. Le moteur valide les 2 à 20 lieux distincts ; ce contrôle de cardinalité ne repose pas sur une contrainte SQL d'agrégation.
+
+Avant création, `git fetch origin` et l'inspection des migrations des **25 références distantes disponibles** n'ont révélé aucun usage du numéro `2026120702`. Les versions observées étaient `1`, `4`, `2026112401`, `2026112901`, `2026113001`, `2026113002` et `2026113003`. Cette vérification ne remplace pas l'accord de l'équipe lors de l'intégration et doit être renouvelée si d'autres migrations arrivent.
+
+Les anciennes présences et absences restent dans `d2_temoignage`, sans copie ni changement d'identifiant. Les nouvelles contraintes à un lieu passent également par cette table et restent lisibles par R2. Les endpoints et analyses R2 gardent leur portée d'origine : ils ne prennent pas en compte PRESENCE_PARMI. Le parcours commun R2 et les modules D1/D3/D4/D5 ne sont pas modifiés pour prétendre le contraire.
+
+### Instantané, visibilité et révision
+
+La lecture R3 passe dans la transaction de `DepotTemoignagesJdbc`, sous son verrou `SELECT ... FOR UPDATE` sur `d2_dossier`. Elle y lit les deux formats avant de rendre l'instantané immuable. Une écriture utilisant les ports R2 ou R3 de la même partie ne peut donc pas s'intercaler entre ces lectures. Le calcul du noyau intervient après le retour du port, sans ouvrir de transaction englobante dans le cas d'utilisation.
+
+Les droits sont ceux du socle D2 actuel : une entrée dans `d2_acces` est nécessaire ; une déclaration est accessible si elle est PUBLIC ou si le lecteur en est l'auteur. Les filtres de partie et de visibilité sont appliqués en SQL, avant de construire les ensembles ou leur révision. Une déclaration privée d'un autre auteur, même mal formée, n'entre pas dans ce contrôle. Le futur contrôleur devra tirer le lecteur du contexte authentifié, pas d'un identifiant arbitraire envoyé par le client.
+
+La **révision** est une empreinte SHA-256 du profil de règles, de la partie, du périmètre `LECTEUR:<uuid>` et du contenu visible. Les déclarations sont triées par UUID et leurs lieux par UUID ; les chaînes sont préfixées par leur longueur. Ce n'est pas un compteur chronologique. Réordonner les mêmes lieux ne la change pas ; changer une déclaration visible la change. Une modification exclusivement cachée ne modifie ni cette empreinte ni le résultat du lecteur.
+
+Cette coordination suppose que les écritures concurrentes, y compris les futures modifications de visibilité ou de droits, respectent le même verrou. Un script SQL externe qui le contourne n'est pas couvert par cette garantie. Les règles multijoueurs D4 et les correspondances interdomaines restent celles du socle ; aucune nouvelle politique de droits collective n'est déclarée validée.
+
+### Recalcul et erreurs
+
+**Les noyaux sont recalculés à la demande.** Ils ne sont pas enregistrés en base : cela évite de servir une explication périmée après ajout, modification ou changement de visibilité. Pour retrouver un résultat, il faut disposer du même instantané ; l'empreinte seule ne conserve pas son historique. Les limites du moteur restent applicables, notamment 200 entrées visibles par défaut et au plus m + 1 appels pour une extraction aboutie sur m candidats incompatibles. Ce choix n'est pas appuyé par un benchmark.
+
+La soumission R3 vérifie la limite sur les données visibles **R2 et R3 réunies** dans la transaction ; un dépassement annule l'écriture complète. Les voies R2 gardent leur propre contrat : si elles font dépasser cette limite combinée, une extraction R3 suivante est refusée, jamais tronquée. Le contrôle des références et des identifiants est effectué avant l'écriture ; la lecture détecte aussi une collision historique entre les deux tables.
+
+Une contradiction valide est conservée. Une référence inaccessible lève `ContexteInaccessible` ; une donnée invalide ou un ensemble stocké mal formé lève `ErreurContratAnalyse` ; une révision attendue différente lève `RevisionContraintesDepassee`. Une panne transactionnelle est propagée comme erreur technique, sans verdict métier. Un calcul interrompu conserve le statut INTERROMPUE sans noyau garanti. Toute exception propagée pendant la soumission annule l'en-tête et ses lieux.
+
+Les nouvelles soumissions sont PUBLIC, conformément à la voie R2 actuelle. Les cas privés sont vérifiés par des données de test ; aucun écran de gestion de leur visibilité n'est ajouté ici.
+
+### Vérification et périmètre de la modification
+
+Les tests de cette étape sont dans [`backend/src/test/java/fr/miage/mindcrime/d2b/`](../../../../backend/src/test/java/fr/miage/mindcrime/d2b/). La doublure du port est réservée aux tests applicatifs ; les tests SQL utilisent le véritable adaptateur JDBC, Flyway et H2. Chaque fixture possède sa base en mémoire et son pool de connexions ; la migration et les redémarrages utilisent uniquement un dossier JUnit temporaire. Aucune base personnelle n'est ouverte par ces nouveaux tests.
+
+Les adaptations communes sont limitées au câblage des beans D2, aux inclusions D2 JaCoCo/Checkstyle du `pom.xml` et aux cibles historiques du test partagé `MigrationsCommunesTest`. Ses assertions D1/D3/D4/D5 restent intactes : il s'arrête explicitement au socle R2, tandis que le nouveau test contrôle la migration jusqu'à R3. Aucun ancien SQL ni code métier des autres domaines n'est réécrit.
+
+| Suite ajoutée | Tests JUnit | Ce qu'elle vérifie |
+| --- | ---: | --- |
+| `ApplicationContraintesTest` | 12 | Chargement unique, contexte, références, recalcul, révision attendue, auteur, invalidité, erreurs et interruption. |
+| `PersistanceContraintesTest` | 15 | Union R2/R3, noyau de trois, isolement, droits, privé, révision canonique, clés étrangères, collisions, doublons, rollback, limite et concurrence. |
+| `MigrationContraintesTest` | 1 | Mise à niveau d'une base aux sept migrations R2, conservation des checksums et témoignages, reprise R3 et deux réouvertures. |
+| `RaccordementContraintesSpringTest` | 1 | Soumission et extraction via les beans et le gestionnaire de transactions réellement configurés. |
+
+Commandes exécutées depuis la racine, après lecture du README backend et vérification de Java :
+
+```powershell
+git -c http.sslBackend=schannel fetch origin
+git for-each-ref --format="%(refname)" refs/remotes/origin
+# Inspection de chaque référence retournée :
+git ls-tree -r --name-only <reference> -- backend/src/main/resources/db/migration
+
+# JDK sélectionné seulement pour le processus ; compilation avec --release 21 :
+$env:JAVA_HOME = 'C:/Program Files/Java/jdk-23'
+$env:MAVEN_OPTS = '-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE'
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml '-Dtest=fr.miage.mindcrime.d2b.*Test,MigrationsCommunesTest' test
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify
+git diff --check
+```
+
+Le passage ciblé après correction des fixtures a réussi avec **30 tests** ; trois cas d'erreur supplémentaires ont ensuite été ajoutés. Le dernier `clean verify` réussit avec **257 tests, zéro échec, zéro erreur et zéro test ignoré**, dont **29 nouveaux tests** pour cette étape et **111 tests D2-B** au total. Environnement : JDK 23.0.2, cible Java 21, Maven 3.9.11, H2 2.4.240 et Flyway 11.14.1. Le premier passage avait révélé les compteurs historiques de migration et une fixture H2 à connexions éphémères ; le pool dédié a corrigé cette fixture. Un test de panne attendait aussi une erreur JDBC alors que l'ouverture de transaction échoue d'abord : l'assertion attend désormais `CannotCreateTransactionException`. Aucun contournement de contrôle métier n'a été ajouté pour faire passer les tests.
+
+Checkstyle : **54 sources D2, zéro violation**. JaCoCo sur les **sept nouvelles sources de stockage/application uniquement** : **128 lignes sur 136 (94,12 %)** et **54 branches sur 61 (88,52 %)**. Les empreintes des sept migrations antérieures, des trois bases personnelles et des treize sources/tests référencés par la preuve d'extraction sont inchangées. Les compteurs et empreintes de cette étape sont conservés dans la [preuve locale de persistance](../preuves/r3/persistance-20261207.json).
+
+Ces tests valident H2, pas PostgreSQL. Flyway signale que H2 2.4.240 est plus récent que sa version H2 vérifiée (2.3.232). Ils ne démontrent ni une CI distante, ni une interface R3, ni la démonstration Docker. Les résultats restent locaux sur `yacine_ferdjallah`, sans commit ni publication de cette étape.
+
+**Usage IA de ce raccordement :** à la demande de Yacine, Codex a proposé et généré le port, les cas d'utilisation, l'adaptateur, la migration et leurs tests ; il a exécuté les vérifications, corrigé la fixture H2 et les assertions de test, puis documenté les résultats. Aucune relecture de coéquipier ni validation humaine n'est déduite de ces tests. Les traces et pourcentages R2 sont préservés. Prochaine étape : API et interface D2-B, puis démonstration et intégration de livraison communes.
+
+## 16. API REST — 7 décembre 2026
+
+[`ContraintesControleur`](../../../../backend/src/main/java/fr/miage/mindcrime/api/rest/ContraintesControleur.java) raccorde les trois cas d'utilisation existants, sans SQL ni calcul de domaine dans le contrôleur. Il fournit la création de présences multi-lieux, la liste et la lecture individuelle des contraintes visibles, puis la demande d'explication sur la révision attendue. Le [guide API D2-B](../api/v0.2.0-D2-B.md) décrit toutes les requêtes et réponses avec le scénario de trois déclarations.
+
+[`NoyauMinimalReponse`](../../../../backend/src/main/java/fr/miage/mindcrime/api/dto/NoyauMinimalReponse.java) contient partie, révision, périmètre, profil de règles, statut, garantie de minimalité, motif, message, références et déclarations exactes du noyau, complétude, entrées non exploitables, compteur d'appels et cause éventuelle d'interruption. Les lieux et les raisons de non-exploitabilité sont ordonnés pour une sortie stable. Le motif d'incompatibilité n'est présent que lorsqu'un noyau est obtenu.
+
+Les statuts métier restent distincts : NOYAU_TROUVE avec GARANTIE ; AUCUN_NOYAU ou NON_VERIFIABLE avec NON_APPLICABLE ; INTERROMPUE avec NON_GARANTIE et aucun noyau provisoire. Le résultat métier a le statut HTTP 200. Une présence créée a le statut 201 avec une Location consultable. Les requêtes invalides et les pannes ont des réponses ProblemDetail séparées (400/422, 404, 409 ou 503). [`ErreursContraintesApi`](../../../../backend/src/main/java/fr/miage/mindcrime/api/rest/ErreursContraintesApi.java) est limité à ce nouveau contrôleur ; il ne remplace pas les gestionnaires R2 ou des autres domaines.
+
+La configuration de sécurité existante est étendue seulement aux quatre nouvelles routes : authentification sur les GET et POST, CSRF sur les POST. L'identité reste celle du compte local configuré, pas un auteur choisi dans le JSON. Les corps inconnus sont refusés ; des lieux répétés ne sont pas silencieusement dédupliqués. Le port vérifie les accès et matérialise les seules données visibles avant le calcul. Les tests comparent les réponses JSON entières avant et après ajout ou modification de données privées, y compris les compteurs d'une extraction interrompue.
+
+Le cas d'utilisation accepte désormais des budgets configurés côté serveur. Les propriétés `mindcrime.d2.extraction.budget-appels` et `mindcrime.d2.extraction.budget-contraintes` ont pour valeurs par défaut 201 et 200, suffisantes pour la limite actuelle de 200 entrées. Le constructeur applicatif existant reste compatible. Les valeurs négatives sont rejetées ; zéro est valide. Ce bornage compte des opérations, pas une durée CPU. Les budgets ne sont pas exposés dans la requête. Le moteur, le stockage, les migrations et les endpoints R2 ne sont pas modifiés pour cet ajout API.
+
+### Vérifications API
+
+Les nouveaux tests HTTP démarrent de vrais serveurs Spring/Tomcat sur ports aléatoires et des bases H2 distinctes : `d2b-api` pour les résultats aboutis, `d2b-api-budget` pour un seul appel autorisé. Ils passent par l'authentification Basic et le cookie/jeton CSRF. Aucun mock du moteur n'est utilisé pour obtenir le statut INTERROMPUE. Les cas de données non exploitables, que la saisie SQL actuelle ne produit pas, sont construits dans un port de lecture explicitement réservé aux tests du contrat.
+
+| Suite ajoutée | Tests JUnit | Vérifications |
+| --- | ---: | --- |
+| `NoyauMinimalApiTest` | 15 | Noyau de trois, références exactes et métadonnées, Location, absence de noyau, routes R2, 400/422/404/409, 401/403 et CSRF, isolation, privé d'autrui/de l'auteur, panne SQL et rollback, limite combinée. |
+| `NoyauMinimalInterrompuApiTest` | 2 | Vraie extraction bornée interrompue sans garantie ; privé sans effet sur la révision, le compteur ou la cause. |
+| `ContratNoyauMinimalTest` | 3 | Distinction NON_VERIFIABLE/données partielles, maintien des références et budgets applicatifs. |
+
+Commandes exécutées, avec le JDK 23.0.2 sélectionné par JAVA_HOME et Maven 3.9.11 ciblant Java 21, sans modifier le Java système :
+
+```powershell
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml '-Dtest=NoyauMinimalApiTest,NoyauMinimalInterrompuApiTest,ContratNoyauMinimalTest,TemoignagesApiTest' clean test
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify
+git diff --check
+```
+
+Le passage ciblé réussit avec **34 tests**, comprenant les 20 nouveaux tests et les 14 tests HTTP R2 préexistants. La vérification complète réussit avec **277 tests, zéro échec, zéro erreur et zéro test ignoré**, dont **131 tests D2-B** cumulés. Checkstyle : **61 sources D2, zéro violation**. JaCoCo sur les **sept nouvelles sources API uniquement** : **45 lignes sur 45 et 4 branches sur 4** ; ces compteurs restreints ne mesurent pas la couverture de toute la fonctionnalité.
+
+Les quatre anciens fichiers de routes/DTO R2 sont inchangés, comme les sept migrations antérieures, les trois bases personnelles, les treize sources/tests référencés par la preuve du moteur et les sources de persistance non concernées par le bornage applicatif. La [preuve API locale](../preuves/r3/api-20261207.json) conserve les commandes, les suites, les périmètres et les empreintes des fichiers. Les cinq exemples JSON du guide ont été relus syntaxiquement et les liens locaux vérifiés. Les exemples sont explicitement illustratifs, pas une capture de UUID réellement créés.
+
+Ces résultats valident le contrat HTTP sous H2, avec le compte local actuel. Ils ne constituent ni un test PostgreSQL, ni une validation multijoueur, ni une CI distante. Aucun commit ni push n'est effectué pour cette étape.
+
+**Usage IA de l'étape API :** à la demande de Yacine, Codex a généré les DTO, le contrôleur, le gestionnaire d'erreurs et les tests, étendu le câblage et la sécurité D2, puis exécuté les commandes et rédigé les exemples. Une erreur de typage dans un premier test a été corrigée avant les essais HTTP. Aucune relecture de coéquipier, validation humaine ou CI distante n'est inventée. L'écran R3, la démonstration Docker et l'intégration de livraison restent à réaliser.
+
+## 17. Parcours utilisateur D2-B — 7 décembre 2026
+
+Le parcours est intégré à `/temoignages.html`, dans l'écran D2 existant. Un seul formulaire propose présence, absence et présence parmi plusieurs lieux. Pour cette dernière, les cases à cocher exigent 2 à 20 lieux distincts ; l'interface transmet la saisie à l'API, sans en déduire une contradiction. L'auteur reste fourni par le serveur.
+
+[`NoyauMinimalPanel`](../../../../frontend/src/d2b/NoyauMinimalPanel.tsx) affiche le résultat calculé en Java : déclarations retenues, auteurs, lieux, instant, références, motif et limites de la minimalité. Les références conduisent à l'historique unifié. Une ligne non retenue dans ce noyau n'est pas déclarée sans conflit. L'analyse R2 reste disponible dans un volet séparé, explicitement limité aux présences et absences à un lieu.
+
+Les types et styles nouveaux sont dans [`frontend/src/d2b/`](../../../../frontend/src/d2b/). Les sélecteurs CSS sont limités aux nouveaux éléments D2 ; aucun fichier de style partagé ni composant D1/D3/D4/D5 n'est réécrit. Le transport commun `ClientApi` conserve les messages d'erreur existants et ajoute un statut HTTP à leur classe Error pour traiter 409 ; une réponse non JSON donne désormais un message lisible. Cet ajout de transport ne modifie aucun algorithme des autres domaines.
+
+L'écran distingue chargement, erreur de requête, absence de noyau, noyau garanti, calcul interrompu, informations insuffisantes et données incomplètes. Après un enregistrement, l'ancien résultat est étiqueté **Résultat ancien**, sa garantie porte sur son ancienne révision et les lignes doivent être réanalysées. Une erreur de relecture après sauvegarde demande une actualisation, sans inviter à enregistrer une deuxième fois par erreur. Un échec d'une nouvelle explication distingue explicitement le résultat précédent éventuellement conservé.
+
+Le frontend ne surveille pas en permanence les autres onglets. Un clic sur Actualiser compare les révisions chargées ; une demande devenue obsolète reçoit 409, recharge la liste et conserve l'avertissement jusqu'à un nouveau calcul. Changer un champ sans l'enregistrer ne périme pas les déclarations en base. Le [guide utilisateur D2-B](../api/parcours-D2-B.md) donne la procédure de démonstration, les états affichés et les commandes.
+
+### Conditions des essais navigateur
+
+Les essais utilisent le navigateur intégré et le vrai serveur Spring/Java avec le frontend de production construit par Vite. Les serveurs sont lancés avec des URL H2 **en mémoire** explicites, distinctes des fichiers personnels : port 18082 pour le parcours normal, port 18083 avec `budget-appels=1` pour le calcul interrompu.
+
+Un relais **local de test**, port 18084, transmet les appels au serveur normal. Il retarde les demandes d'explication pour rendre le chargement observable et peut retourner une panne 503 explicitement injectée. Les verdicts et noyaux des parcours normaux proviennent réellement de Java ; la panne injectée ne constitue pas un essai d'indisponibilité réelle de la base. Le relais a été corrigé pour conserver Host et l'origine du navigateur, sans désactiver CORS, l'authentification ou CSRF. Les premiers échecs de ce relais et un rechargement trop tôt après redémarrage ne sont pas déclarés comme des succès du parcours.
+
+Les observations du navigateur sont des scénarios exécutés, pas de nouveaux tests JUnit ni une nouvelle mesure de couverture JavaScript. Les limites des essais sont précisées avec leurs résultats ci-dessous.
+
+### Observations réellement vérifiées
+
+| Scénario exécuté | Résultat observé |
+| --- | --- |
+| Connexion et dossier vide | Ouverture en cours puis dossier accessible ; une demande d'explication retourne « Aucun noyau incompatible détecté ». |
+| Une seule case de lieu cochée | Enregistrement multi-lieux désactivé ; il devient possible avec Cuisine et Jardin. |
+| Deux présences « Cuisine ou Jardin » identiques | Deux références distinctes dans l'historique, aucun noyau incompatible après analyse. |
+| Ajout de l'absence de Cuisine | Ensemble encore cohérent selon Java. |
+| Ajout de l'absence de Jardin | Quatre déclarations visibles, noyau de trois seulement : une présence multi-lieux et les deux absences. Motif, auteurs, instant, références et garantie affichés. |
+| Doublon supplémentaire de l'absence du Jardin | « Résultat ancien » et « Garantie pour l'ancienne révision » ; après recalcul, cinq déclarations visibles mais toujours un noyau de trois. Les autres lignes sont « Non retenue dans ce noyau ». |
+| Nouveau témoignage depuis un second onglet | Ajout d'une présence indépendante de Bastien ; l'ancien onglet reçoit réellement 409, recharge six lignes et marque l'ancien résultat. Une nouvelle demande retrouve un noyau de trois. |
+| Budget serveur d'un appel, sur trois déclarations incompatibles | « Calcul incomplet », message indiquant qu'aucun noyau minimal n'est garanti ; aucune liste de noyau provisoire. C'est le vrai moteur Java borné, sans réponse simulée. |
+| Relais retardant l'explication | « Calcul en cours sur le serveur… » et désactivation des saisies, enregistrement, actualisation et fermeture pendant le calcul. |
+| Panne 503 injectée par le relais | Alerte explicite ; après clarification du libellé et reconstruction, « Dernier résultat conservé — nouvelle demande en erreur » et « Garantie du résultat précédent ». |
+| Suppression de la panne injectée | Nouvelle demande réussie, alerte supprimée, noyau de trois et garantie actuelle réaffichés. |
+| Lien de référence dans le noyau | Navigation vers l'ancre de la déclaration correspondante dans l'historique. |
+| Autres parcours | Les pages génération/interrogatoire, déplacements, déductions et accueil chargent leurs titres attendus. Cela ne constitue pas un nouveau test complet de leurs algorithmes. |
+
+Une inspection visuelle a également été réalisée dans le navigateur, sur la présentation étroite de l'onglet initial puis sur l'onglet de test standard. Les champs et les références sont lisibles ; l'historique dispose de son défilement horizontal. Il ne s'agit pas d'une campagne exhaustive sur tous les appareils.
+
+La version finale reconstruite a été rechargée puis rejouée avec deux présences identiques et les deux absences : quatre lignes visibles, noyau de trois. Un appel de contrôle direct au serveur Java a retourné **les trois mêmes UUID que ceux lus dans le navigateur**, avec statut NOYAU_TROUVE et minimalité GARANTIE. La panne injectée et sa reprise ont ensuite été revérifiées avec le libellé final.
+
+### Commandes et portée de la validation
+
+Node **22.13.1**, npm **10.9.2**, TypeScript **5.8.3** et Vite **6.4.6**. Commandes exécutées depuis la racine :
+
+```powershell
+npm.cmd --prefix frontend run build
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml -DskipTests package
+git diff --check
+```
+
+**Le build frontend réussit** : `tsc -b` puis `vite build`, 55 modules transformés et cinq entrées HTML générées. Le JAR Spring est reconstruit avec les ressources frontend. Le JDK de ce processus est 23.0.2, cible Java 21. Les commandes de démarrage sur base en mémoire sont données dans le guide utilisateur. Les serveurs et le relais de test sont arrêtés après les essais ; aucune base personnelle n'a été utilisée pour cette démonstration.
+
+`package -DskipTests` est une préparation du serveur, pas une nouvelle exécution des tests Java. Les **277 tests** de l'étape API restent un résultat antérieur, avec leurs preuves conservées ; les fichiers backend concernés sont inchangés à cette étape. Aucune couverture frontend, CI distante ou exécution Docker n'est revendiquée. Le contrôle final des ressources du JAR, des fichiers préservés et des observations est consigné dans la [preuve locale du parcours](../preuves/r3/interface-20261207.json).
+
+Le rendu des statuts NON_VERIFIABLE et des données INCOMPLETE est implémenté, mais ces branches n'ont pas été provoquées par une saisie SQL dans le navigateur : la saisie actuelle rejette ces données. Leurs contrats ont été testés à l'étape API. La perte de réseau pendant une sauvegarde et toutes les tailles d'écran n'ont pas fait l'objet d'une campagne complète.
+
+**Usage IA de l'étape interface :** à la demande de Yacine, Codex a généré les types, les appels API et les composants D2-B, adapté l'écran D2 et le transport d'erreurs, construit les ressources, piloté le navigateur et rédigé ce compte rendu. Les modifications du relais et du libellé d'erreur sont des corrections techniques effectivement réalisées. Aucune action manuelle d'étudiant, relecture de coéquipier ou validation collective n'est inventée. Les changements restent locaux sur `yacine_ferdjallah`, sans commit ni push de cette étape.
+
+## 18. Vérification de l'autonomie et des raccordements — 7 décembre 2026
+
+### Démonstration isolée, sans les autres modules
+
+[`DemonstrationNoyauMinimal`](../../../../backend/src/main/java/fr/miage/mindcrime/infrastructure/demo/DemonstrationNoyauMinimal.java) est un point d'entrée de démonstration D2 avec des données fictives préparées. Il appelle les classes métier existantes, sans nouvelle implémentation d'algorithme et sans inventer un service D1/D4 de production.
+
+L'essai a compilé **uniquement** les sources `moteur/contraintes/` et cette classe de démonstration dans un répertoire isolé, sans utiliser `backend/target/classes` ni un JAR Spring. La commande `jdeps --print-module-deps` retourne **java.base**. Le calcul est donc exécutable sans Spring, JPA, SQL, HTTP ou classe d'un autre domaine.
+
+| Jeu préparé | Résultat réellement exécuté |
+| --- | --- |
+| Présence parmi Cuisine/Jardin, absence de Cuisine, absence de Jardin | NOYAU_TROUVE, trois déclarations, GARANTIE, quatre appels du vérificateur. |
+| Retrait successif de chacun des trois membres | SAT pour chacun des trois groupes restants. |
+| Deux absences seules | AUCUN_NOYAU ; un autre lieu reste possible. |
+| Ajout d'une présence équivalente avec une référence distincte | Quatre déclarations d'entrée, noyau de trois. |
+| Même triple avec un seul appel autorisé | INTERROMPUE, NON_GARANTIE, aucun noyau provisoire. |
+
+Après une compilation Maven ordinaire, la démonstration se relance aussi par :
+
+```powershell
+& "$env:JAVA_HOME/bin/java.exe" -cp backend/target/classes fr.miage.mindcrime.infrastructure.demo.DemonstrationNoyauMinimal
+```
+
+La preuve d'indépendance utilise cependant la compilation isolée décrite ci-dessus, afin que la présence des autres classes dans `target/classes` ne masque pas une dépendance.
+
+### Échanges vérifiés avec les vrais ports et adaptateurs
+
+La nouvelle suite [`RaccordementsD2BTest`](../../../../backend/src/test/java/fr/miage/mindcrime/d2b/RaccordementsD2BTest.java) utilise le contexte Spring réel et une base dédiée `jdbc:h2:mem:d2b-raccordements`. Chaque scénario crée sa propre partie, avec une génération D1 de seed 42 et cinq suspects. Aucun moteur ni port D1/D3/D4/D5 n'est remplacé par un mock ou une doublure.
+
+| Test | Ce qui est vérifié et interprétation |
+| --- | --- |
+| Création D1 et référentiel | Création commune réelle, correspondances des suspects/lieux, fuseau UTC, identifiants distincts entre parties et accès refusé à un lecteur non autorisé. |
+| Réponse D4 relue par D2-B | Réponse située réellement produite et persistée ; conservation de l'UUID, de l'auteur lecteur, du suspect concerné, du lieu et de l'instant converti. |
+| Réponse D4 + présence multi-lieux D2-B | Noyau garanti de deux déclarations sur la partie commune, avec les deux références exactes et le bon contexte. L'analyse commune R2 demeure sans conflit : elle ne voit pas la nouvelle nature. |
+| Indices visibles D1 | L'adaptateur R2 fournit des déclarations convertibles pour le moteur D2-B. Un instantané assemblé explicitement dans le test est cohérent. Le port de stockage R3 reste vide tant qu'aucun témoignage n'est enregistré : ce n'est pas un import automatique des indices. |
+| Conventions D3 et responsabilité des trajets | Date UTC et correspondances 20 h/21 h/22 h vérifiées ; le vrai réseau et le vrai service D3 sont utilisés. Deux présences à 20 h et 20 h 59 sont cohérentes pour D2-B, mais D3 refuse le trajet de 59 minutes sur ce réseau issu de D1. |
+| Consommation D5 encore en R2 | Une analyse D5 est réellement calculée et conservée. Un ajout PRESENCE_PARMI change la révision D2-B, mais conserve les entrées R2 et le contexte/cache D5. La même analyse D5 reste consultable : c'est une limite établie, pas une validation de la prise en charge D2-B par D5. |
+
+Les objets directement préparés pour la démonstration et l'assemblage d'indices du test sont identifiés comme tels. Les adaptateurs `PartiesLieesJdbc`, `DepotTemoignagesJdbc`, `DepotContraintesJdbc`, le port des réseaux et la persistance D5 sont ceux du projet. Les tests passent par les services applicatifs ; ils n'ajoutent pas de nouvel essai HTTP ou navigateur du parcours commun complet. Les précédents essais HTTP et navigateur D2-B conservent leur périmètre propre.
+
+Le dossier fixe installé par `DonneesDemonstration` reste un référentiel de démonstration, substitut provisoire des données D1/D4. `DepotDeclarationsEnMemoire`, utilisé par l'ancienne démonstration R2, et les ports factices des tests unitaires ne prouvent pas un raccordement réel. Les six tests ci-dessus créent au contraire une nouvelle partie par le vrai service commun et relisent les données qu'il persiste ; ils n'utilisent pas ces doublures pour simuler les échanges entre domaines.
+
+### Commandes et résultats
+
+Après lecture du README backend et vérification de Java/JAVA_HOME :
+
+```powershell
+# Vérification ciblée des échanges, puis de l'ensemble du backend :
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml '-Dtest=RaccordementsD2BTest' test
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify
+
+# Contrôle autonome : sources D2 et démonstration uniquement, sans dépendance de build :
+& "$env:JAVA_HOME/bin/javac.exe" --release 21 -encoding UTF-8 -d <classes-isolees> <sources-contraintes> <DemonstrationNoyauMinimal.java>
+& "$env:JAVA_HOME/bin/java.exe" -cp <classes-isolees> fr.miage.mindcrime.infrastructure.demo.DemonstrationNoyauMinimal
+& "$env:JAVA_HOME/bin/jdeps.exe" --print-module-deps <classes-isolees>
+git diff --check
+```
+
+Les chemins entre chevrons décrivent les entrées du contrôle isolé, pas des arguments à copier littéralement. L'exécution locale a utilisé une liste exacte des fichiers D2 et un répertoire sous `.tools/`. Le script de vérification a été ajusté pour décoder la sortie Windows CP1252, puis a enregistré la sortie vérifiée en UTF-8 ; aucun changement du Java système n'a été fait.
+
+**BUILD SUCCESS : 283 tests, zéro échec, zéro erreur et zéro test ignoré**, dont les **six nouveaux tests** de raccordement. Checkstyle : **62 sources D2, zéro violation**. JDK 23.0.2 pour le processus, cible Java 21 et Maven 3.9.11. Le contrôle isolé réussit également ; les données personnelles et les migrations publiées sont préservées. La [preuve locale d'autonomie et de raccordement](../preuves/r3/raccordements-20261207.json) consigne les résultats, le périmètre et les empreintes des fichiers.
+
+### Portée et travaux restants
+
+Aucune adaptation commune n'est nécessaire pour lire les réponses R2 de D4 dans D2-B. Cette étape ajoute uniquement la démonstration D2, ses contrôles de raccordement et sa documentation ; le manifeste qualité D2 référence la nouvelle source. Les fichiers métier des autres domaines et les adaptateurs communs sont préservés.
+
+Une intégration D2-B complète demanderait des décisions et des raccordements supplémentaires : inclusion explicite des indices D1 dans le périmètre R3 si elle est souhaitée ; évaluation des contraintes multi-lieux lors de la sélection D4 ; consommation du résultat D2-B et invalidation de contexte D5 ; accès à l'explication depuis l'accueil commun. Ces travaux ne sont pas déclarés réalisés par les six tests. La génération n'est essayée ici que sur la seed 42 ; le multijoueur, PostgreSQL, les migrations en production et la démonstration Docker ne sont pas validés par cet essai H2.
+
+**Usage IA de cette vérification :** Codex a inspecté les contrats et adaptateurs existants, généré la démonstration et les six tests D2, exécuté les commandes et rédigé les observations à la demande de Yacine. Les données préparées et les conclusions sur les limites sont explicites ; aucune validation humaine ou revue de coéquipier n'est inventée. Les modifications restent locales sur `yacine_ferdjallah`, sans commit ni push de cette étape.
+
+## 19. Conteneurisation commune — contrôle du 8 décembre 2026
+
+**La validation dans Docker est bloquée.** Les tests applicatifs et la construction du frontend sur l'hôte réussissent ; aucune image n'a été construite, aucun conteneur démarré et aucun redémarrage avec volume Docker n'a été exécuté. Ces états sont séparés dans la [procédure D2-B](../validation-docker/README.md) et la [preuve locale](../preuves/r3/docker-20261208.json).
+
+### Inspection et blocage constaté
+
+Le Dockerfile, `compose.yaml`, `.dockerignore`, `doc/equipe/DOCKER.md`, le README backend et le `pom.xml` ont été examinés avant les commandes. Le Dockerfile construit le frontend avec Node 22, puis le JAR avec Maven/Java 21 et **`-DskipTests clean package`**, avant d'utiliser un JRE 21 et un utilisateur 10001. Les tests applicatifs doivent donc être exécutés séparément du build Docker.
+
+Le nom `mindcrime-backend-0.1.0-SNAPSHOT.jar` du `pom.xml` correspond exactement au fichier copié par le Dockerfile. Aucun changement de nom ou de version n'est nécessaire pour construire cet état du projet. Ni la version collective, ni les images de base, ni les fichiers Docker communs ne sont modifiés ici.
+
+| Diagnostic exécuté | Résultat actuel |
+| --- | --- |
+| Recherche de `docker` et `docker-compose` | Aucun exécutable dans le PATH. Podman et nerdctl également introuvables. |
+| `docker info` | CommandNotFoundException : `The term 'docker' is not recognized as a name of a cmdlet, function, script file, or executable program.` Aucun contact avec un moteur Docker. |
+| Chemins usuels Docker Desktop et Rancher Desktop | Quatre chemins contrôlés, tous absents. Aucune installation utilisable trouvée par la recherche effectuée. |
+| Services `com.docker.service`, `docker`, `containerd` | Aucun de ces services présent. |
+| `wsl --status`, `wsl --list --quiet`, `wsl --list --verbose` | WSL indique une version par défaut 2, mais aucune distribution installée ; aucun Docker sous WSL n'est disponible pour cet essai. |
+
+Ce diagnostic concerne le poste Windows actuel. Le refus de socket Linux décrit dans le document collectif du 1er décembre est conservé comme historique ; ce n'est pas le blocage observé ici. Aucun logiciel, service, groupe, droit de socket ou réglage de sécurité n'a été modifié.
+
+### Vérifications réellement possibles
+
+Après sélection du JDK 23.0.2 installé pour le seul processus Maven, en ciblant Java 21 :
+
+```powershell
+.\backend\mvnw.cmd -B -ntp -f backend/pom.xml clean verify
+npm.cmd --prefix frontend run build
+git diff --check
+```
+
+La vérification backend réussit avec **283 tests, zéro échec, zéro erreur et zéro test ignoré**, puis zéro violation Checkstyle sur **62 sources D2**. Elle inclut les tests API D2-B, les droits et la visibilité, les références du noyau, ainsi que le test de migration/réouverture de la base H2. Ce dernier conserve les données R2 et multi-lieux et retrouve le même noyau après réouverture d'un fichier JUnit temporaire ; il **ne teste pas un volume Docker**.
+
+Le build TypeScript/Vite sur l'hôte réussit avec **55 modules et cinq pages HTML**. Le JAR local construit par `verify` embarque ces ressources. Le Java système reste Java 8 ; l'exécution réelle du JRE 21 des images reste à vérifier. Les tests se déroulent sur des bases dédiées ; les fichiers personnels et les migrations publiées sont préservés.
+
+Le compose et sa surcharge D2 ont fait l'objet d'une analyse syntaxique YAML et d'une inspection des chemins et du port. `docker compose config`, la résolution des images et la construction Linux ne sont pas déclarés validés par cette analyse.
+
+### Projet de validation préparé, non démarré
+
+La procédure prévoit le projet **`mindcrime-d2b-r3-20261208`**, le port hôte **`127.0.0.1:18086`**, le volume attendu **`mindcrime-d2b-r3-20261208_mindcrime-data`** et une image propre à la validation. Le port a été réservé brièvement par une sonde TCP puis libéré ; cela prouve sa disponibilité au contrôle, pas lors d'un lancement futur.
+
+La [surcharge D2](../validation-docker/compose.override.yaml) change uniquement le nom de l'image afin de préserver `mindcrime:local`. Le port est celui du compose existant, piloté par MINDCRIME_PORT ; le volume est isolé par le nom de projet. Aucun volume ni conteneur de ce projet n'a été créé. La surcharge n'a pas encore été exécutée par Compose.
+
+Sur un poste avec Docker/Compose/Buildx accessibles, le guide fournit les commandes pour construire, démarrer, saisir le triple, capturer les déclarations et l'explication, faire `down` **sans supprimer le volume**, puis recréer le conteneur avec `up --no-build` et le même projet. Les UUID, lieux, révision, périmètre et résultat doivent être comparés avant/après. Cette vérification de persistance conteneur reste à réaliser ; la préparation des commandes n'en tient pas lieu.
+
+**Portée :** aucune correction métier D2 n'a été rendue nécessaire par les contrôles exécutés. Aucun fichier propre D1/D3/D4/D5 ni fichier Docker collectif n'est modifié. Les éléments ajoutés sont la procédure D2, sa surcharge de validation et sa preuve. La réussite Docker, le parcours commun complet, une CI distante et une validation humaine ne sont pas revendiqués.
+
+**Usage IA :** à la demande de Yacine, Codex a inspecté la configuration, diagnostiqué l'indisponibilité des outils, exécuté les tests et le build frontend sur l'hôte, puis préparé la procédure et documenté le blocage. Aucun démarrage ni redémarrage Docker n'est inventé. Les changements restent locaux sur `yacine_ferdjallah`, sans commit ni push de cette étape.

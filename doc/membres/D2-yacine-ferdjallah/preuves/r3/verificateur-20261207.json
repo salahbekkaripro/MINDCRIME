@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-07",
+  "validation": "locale",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "perimetre": "Modele et verificateur de coherence D2-B, sans extracteur de noyau, API ni frontend R3",
+  "commande": ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml clean verify",
+  "environnement": {
+    "jdk": "23.0.2",
+    "cible_java": 21,
+    "maven": "3.9.11"
+  },
+  "build": "BUILD SUCCESS",
+  "tests_communs": {
+    "tests": 204,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites_ajoutees_d2b": [
+    {
+      "name": "fr.miage.mindcrime.moteur.contraintes.ModeleContraintesTest",
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "fr.miage.mindcrime.moteur.contraintes.VerificateurCoherenceDomainesTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "exploration": {
+    "sequences": 11111,
+    "comptabilisation": "Un seul test JUnit dans VerificateurCoherenceDomainesTest"
+  },
+  "checkstyle": {
+    "fichiers": 44,
+    "violations": 0
+  },
+  "jacoco_sept_nouvelles_sources": {
+    "LINE": {
+      "covered": 126,
+      "missed": 2
+    },
+    "BRANCH": {
+      "covered": 109,
+      "missed": 4
+    }
+  },
+  "compilation_isolee": {
+    "cible_java": 21,
+    "dependances_jdeps": [
+      "java.base"
+    ],
+    "perimetre": "Toutes les sources moteur/contraintes uniquement"
+  },
+  "sha256": {
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/NatureContrainte.java": "7f27bf44c400bb779957863a5fab466f28bb76c5ba3c3efb322fe58d451127b6",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationContrainte.java": "22ee32a2f86a46baac88da9fa00fbee4ec59c5d1fd646d38748e81c37409cf9c",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneContraintes.java": "f0a18a5eee62aacfafb3b0000ec35e32ed900dcfe83df81c8e3ec15767de0c49",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ContexteVerification.java": "f6dd396413c5b3267e5fd4f48e425d06a3a0c87dc985f839e8735a5145ab76ab",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DecisionCoherence.java": "1d9badb98a3c8246f68526db6da5190b74a162eb55ce4fd3685cbc49af9954fd",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatCoherence.java": "f133dd1a0aca09c068567a1aa8f573feb39668f8e598a85f1b6fd4757ae0d3f4",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerificateurCoherenceDomaines.java": "ada792aecc94e331ee3040850b0a2b526b4041b4df514c9e817a2f142509647b",
+    "backend/src/test/java/fr/miage/mindcrime/moteur/contraintes/ModeleContraintesTest.java": "c25edd2423421476b210ce3152ff308e50fa6f3bcc7526a9f009a8441136b67d",
+    "backend/src/test/java/fr/miage/mindcrime/moteur/contraintes/VerificateurCoherenceDomainesTest.java": "3d3e276803934e8f1b8c53d308b0d4933cd61606c8d59db7a6baec8931728974"
+  },
+  "limites": [
+    "Pas de relecture humaine R3 attestee",
+    "Pas de CI distante de ces ajouts locaux",
+    "Pas de benchmark de performance"
+  ]
+}

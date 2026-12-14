@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-08",
+  "branche": "yacine_ferdjallah",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "perimetre": "Documents individuels D2 R3, araignée déclarée et PDF ; aucun changement métier pour cette tâche",
+  "commandes_documentaires": [
+    "python doc/membres/D2-yacine-ferdjallah/outils/generer_araignee_r3.py",
+    "python doc/membres/D2-yacine-ferdjallah/outils/generer_rapport_r3.py",
+    "pdftoppm -r 105 -png output/pdf/MINDCRIME-D2-R3-v0.2.0.pdf tmp/pdfs/d2-r3/page",
+    "pdfinfo output/pdf/MINDCRIME-D2-R3-v0.2.0.pdf",
+    "python .tools/verifier-documentation-r3.py"
+  ],
+  "pdf": {
+    "chemin": "output/pdf/MINDCRIME-D2-R3-v0.2.0.pdf",
+    "pages": [
+      {
+        "page": 1,
+        "format": "A4",
+        "caracteres_extraits": 1979,
+        "inspection_visuelle": "PNG Poppler lu ; texte, tableaux, pieds de page et graphique sans défaut observé"
+      },
+      {
+        "page": 2,
+        "format": "A4",
+        "caracteres_extraits": 2124,
+        "inspection_visuelle": "PNG Poppler lu ; texte, tableaux, pieds de page et graphique sans défaut observé"
+      },
+      {
+        "page": 3,
+        "format": "A4",
+        "caracteres_extraits": 2244,
+        "inspection_visuelle": "PNG Poppler lu ; texte, tableaux, pieds de page et graphique sans défaut observé"
+      },
+      {
+        "page": 4,
+        "format": "A4",
+        "caracteres_extraits": 2538,
+        "inspection_visuelle": "PNG Poppler lu ; texte, tableaux, pieds de page et graphique sans défaut observé"
+      },
+      {
+        "page": 5,
+        "format": "A4",
+        "caracteres_extraits": 2326,
+        "inspection_visuelle": "PNG Poppler lu ; texte, tableaux, pieds de page et graphique sans défaut observé"
+      },
+      {
+        "page": 6,
+        "format": "A4",
+        "caracteres_extraits": 2543,
+        "inspection_visuelle": "PNG Poppler lu ; texte, tableaux, pieds de page et graphique sans défaut observé"
+      },
+      {
+        "page": 7,
+        "format": "A4",
+        "caracteres_extraits": 1620,
+        "inspection_visuelle": "PNG Poppler lu ; texte, tableaux, pieds de page et graphique sans défaut observé"
+      },
+      {
+        "page": 8,
+        "format": "A4",
+        "caracteres_extraits": 3007,
+        "inspection_visuelle": "PNG Poppler lu ; texte, tableaux, pieds de page et graphique sans défaut observé"
+      }
+    ],
+    "police": "DejaVu Sans et gras embarqués",
+    "controle_visuel_par": "Codex",
+    "limite": "Contrôle technique assisté ; pas une relecture humaine indépendante"
+  },
+  "liens_locaux_verifies": 35,
+  "historique_et_contributions_preserves": {
+    "fichiers": 76,
+    "tous_sha256_identiques": true
+  },
+  "tests_preexistants_relus_sans_reexecution": {
+    "tests": 283,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests_ajoutes_d2b": 137,
+  "jacoco_d2_r2_et_r3": {
+    "INSTRUCTION": {
+      "missed": 677,
+      "covered": 4755
+    },
+    "BRANCH": {
+      "missed": 78,
+      "covered": 325
+    },
+    "LINE": {
+      "missed": 100,
+      "covered": 702
+    },
+    "COMPLEXITY": {
+      "missed": 78,
+      "covered": 357
+    },
+    "METHOD": {
+      "missed": 12,
+      "covered": 219
+    },
+    "CLASS": {
+      "missed": 2,
+      "covered": 76
+    }
+  },
+  "origine_mesures": "Rapports XML du dernier build consigné dans docker-20261208.json",
+  "ia_r3": {
+    "origine": "Estimations déclarées par Yacine dans la conversation",
+    "valeurs": {
+      "Code": 65,
+      "Tests": 50,
+      "CI/CD": 80,
+      "Rédaction": 67,
+      "Débogage": 45,
+      "Validation": 5,
+      "Algorithmique": 25,
+      "Spécification": 30,
+      "Conception": 30,
+      "Idéation": 25
+    },
+    "objectifs_et_plafonds_r3": null,
+    "reperes_r2": "Conservés séparément ; aucune valeur absente assimilée à zéro"
+  },
+  "validation_humaine": "Yacine déclare sa validation personnelle dans sa demande ; relecture coéquipier R3 non renseignée",
+  "publication": "Locale ; aucun commit, push, PR ou tag effectué par cette tâche",
+  "limites": [
+    "Docker indisponible : aucun conteneur validé",
+    "Intégration commune D2-B partielle ; D5 et indices D1 encore à raccorder"
+  ],
+  "sha256": {
+    "doc/membres/D2-yacine-ferdjallah/dossier.md": "669ea2a926612eb3ae4fd076c9e421d880ca141c4145b7b5b71ac42c0eb2cdfd",
+    "doc/membres/D2-yacine-ferdjallah/R3.md": "5bdbe492bb4219679e074372a0acb09fd5ba3efcb8b42b88b7700737078fa422",
+    "doc/membres/D2-yacine-ferdjallah/part-ia-r3.md": "6edea428b1b55282c5f551a8a7b550bf0c6c126561a05e799670d0a3e65641c2",
+    "doc/membres/D2-yacine-ferdjallah/features/v0.2.0-F2-noyau-minimal.md": "660c122020f7a04dbf230dd3159a3d573ec77db83149686d73962214358b8b18",
+    "doc/membres/D2-yacine-ferdjallah/api/v0.2.0-D2-B.md": "f23a7a5a53d4304fe6a66face7b5e040d29222e686c8016f58e14908be4fb75f",
+    "doc/membres/D2-yacine-ferdjallah/part-ia-r3.json": "82baa85bde90de68d721a0c4386c8195ee79697d5d999763de64c9772ad8903d",
+    "doc/membres/D2-yacine-ferdjallah/part-ia-r3.png": "08ffd096cc291b8280040fae5e3ba6baa67f5f86e642e600d6fa42ee5a48067c",
+    "doc/membres/D2-yacine-ferdjallah/part-ia-r3.svg": "d6a3f8eedf43462bd2f82b27b964431ac134c9b64ef3df4a34f2563cf0d6421a",
+    "doc/membres/D2-yacine-ferdjallah/outils/generer_araignee_r3.py": "bc3608ebd60863b7e57a1ae4177f53af43858d2becdb7617fd91473f95134b8a",
+    "doc/membres/D2-yacine-ferdjallah/outils/generer_rapport_r3.py": "67c9bc2e4a6c1bf6215ab2548f4bcb6bf9fab334c9ce57e5f6af5aa82fbc3b6a",
+    "doc/membres/D2-yacine-ferdjallah/preuves/r2/dossier-avant-r3-20261208.txt": "0dd5355f7a33e08715b165794cc51875263338b251e1cf1ee6aeb8e1871b823e",
+    "doc/membres/D2-yacine-ferdjallah/preuves/r3/fiche-avant-synthese-20261208.txt": "cf23378e6ab33d9000c2df920fc179b03428095c927236637cd6f952c46999af",
+    "output/pdf/MINDCRIME-D2-R3-v0.2.0.pdf": "d865382d5ce286fdc02656ca8108e828282e3b92b7f80efaa7bcd832ec108f36",
+    "backend/target/site/jacoco-d2/jacoco.xml": "ad0f04372534f57800781d9c965b3016f09c4b4b5929afa3af8bd7d3a5a02d07"
+  }
+}

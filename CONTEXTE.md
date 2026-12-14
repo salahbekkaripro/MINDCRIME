@@ -73,6 +73,18 @@ recherche interrompue interdit de conclure artificiellement à l'unicité.
 Son parcours autonome conserve une source fictive, distincte du raccordement réel.
 Voir [INTEGRATION_PARCOURS.md](doc/equipe/INTEGRATION_PARCOURS.md).
 
+**Raccordement R3 — 10 décembre 2026 :** les contributions D2-B, D1-B, D4-B et
+D5-B sont assemblées dans develop pour former un parcours commun Enquête/Alibi.
+Le nouveau point d’entrée API est `/api/v1/enquetes-jeu-r3`. Les examens D5 et les
+réponses D4 alimentent D2-B ; les présences multi-lieux et les trajets D3 sont
+pris en compte dans les hypothèses. Le calcul du prochain examen utilise les
+réponses possibles sur les trajectoires publiques, pas la vérité cachée D1.
+Les écrans autonomes R2/R3 sont conservés. Le [contrat R3](doc/equipe/INTEGRATION_R3.md)
+décrit les modes, la progression, les migrations et les vérifications réelles.
+La nouvelle migration collective est 2026121001 ; le SQL D1 non intégré reçoit
+2026120902 pour préserver le numéro D5 2026120901 déjà utilisé. Un outil de reprise
+D1 travaille sur une copie de base et conserve l’original. Les rapports R2 restent historiques.
+
 **Limites à conserver dans les rapports :** la suite existante et le build ne
 prouvent pas le parcours commun complet de bout en bout ; les droits multijoueurs
 restent à compléter. Aucune revue humaine ne se déduit d'un succès automatisé.

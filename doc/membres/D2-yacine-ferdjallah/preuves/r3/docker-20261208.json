@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-08",
+  "validation": "partielle, sur hôte uniquement ; Docker bloqué",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "branche": "yacine_ferdjallah",
+  "etat_docker": {
+    "cli_disponible": false,
+    "image_construite": false,
+    "conteneur_demarre": false,
+    "volume_cree": false,
+    "parcours_en_conteneur_verifie": false,
+    "redemarrage_volume_verifie": false
+  },
+  "blocage": {
+    "exception": "System.Management.Automation.CommandNotFoundException",
+    "commande": "docker info",
+    "message": "The term 'docker' is not recognized as a name of a cmdlet, function, script file, or executable program.",
+    "inventaire": {
+      "commandes": [
+        {
+          "Name": "wsl.exe",
+          "Source": "C:\\WINDOWS\\system32\\wsl.exe"
+        }
+      ],
+      "emplacements": [
+        {
+          "existe": false,
+          "chemin": "C:/Program Files/Docker/Docker/resources/bin/docker.exe"
+        },
+        {
+          "existe": false,
+          "chemin": "C:/Program Files/Docker/Docker/Docker Desktop.exe"
+        },
+        {
+          "existe": false,
+          "chemin": "C:\\Users\\achou\\AppData\\Local/Programs/DockerDesktop/resources/bin/docker.exe"
+        },
+        {
+          "existe": false,
+          "chemin": "C:\\Users\\achou\\AppData\\Local/Programs/Rancher Desktop/resources/resources/win32/bin/docker.exe"
+        }
+      ],
+      "services": []
+    },
+    "diagnostics_wsl": [
+      {
+        "commande": "wsl --status",
+        "code": 0,
+        "sortie": "Version par défaut : 2\r\nWSL1 n’est pas pris en charge avec votre configuration d’ordinateur actuelle.\r\nVeuillez activer le composant facultatif « Windows Subsystem for Linux » pour utiliser WSL1.",
+        "erreur": ""
+      },
+      {
+        "commande": "wsl --list --verbose",
+        "code": 4294967295,
+        "sortie": "Sous-système Windows pour Linux n’a aucune distribution installée.\r\nVous pouvez résoudre ce problème en installant une distribution avec les instructions ci-dessous :\r\n\r\nUtiliser wsl.exe --list --online' pour répertorier les distributions disponibles\r\net 'wsl.exe --install <Distro>' à installer.",
+        "erreur": ""
+      }
+    ],
+    "remarque": "Pas de daemon joint ni de refus de socket constaté ; aucune distribution WSL installée pour un essai alternatif."
+  },
+  "commandes_reellement_executees": [
+    "Get-Command docker,docker-compose,podman,nerdctl,wsl -ErrorAction SilentlyContinue",
+    "Get-Service -Name 'com.docker.service','docker','containerd' -ErrorAction SilentlyContinue",
+    "docker info",
+    "wsl --status",
+    "wsl --list --quiet",
+    "wsl --list --verbose",
+    ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml clean verify",
+    "npm.cmd --prefix frontend run build",
+    "python .tools/preuve-docker-d2b.py",
+    "git diff --check"
+  ],
+  "environnement_tests": {
+    "jdk": "23.0.2",
+    "cible_java": 21,
+    "maven": "3.9.11",
+    "node": "22.13.1",
+    "npm": "10.9.2",
+    "h2": "2.4.240"
+  },
+  "tests_applicatifs": {
+    "build": "BUILD SUCCESS",
+    "tests": 283,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": ".tools/d2b-docker-tests-20261207.log",
+    "persistance_hote": {
+      "suite": "fr.miage.mindcrime.d2b.MigrationContraintesTest",
+      "tests": 1,
+      "resultat": "succès",
+      "portee": "Migration et réouverture d un fichier H2 JUnit temporaire ; aucun volume Docker"
+    }
+  },
+  "checkstyle": {
+    "fichiers": 62,
+    "violations": 0
+  },
+  "frontend_hote": {
+    "resultat": "succès",
+    "typescript": true,
+    "modules": 55,
+    "entrees_html": 5,
+    "ressources_identiques_dans_jar": [
+      "chronologies.html",
+      "deductions.html",
+      "generation.html",
+      "index.html",
+      "temoignages.html",
+      "assets/chronologies-BMywp8KY.js",
+      "assets/chronologies-qdm81XZc.css",
+      "assets/client-Gb_jpEPx.js",
+      "assets/ClientApi-SgKzau-T.js",
+      "assets/deductions-CCN217Tk.js",
+      "assets/Deductions-DNQ_icaT.js",
+      "assets/generation-eLu4lWCT.js",
+      "assets/jeu-BAkIiZKt.js",
+      "assets/jeu-C1YXs6UH.css",
+      "assets/modules-B-MHqpPE.css",
+      "assets/styles-CgosDWf8.css",
+      "assets/temoignages-BtmOTHM4.css",
+      "assets/temoignages-DVsgxQ5M.js"
+    ]
+  },
+  "inspection": {
+    "jar_maven": "mindcrime-backend-0.1.0-SNAPSHOT.jar",
+    "copie_docker_alignee": true,
+    "changement_jar_ou_version": false,
+    "packaging_image": "mvn -B -ntp -DskipTests clean package ; pas de tests ni verify",
+    "yaml_analyse": true,
+    "compose_config_execute": false,
+    "syntaxe_powershell": {
+      "executionDocker": false,
+      "erreurs": 0,
+      "blocs": 4
+    },
+    "dockerfile_compose_ignore_et_doc_communs_inchanges": true
+  },
+  "preparation_non_executee": {
+    "projet": "mindcrime-d2b-r3-20261208",
+    "port": 18086,
+    "disponibilite_port": {
+      "adresse": "127.0.0.1",
+      "port": 18086,
+      "serviceLance": false,
+      "libreALaSonde": true
+    },
+    "volume_attendu": "mindcrime-d2b-r3-20261208_mindcrime-data",
+    "image": "mindcrime-d2b-r3-validation:local",
+    "surcharge": "doc/membres/D2-yacine-ferdjallah/validation-docker/compose.override.yaml",
+    "portee_surcharge": "Nom d image de validation seulement ; configuration Compose effective non vérifiée par le CLI",
+    "protocole": "Build/up, saisie du triple, capture des UUID/révision/noyau, down sans --volumes, up --no-build avec même projet et comparaison"
+  },
+  "preservation": {
+    "migrations_anciennes": 7,
+    "bases_personnelles": 3,
+    "tous_hashes_inchanges": true,
+    "sources_backend_et_contrats_inchanges": 16,
+    "sources_frontend_inchangees": 6
+  },
+  "sha256": {
+    "Dockerfile": "037503dad372d406931fe85936ffa36d6cb46fe7ae615dfb8d10f881ff85e053",
+    "compose.yaml": "82099d669a1728976e4af15ee9a87b9ee21abe465b3cbcb03c9eff21feb0bdb4",
+    ".dockerignore": "8c0411e25743faff68b1fb6a151adf7e37faf6ad3c5bd3c562ec389723fd9dc8",
+    "doc/equipe/DOCKER.md": "aeeb2d32557a32790ee24a4e3e9221e4cfa1ae1143ab4b0abaa5445e14b7f374",
+    "backend/pom.xml": "09dd33f16616c3e41f151d378da81fae76190112eeb6240470cd93c869dcbad2",
+    "doc/membres/D2-yacine-ferdjallah/validation-docker/compose.override.yaml": "37d962b9bea78802919e3a2fdd82562fea6a0eab95413191d628fbb583548ae6",
+    "doc/membres/D2-yacine-ferdjallah/validation-docker/README.md": "f0b453870bb516138a7c97bf18f8aa570b2bbcce473a1cd60d819782ecf50203",
+    "doc/membres/D2-yacine-ferdjallah/features/v0.2.0-F2-noyau-minimal.md": "cf23378e6ab33d9000c2df920fc179b03428095c927236637cd6f952c46999af"
+  },
+  "liens_verifies": 57,
+  "limites": [
+    "Aucun docker compose config/build/up exécuté, aucun conteneur ni volume créé",
+    "Pas de validation du téléchargement des images figées, du build Linux, du JRE 21 de l image ou des permissions de volume",
+    "Persistance Docker non vérifiée ; tests H2 hôte distincts",
+    "Pas de CI distante, de validation complète du parcours commun ou de revue humaine déduite des essais"
+  ]
+}

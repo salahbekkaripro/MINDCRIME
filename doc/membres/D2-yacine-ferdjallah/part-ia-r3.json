@@ -1,0 +1,158 @@
+{
+  "membre": {
+    "id": "D2",
+    "nom": "Yacine FERDJALLAH",
+    "github": "yaciiine78"
+  },
+  "version": "v0.2.0",
+  "rendu": "R3",
+  "feature": "D2-B - Noyau incompatible minimal par inclusion",
+  "date": "2026-12-08",
+  "statut": "Bilan D2-B sur yacine_ferdjallah ; estimations R3 déclarées par Yacine dans la conversation. La référence collective de livraison reste à renseigner.",
+  "methode": "Estimations qualitatives déclarées par compétence, sans mesure automatique ni attribution de lignes. Aucun taux global n'est calculé. Objectifs et plafonds R3 non fixés : null ne vaut pas zéro. Les repères historiques R2 sont conservés séparément.",
+  "axes": [
+    {
+      "nom": "Code",
+      "ia": 65,
+      "objectif": 60,
+      "plafond": 70,
+      "repere_r2": {
+        "objectif": 60,
+        "plafond": 70
+      },
+      "justification": null
+    },
+    {
+      "nom": "Tests",
+      "ia": 50,
+      "objectif": 50,
+      "plafond": 60,
+      "repere_r2": {
+        "objectif": 50,
+        "plafond": 60
+      },
+      "justification": null
+    },
+    {
+      "nom": "CI/CD",
+      "ia": 80,
+      "objectif": 70,
+      "plafond": 85,
+      "repere_r2": {
+        "objectif": 60,
+        "plafond": 80
+      },
+      "justification": "Réutilisation du socle commun ; Codex a inspecté les builds et préparé les procédures isolées. Aucune nouvelle réussite CI distante ni exécution Docker n'est attestée."
+    },
+    {
+      "nom": "Rédaction",
+      "ia": 67,
+      "objectif": 70,
+      "plafond": 75,
+      "repere_r2": {
+        "objectif": 60,
+        "plafond": 70
+      },
+      "justification": "Yacine a fixé les attentes et demandé une explication accessible. Codex a structuré les fiches, les bilans, les preuves et le PDF."
+    },
+    {
+      "nom": "Débogage",
+      "ia": 45,
+      "objectif": 40,
+      "plafond": 60,
+      "repere_r2": {
+        "objectif": 50,
+        "plafond": 70
+      },
+      "justification": "Assistance de Codex pour rechercher les causes d'erreur et adapter D2, avec contrôles après correction."
+    },
+    {
+      "nom": "Validation",
+      "ia": 5,
+      "objectif": 10,
+      "plafond": 25,
+      "repere_r2": {
+        "objectif": 10,
+        "plafond": 20
+      },
+      "justification": "Validation personnelle déclarée par Yacine dans sa demande du 8 décembre 2026 ; les vérifications techniques automatisées sont attribuées à leur exécution assistée. Aucune revue indépendante n'est inventée."
+    },
+    {
+      "nom": "Algorithmique",
+      "ia": 25,
+      "objectif": 30,
+      "plafond": 45,
+      "repere_r2": {
+        "objectif": 20,
+        "plafond": 30
+      },
+      "justification": "Besoin de noyau minimal et méthode par suppression demandés par Yacine. Codex a proposé et réalisé le vérificateur, l'extraction, les invariants et l'analyse de complexité."
+    },
+    {
+      "nom": "Spécification",
+      "ia": 30,
+      "objectif": 30,
+      "plafond": 40,
+      "repere_r2": {
+        "objectif": 20,
+        "plafond": 40
+      },
+      "justification": "Yacine a transmis le périmètre, les résultats et les cas limites attendus. Codex a formalisé les contrats, statuts et critères."
+    },
+    {
+      "nom": "Conception",
+      "ia": 30,
+      "objectif": 25,
+      "plafond": 35,
+      "repere_r2": {
+        "objectif": 20,
+        "plafond": 30
+      },
+      "justification": "Yacine a imposé le moteur Java pur, les couches séparées et le maintien des interfaces."
+    },
+    {
+      "nom": "Idéation",
+      "ia": 25,
+      "objectif": 15,
+      "plafond": 40,
+      "repere_r2": {
+        "objectif": 10,
+        "plafond": 30
+      },
+      "justification": "Yacine a choisi l'évolution D2-B et le rythme des étapes. Codex a aidé à examiner les options et l'extension multi-lieux."
+    }
+  ],
+  "validations_humaines": {
+    "validation_personnelle": {
+      "auteur": "Yacine Ferdjallah",
+      "date": "2026-12-08",
+      "portee": "Déclaration personnelle ; ne documente ni une exécution manuelle des tests ni une revue indépendante du PDF final."
+    },
+    "relecture_coequipier_r3": "Melissa Benzidane"
+  },
+  "mesures_techniques": {
+    "tests_communs": 283,
+    "tests_ajoutes_d2b": 137,
+    "checkstyle_sources_d2": 62,
+    "violations_checkstyle": 0,
+    "couverture_d2_r2_et_r3": {
+      "lignes": {
+        "couvertes": 702,
+        "total": 802
+      },
+      "branches": {
+        "couvertes": 325,
+        "total": 403
+      }
+    },
+    "source": "preuves/r3/docker-20261208.json et backend/target/site/jacoco-d2/jacoco.xml"
+  },
+  "references": {
+    "branche": "yacine_ferdjallah",
+    "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+    "issue_r3": null,
+    "pr_r3": null,
+    "commit_integre_r3": null,
+    "tag_livraison_r3": null
+  }
+}

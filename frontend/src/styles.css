@@ -109,6 +109,24 @@ button:disabled {
   margin-bottom: 20px;
 }
 
+.success {
+  background: #052e16;
+  border: 1px solid #16a34a;
+  color: #bbf7d0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 14px;
+}
+
+.warning {
+  background: #431407;
+  border: 1px solid #ea580c;
+  color: #fed7aa;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 14px;
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -116,6 +134,13 @@ button:disabled {
   margin-top: 12px;
   font-size: 0.85rem;
   color: #94a3b8;
+}
+
+.liaisons {
+  margin: 12px 0 0 0;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  line-height: 1.5;
 }
 
 .badge {
@@ -131,6 +156,11 @@ button:disabled {
 .badge.ok {
   border-color: #16a34a;
   color: #86efac;
+}
+
+.badge.accent {
+  border-color: #38bdf8;
+  color: #7dd3fc;
 }
 
 .grid {

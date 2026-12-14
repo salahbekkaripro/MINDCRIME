@@ -1,0 +1,84 @@
+{
+  "membre": {
+    "id": "D1",
+    "nom": "Mohamed BOUGHMADI",
+    "github": "MohamedBoughmadi"
+  },
+  "version": "v0.2.0",
+  "feature": "D1-B — Sélection d'indices par difficulté et budget (Branch-and-Bound) + accusation autonome",
+  "statut": "Estimations individuelles v0.2.0 renseignées après implémentation sur les 4 couches, vérifications locales (157/157 tests), démonstration live et fusion de la PR #34.",
+  "axes": [
+    {
+      "nom": "Code",
+      "ia": 80,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "SelecteurIndicesBranchAndBound, NiveauDifficulte, AccuserSuspectUseCase, migration SQL et mise à jour React écrits avec l'IA ; appliqués, compilés, arbitrés (diversité en mode MOYEN, rétrocompatibilité) et vérifiés par moi. Dépasse le plafond."
+    },
+    {
+      "nom": "Tests",
+      "ia": 70,
+      "objectif": 50,
+      "plafond": 60,
+      "justification": "7 tests JUnit 5 Branch-and-Bound, 4 nouveaux tests MockMvc et mise à jour MigrationsCommunesTest écrits par l'IA ; suite lancée (157/157 verts) et invariants métier contrôlés par moi. Dépasse le plafond."
+    },
+    {
+      "nom": "CI/CD",
+      "ia": null,
+      "objectif": 60,
+      "plafond": 80,
+      "justification": "Non applicable sur le périmètre D1-B : aucun workflow GitHub Actions ni fichier Docker créé ou modifié par D1."
+    },
+    {
+      "nom": "Rédaction",
+      "ia": 70,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "Fiche v0.2.0-F2, mise à jour de dossier.md et description de la PR #34 rédigées avec l'IA ; relues, ajustées et complétées avec mes captures live."
+    },
+    {
+      "nom": "Débogage",
+      "ia": 50,
+      "objectif": 50,
+      "plafond": 70,
+      "justification": "Diagnostic assisté par l'IA sur la répétitivité des indices ABSENCE_LIEU en mode MOYEN, les compteurs Flyway et le workflow Git/PR."
+    },
+    {
+      "nom": "Validation",
+      "ia": 15,
+      "objectif": 10,
+      "plafond": 20,
+      "justification": "Exécution directe de mvn test (157/157) et npm run build, tests en live sur /generation.html pour les 3 niveaux (seed = 42, scores 4 / 8 / 12), accusations vérifiées, captures et contrôle de la PR faits à la main."
+    },
+    {
+      "nom": "Algorithmique",
+      "ia": 50,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Branch-and-Bound exact, 3 coupes admissibles et barème cognitif formalisés avec l'IA ; pilotés, testés et corrigés par moi (ajout du critère de diversité en mode MOYEN). Dépasse le plafond."
+    },
+    {
+      "nom": "Spécification",
+      "ia": 35,
+      "objectif": 20,
+      "plafond": 40,
+      "justification": "Besoin D1-B issu du cadrage d'équipe ; niveaux de difficulté, statut BUDGET_INSUFFISANT et contrat REST d'accusation sans divulgation affinés avec l'IA et validés par moi."
+    },
+    {
+      "nom": "Conception",
+      "ia": 45,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Découpage proposé avec l'IA en prolongeant le moteur Java 21 pur de D1-A (contrôlé par ArchUnit), avec surcharges rétrocompatibles et migration additive validées par moi. Dépasse le plafond."
+    },
+    {
+      "nom": "Idéation",
+      "ia": 20,
+      "objectif": 10,
+      "plafond": 30,
+      "justification": "Périmètre D1-B fixé en équipe dès R1/R3 ; suggestions de l'IA sur le barème cognitif et le scénario d'accusation autonome."
+    }
+  ],
+  "methode": "Estimation individuelle déclarative établie a posteriori à partir des tâches réellement effectuées sur v0.2.0 ; null signifie non applicable, jamais 0 % par défaut.",
+  "mode": "bilan"
+}

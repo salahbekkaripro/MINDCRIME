@@ -1,4 +1,6 @@
 import {
+  AccusationResponse,
+  AccuserSuspectRequest,
   CreerPartieResponse,
   EnqueteVisibleDto,
   GenererEnqueteRequest,
@@ -52,4 +54,22 @@ export async function consulterEnquete(
     `${API_BASE}/api/v1/parties/${encodeURIComponent(partieId)}/enquetes/${encodeURIComponent(enqueteId)}`
   );
   return lireReponse<EnqueteVisibleDto>(response);
+}
+
+export async function accuserSuspect(
+  partieId: string,
+  enqueteId: string,
+  payload: AccuserSuspectRequest
+): Promise<AccusationResponse> {
+  const response = await fetch(
+    `${API_BASE}/api/v1/parties/${encodeURIComponent(partieId)}/enquetes/${encodeURIComponent(enqueteId)}/accusations`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    }
+  );
+  return lireReponse<AccusationResponse>(response);
 }

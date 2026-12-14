@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-08",
+  "branche": "yacine_ferdjallah",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "identite_commit": {
+    "nom": "Yacine Ferdjallah",
+    "email": "yacineles@gmail.com",
+    "source": "Identité retrouvée sur les commits D2 ce46402 et 0167319 ; l'utilisateur demande de reprendre celle de ses commits.",
+    "portee": "Options Git -c pour ce commit uniquement ; aucune configuration Git modifiée"
+  },
+  "verification": {
+    "backend": "BUILD SUCCESS",
+    "tests_total": 283,
+    "tests_suites_d2_r2_et_r3": 195,
+    "nombre_suites_d2": 16,
+    "tests_ajoutes_d2b": 137,
+    "echecs": 0,
+    "erreurs": 0,
+    "ignores": 0,
+    "checkstyle": {
+      "files": 62,
+      "violations": 0
+    },
+    "couverture_d2_r2_et_r3": {
+      "INSTRUCTION": {
+        "covered": 4755,
+        "missed": 677
+      },
+      "BRANCH": {
+        "covered": 325,
+        "missed": 78
+      },
+      "LINE": {
+        "covered": 702,
+        "missed": 100
+      },
+      "COMPLEXITY": {
+        "covered": 357,
+        "missed": 78
+      },
+      "METHOD": {
+        "covered": 219,
+        "missed": 12
+      },
+      "CLASS": {
+        "covered": 76,
+        "missed": 2
+      }
+    },
+    "frontend": {
+      "installation": "npm ci --no-audit --no-fund réussit",
+      "construction": "TypeScript et Vite réussissent",
+      "modules": 55,
+      "entrees_html": 5
+    },
+    "environnement": {
+      "jdk_local": "23.0.2",
+      "cible_compilateur": "21",
+      "maven": "3.9.11",
+      "node": "22.13.1"
+    }
+  },
+  "scenarios_requis": {
+    "modele_et_verificateur": "31 et 27 tests : règles R2, multi-lieux, autre lieu, invalidité, isolation, incomplétude, doublons, ordre, budgets et annulation",
+    "extraction": "24 tests : UNSAT(M), SAT(M sans chaque membre), groupes vides/cohérents, inutiles, doublons, conflits multiples et oracle indépendant",
+    "oracles": "11 111 séquences du vérificateur et 11 111 petits jeux d'extraction dans deux tests JUnit",
+    "application_persistance": "29 tests : références, accès/visibilité, migration/reprise R2, réouverture de la base temporaire, concurrence, rollback",
+    "api_contrats": "20 tests : erreurs, droits, CSRF, révision, statuts et absence d'effet des données cachées",
+    "raccordements": "6 tests des vrais services et adaptateurs ; limites D1 et D5 maintenues",
+    "navigateur": "Preuve historique interface-20261207.json relue ; navigateur non relancé pendant cette vérification finale",
+    "http_reel_jar": {
+      "date": "2026-12-08",
+      "type": "Essai HTTP réel du JAR, pas essai navigateur ou Docker",
+      "base": "H2 en mémoire éphémère d2b_final_20261208 ; aucune base personnelle",
+      "scenarios": {
+        "html_et_assets_frontend": true,
+        "dossier_vide_aucun_noyau": true,
+        "deux_presences_parmi_identiques_aucun_conflit": true,
+        "quatre_declarations_noyau_trois": true,
+        "references_consultables_et_auteur_distinct": true,
+        "doublon_absence_cinq_declarations_noyau_trois": true,
+        "ancienne_revision_409": true
+      },
+      "resultat_final": {
+        "partieId": "00000000-0000-0000-0000-000000000001",
+        "revision": "636e20fc1766426f7f38b01ff5f09ddf736cd6c4822c56b142f1d7a08be24467",
+        "perimetre": "LECTEUR:00000000-0000-0000-0000-000000000003",
+        "profilRegles": "D2B_PRESENCE_ENSEMBLES",
+        "statut": "NOYAU_TROUVE",
+        "minimalite": "GARANTIE",
+        "motif": "CONTRAINTES_DE_PRESENCE_INCOMPATIBLES",
+        "message": "Ces déclarations sont incompatibles ; retirer n'importe laquelle rend ce groupe cohérent dans le modèle D2-B. La taille minimum globale et l'unicité ne sont pas garanties.",
+        "references": [
+          "9154577f-09b1-4ee4-86c0-f6d43b640d65",
+          "ba5199eb-a239-4ae0-8d9e-5d1ebb0e734f",
+          "e7ee492b-b543-41c6-9984-8079dca89896"
+        ],
+        "declarationsNoyau": [
+          {
+            "id": "9154577f-09b1-4ee4-86c0-f6d43b640d65",
+            "partieId": "00000000-0000-0000-0000-000000000001",
+            "auteurId": "00000000-0000-0000-0000-000000000003",
+            "suspectConcerneId": "00000000-0000-0000-0000-000000000004",
+            "instant": "2026-12-08T20:00:00Z",
+            "nature": "ABSENCE",
+            "lieuIds": [
+              "00000000-0000-0000-0000-000000000006"
+            ]
+          },
+          {
+            "id": "ba5199eb-a239-4ae0-8d9e-5d1ebb0e734f",
+            "partieId": "00000000-0000-0000-0000-000000000001",
+            "auteurId": "00000000-0000-0000-0000-000000000003",
+            "suspectConcerneId": "00000000-0000-0000-0000-000000000004",
+            "instant": "2026-12-08T20:00:00Z",
+            "nature": "PRESENCE_PARMI",
+            "lieuIds": [
+              "00000000-0000-0000-0000-000000000005",
+              "00000000-0000-0000-0000-000000000006"
+            ]
+          },
+          {
+            "id": "e7ee492b-b543-41c6-9984-8079dca89896",
+            "partieId": "00000000-0000-0000-0000-000000000001",
+            "auteurId": "00000000-0000-0000-0000-000000000003",
+            "suspectConcerneId": "00000000-0000-0000-0000-000000000004",
+            "instant": "2026-12-08T20:00:00Z",
+            "nature": "ABSENCE",
+            "lieuIds": [
+              "00000000-0000-0000-0000-000000000005"
+            ]
+          }
+        ],
+        "completude": "COMPLETE",
+        "nonExploitables": [],
+        "nombreAppels": 6,
+        "causeInterruption": null
+      },
+      "jar_sha256": "749760dcd8ee90572702951290890937d1233531138685f43b315011d86cdb7a",
+      "processus_arrete": true
+    },
+    "autonomie_java_pur": {
+      "commandes": [
+        "javac --release 21 -encoding UTF-8 -d <classes-isolees> <sources-contraintes> <DemonstrationNoyauMinimal.java>",
+        "java -cp <classes-isolees> fr.miage.mindcrime.infrastructure.demo.DemonstrationNoyauMinimal",
+        "jdeps --print-module-deps <classes-isolees>"
+      ],
+      "classpath": "Uniquement les classes compilées isolément ; aucun JAR ni target/classes",
+      "dependances": "java.base",
+      "stdout": "Données fictives préparées ; auteur distinct du suspect ; aucun module externe.\nTriple : NOYAU_TROUVE, taille=3, minimalité=GARANTIE, appels=4\nRetrait 00000000-0000-0000-0000-000000000014 : SAT\nRetrait 00000000-0000-0000-0000-000000000015 : SAT\nRetrait 00000000-0000-0000-0000-000000000016 : SAT\nAbsences seules, autre lieu possible : AUCUN_NOYAU\nQuatre déclarations avec doublon : noyau de 3\nBudget d'un appel : INTERROMPUE, minimalité=NON_GARANTIE",
+      "sha256": {
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/AnalyseurContraintesUnaires.java": "ec999ac6125a775d22cf4299254f9e0b89421aa1ea38dd108cd5f2e715b23836",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CleFait.java": "c897ff6752e43a52bd01f515eee7fd1953206a8c7e2c99e1ed5011306d842920",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CleVariable.java": "6877aa72bb8a0a62fd6a3567efbe8921cda97cd2828a6468ac4189dba7595829",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CompletudeAnalyse.java": "1f6c93e3608e5178968f10dc0d6ea52969ea10ee8f283184771072119bfd22c1",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Conflit.java": "665c136a43e0fbcd2b0398b1e8bdf66a3a7bc9aac82798eee9b25bcda444713d",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ContexteVerification.java": "f6dd396413c5b3267e5fd4f48e425d06a3a0c87dc985f839e8735a5145ab76ab",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DecisionCoherence.java": "1d9badb98a3c8246f68526db6da5190b74a162eb55ce4fd3685cbc49af9954fd",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Declaration.java": "43e955a8231b31c3dbbd018b6be21c0a3025e82ca8cbee95e52347df52fce589",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationContrainte.java": "22ee32a2f86a46baac88da9fa00fbee4ec59c5d1fd646d38748e81c37409cf9c",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationNonExploitable.java": "a9d0397ecd7039412648d8df87a6d54ffac3381e5fc3e15d4fcdce2b7bee3503",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DomainePresence.java": "d283b1746cde270cbbac5b37ad85d56ac2d2aae16b4f4f42a22467c2d422e95a",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ErreurContratAnalyse.java": "9113f80f6c492f7d834458b506d1cbe32f3ed669283b7ab2c5263c4a06fc7fd6",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ExtracteurNoyauMinimal.java": "b2ff075ee8df8ef4f1a7714164863b0cb479890911e7d182341b7fa71703703e",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/FaitNormalise.java": "46d0e39e90db3077e3df4804d63d03fd7f0fb45346cf5bf140f84eda674f96c2",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneContraintes.java": "f0a18a5eee62aacfafb3b0000ec35e32ed900dcfe83df81c8e3ec15767de0c49",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneDeclarations.java": "7f7900977ffe7daf6d833b6e9287706f2db1e149cf94abfae57042a30ecb1f1f",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/LimiteAnalyseDepassee.java": "0496be0d8922fdbe36f04abfa8c3acc09d6bafacff3e1f42cb0e8dc2ab4321d4",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/MotifConflit.java": "82bdb4bbfbea57b258fe55efd8ed9ab4047b390cedfdb558eedd433f480e7f5b",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/NatureContrainte.java": "7f27bf44c400bb779957863a5fab466f28bb76c5ba3c3efb322fe58d451127b6",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/NatureDeclaration.java": "3f089cdcfb2f04ef853bdb7931cf57c4c75c9e64a326c0e7dde648067d69d08e",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatAnalyse.java": "6ef7dedac6122c27b9ba84415d06efd7f3154fa3399d338bcc50a57fec6f48bb",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatCoherence.java": "f133dd1a0aca09c068567a1aa8f573feb39668f8e598a85f1b6fd4757ae0d3f4",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatExtraction.java": "6a4b34840d9e02ed05895591e6bc12795edc3a4a8ca1ef3d2e6bd4eb5f70dca2",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/StatutExtraction.java": "d7296ca3687fcbff9eb1468b29c8eba796482a96e811480e865de7206bc9ad7a",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerdictAnalyse.java": "eaf05f4523382ff38628ab33d799c7d6379e52ac7bd835b4ba219fc8efb5b4a4",
+        "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerificateurCoherenceDomaines.java": "ada792aecc94e331ee3040850b0a2b526b4041b4df514c9e817a2f142509647b",
+        "backend/src/main/java/fr/miage/mindcrime/infrastructure/demo/DemonstrationNoyauMinimal.java": "7f09f712885d95cbd61886132f1dcaa735cadf96059d16df8888bd3f7f3e0c94"
+      }
+    }
+  },
+  "corrections_finales": [
+    "Le script de restitution commun inclut désormais les onze suites D2-B : 195 tests D2 dans 16 suites, au lieu du seul périmètre historique R2.",
+    "Libellés du rapport courant corrigés ; noms r2-d2.* conservés pour la compatibilité des appels CI.",
+    "Renvois documentaires adaptés à la fiche synthétisée ; dossier/fiche/bilan expliquent contribution et référence collective sans prétendre à une intégration."
+  ],
+  "adaptations_communes_necessaires": [
+    "ConfigurationApplication : beans et budgets D2-B ; ConfigurationSecurite : nouvelles routes D2 protégées",
+    "pom.xml et manifeste qualité : extension du périmètre D2, sans règles métier des autres domaines",
+    "MigrationsCommunesTest : borner les scénarios historiques R2 ; MigrationContraintesTest vérifie la montée R2 vers R3",
+    "ClientApi partagé : conservation du statut HTTP et erreur explicite sur une réponse illisible",
+    "script de restitution appelé par le workflow existant : décompte D2-B"
+  ],
+  "docker": {
+    "cli_disponible": false,
+    "diagnostic_reexecute": "docker info -> System.Management.Automation.CommandNotFoundException",
+    "image_construite": false,
+    "conteneur_demarre": false,
+    "volume_et_redemarrage_valides": false,
+    "preparation": "validation-docker/README.md et compose.override.yaml ; aucun changement du Dockerfile/compose commun"
+  },
+  "commandes_executees": [
+    "npm.cmd --prefix frontend ci --no-audit --no-fund",
+    "npm.cmd --prefix frontend run build",
+    "$env:JAVA_HOME='C:/Program Files/Java/jdk-23'; $env:MAVEN_OPTS='-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE'; .\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml clean verify",
+    "python scripts/qualite/rapport_r2.py",
+    "python .tools/autonomie-d2b.py",
+    "python .tools/d2b-final-http.py",
+    "Get-Command docker,docker-compose,podman,nerdctl -ErrorAction SilentlyContinue",
+    "docker info",
+    "git diff --check"
+  ],
+  "preservation": {
+    "fichiers_hors_perimetre": 497,
+    "tous_sha256_identiques": true,
+    "bases_personnelles": 3,
+    "bases_sha256_identiques": true,
+    "refs_locales_main_et_tags_inchangees": true
+  },
+  "validations_manquantes": [
+    "Construction/démarrage Docker et conservation après arrêt/redémarrage avec même volume",
+    "Relecture de conception D2-B par un coéquipier : nom, date et observations",
+    "Raccordement des indices visibles D1 et consommation/invalidation R3 par D5, puis parcours commun complet",
+    "CI Java 21 sur le commit poussé : résultat à consulter après publication",
+    "PR/intégration collective et commit/tag v0.2.0 décidés par l'équipe"
+  ],
+  "publication": {
+    "destination": "refs/heads/yacine_ferdjallah",
+    "commit_contribution": "Commit contenant cette preuve, à retrouver dans l'historique de la branche",
+    "commit_integre_collectif": null,
+    "tag_collectif_modifie": false
+  },
+  "journaux_sha256": {
+    ".tools/d2b-final-verify-20261208.log": "184bdc3997cbd422c83618281a950e1ef3f7a0980cb529b10e624e57d664e1f8"
+  },
+  "empreinte_sources_d2": "96d6879f12de1b180ed436d04ac8e26d6e01662786b8d396c4cf62516e46acbf",
+  "rapports_source_sha256": {
+    "site/jacoco-d2/jacoco.xml": "cf146e554520c32011994731a0fc29c1371704123caa32f1b5ee859090ff31b9",
+    "checkstyle-result.xml": "c7435ca1458c214ba98d81c93a9bb09b43c8cb2cd1931f940b080d229abb88d8"
+  },
+  "documentation_finale": {
+    "pdf_pages": 8,
+    "inspection_visuelle": "Les huit PNG Poppler finaux ont été lus par Codex ; texte, tableaux, graphique et pagination sans défaut observé.",
+    "liens_locaux_verifies": 47,
+    "pdf_sha256": "ab89a83bb36038fb9f6d3c8abb5fd69162883618d6ea3cfad1775500cd16eb53",
+    "r2_et_autres_contributions": {
+      "fichiers": 76,
+      "tous_sha256_identiques": true
+    }
+  }
+}

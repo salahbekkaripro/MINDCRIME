@@ -39,9 +39,14 @@ public final class ServicePartieLiee {
             Optional<AnalyseDeduction> deduction) { }
 
     public Etat creer(IdentiteLecteur lecteur, long seed, int nombreSuspects) {
+        return creer(lecteur,seed,nombreSuspects,fr.miage.mindcrime.moteur.modele.NiveauDifficulte.MOYEN,
+                fr.miage.mindcrime.moteur.modele.NiveauDifficulte.MOYEN.budgetIndicesParDefaut(nombreSuspects));
+    }
+    public Etat creer(IdentiteLecteur lecteur, long seed, int nombreSuspects,
+                     fr.miage.mindcrime.moteur.modele.NiveauDifficulte difficulte, int budget) {
         return parties.creation(() -> {
             UUID id = UUID.randomUUID(); enquetes.creerPartie(id.toString());
-            var p = PartieLiee.depuis(generer.executer(id.toString(), seed, nombreSuspects), generateur.grapheLieuxParDefaut());
+            var p = PartieLiee.depuis(generer.executer(id.toString(), seed, nombreSuspects,difficulte,budget), generateur.grapheLieuxParDefaut());
             parties.initialiser(p, lecteur.acteurId(), lecteur.nom());
             return dossiers.dansTransaction(id, lecteur.acteurId(), e -> etat(p, lecteur.acteurId(), e.charger()));
         });

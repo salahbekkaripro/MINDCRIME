@@ -1,0 +1,5 @@
+# Surcharge réservée à la validation D2-B : ne remplace pas l'image mindcrime:local du groupe.
+# Le port et le volume restent ceux du compose commun, isolés par MINDCRIME_PORT et -p.
+services:
+  app:
+    image: mindcrime-d2b-r3-validation:local

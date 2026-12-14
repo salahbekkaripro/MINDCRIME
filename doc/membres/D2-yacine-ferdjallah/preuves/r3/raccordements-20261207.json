@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-07",
+  "validation": "locale",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "branche": "yacine_ferdjallah",
+  "perimetre": "Autonomie du moteur D2-B et essais des raccordements existants au niveau application/JDBC ; pas intégration D2-B complète",
+  "commandes": [
+    ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml -Dtest=RaccordementsD2BTest test",
+    ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml clean verify",
+    "javac --release 21 -encoding UTF-8 -d <classes-isolees> <sources-contraintes> <DemonstrationNoyauMinimal.java>",
+    "java -cp <classes-isolees> fr.miage.mindcrime.infrastructure.demo.DemonstrationNoyauMinimal",
+    "jdeps --print-module-deps <classes-isolees>",
+    "python .tools/autonomie-d2b.py",
+    "python .tools/preuve-raccordements-d2b.py",
+    "git diff --check"
+  ],
+  "environnement": {
+    "jdk": "23.0.2",
+    "cible_java": 21,
+    "maven": "3.9.11",
+    "h2": "2.4.240"
+  },
+  "build": "BUILD SUCCESS",
+  "tests_communs": {
+    "tests": 283,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suite_ajoutee": {
+    "name": "fr.miage.mindcrime.d2b.RaccordementsD2BTest",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scenarios_ajoutes": [
+    "ajoutD2BNInvalidePasEncoreLaDeductionD5DuContexteR2",
+    "conventionsTempsPartageesNImpliquentPasUneVerificationDesTrajetsParD2",
+    "indicesD1OntUnAdaptateurR2MaisNeSontPasChargesAutomatiquementParLePortR3",
+    "declarationIssueDeD4EstRelueParD2BAvecSesReferencesExactes",
+    "declarationD4EtSaisieD2BProduisentUnNoyauSurLaPartieCommune",
+    "creationD1InstalleLesReferencesD2EtLesAccesDeLaMemePartie"
+  ],
+  "tests_d2b_total": 137,
+  "stockage_tests": "H2 mémoire dédiée d2b-raccordements ; vraies créations communes, génération seed 42 et cinq suspects ; aucun mock de domaine",
+  "autonomie": {
+    "commandes": [
+      "javac --release 21 -encoding UTF-8 -d <classes-isolees> <sources-contraintes> <DemonstrationNoyauMinimal.java>",
+      "java -cp <classes-isolees> fr.miage.mindcrime.infrastructure.demo.DemonstrationNoyauMinimal",
+      "jdeps --print-module-deps <classes-isolees>"
+    ],
+    "classpath": "Uniquement les classes compilées isolément ; aucun JAR ni target/classes",
+    "dependances": "java.base",
+    "stdout": "Données fictives préparées ; auteur distinct du suspect ; aucun module externe.\nTriple : NOYAU_TROUVE, taille=3, minimalité=GARANTIE, appels=4\nRetrait 00000000-0000-0000-0000-000000000014 : SAT\nRetrait 00000000-0000-0000-0000-000000000015 : SAT\nRetrait 00000000-0000-0000-0000-000000000016 : SAT\nAbsences seules, autre lieu possible : AUCUN_NOYAU\nQuatre déclarations avec doublon : noyau de 3\nBudget d'un appel : INTERROMPUE, minimalité=NON_GARANTIE",
+    "sha256": {
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/AnalyseurContraintesUnaires.java": "ec999ac6125a775d22cf4299254f9e0b89421aa1ea38dd108cd5f2e715b23836",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CleFait.java": "c897ff6752e43a52bd01f515eee7fd1953206a8c7e2c99e1ed5011306d842920",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CleVariable.java": "6877aa72bb8a0a62fd6a3567efbe8921cda97cd2828a6468ac4189dba7595829",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/CompletudeAnalyse.java": "1f6c93e3608e5178968f10dc0d6ea52969ea10ee8f283184771072119bfd22c1",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Conflit.java": "665c136a43e0fbcd2b0398b1e8bdf66a3a7bc9aac82798eee9b25bcda444713d",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ContexteVerification.java": "f6dd396413c5b3267e5fd4f48e425d06a3a0c87dc985f839e8735a5145ab76ab",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DecisionCoherence.java": "1d9badb98a3c8246f68526db6da5190b74a162eb55ce4fd3685cbc49af9954fd",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/Declaration.java": "43e955a8231b31c3dbbd018b6be21c0a3025e82ca8cbee95e52347df52fce589",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationContrainte.java": "22ee32a2f86a46baac88da9fa00fbee4ec59c5d1fd646d38748e81c37409cf9c",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DeclarationNonExploitable.java": "a9d0397ecd7039412648d8df87a6d54ffac3381e5fc3e15d4fcdce2b7bee3503",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/DomainePresence.java": "d283b1746cde270cbbac5b37ad85d56ac2d2aae16b4f4f42a22467c2d422e95a",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ErreurContratAnalyse.java": "9113f80f6c492f7d834458b506d1cbe32f3ed669283b7ab2c5263c4a06fc7fd6",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ExtracteurNoyauMinimal.java": "b2ff075ee8df8ef4f1a7714164863b0cb479890911e7d182341b7fa71703703e",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/FaitNormalise.java": "46d0e39e90db3077e3df4804d63d03fd7f0fb45346cf5bf140f84eda674f96c2",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneContraintes.java": "f0a18a5eee62aacfafb3b0000ec35e32ed900dcfe83df81c8e3ec15767de0c49",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/InstantaneDeclarations.java": "7f7900977ffe7daf6d833b6e9287706f2db1e149cf94abfae57042a30ecb1f1f",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/LimiteAnalyseDepassee.java": "0496be0d8922fdbe36f04abfa8c3acc09d6bafacff3e1f42cb0e8dc2ab4321d4",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/MotifConflit.java": "82bdb4bbfbea57b258fe55efd8ed9ab4047b390cedfdb558eedd433f480e7f5b",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/NatureContrainte.java": "7f27bf44c400bb779957863a5fab466f28bb76c5ba3c3efb322fe58d451127b6",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/NatureDeclaration.java": "3f089cdcfb2f04ef853bdb7931cf57c4c75c9e64a326c0e7dde648067d69d08e",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatAnalyse.java": "6ef7dedac6122c27b9ba84415d06efd7f3154fa3399d338bcc50a57fec6f48bb",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatCoherence.java": "f133dd1a0aca09c068567a1aa8f573feb39668f8e598a85f1b6fd4757ae0d3f4",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/ResultatExtraction.java": "6a4b34840d9e02ed05895591e6bc12795edc3a4a8ca1ef3d2e6bd4eb5f70dca2",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/StatutExtraction.java": "d7296ca3687fcbff9eb1468b29c8eba796482a96e811480e865de7206bc9ad7a",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerdictAnalyse.java": "eaf05f4523382ff38628ab33d799c7d6379e52ac7bd835b4ba219fc8efb5b4a4",
+      "backend/src/main/java/fr/miage/mindcrime/moteur/contraintes/VerificateurCoherenceDomaines.java": "ada792aecc94e331ee3040850b0a2b526b4041b4df514c9e817a2f142509647b",
+      "backend/src/main/java/fr/miage/mindcrime/infrastructure/demo/DemonstrationNoyauMinimal.java": "7f09f712885d95cbd61886132f1dcaa735cadf96059d16df8888bd3f7f3e0c94"
+    }
+  },
+  "raccordements": {
+    "d1": "Génération réelle et référentiel D2 par PartiesLieesJdbc ; UUID communs et accès vérifiés. Indices adaptés par le chemin R2, pas importés automatiquement par le port R3.",
+    "d4": "Réponse réellement sélectionnée/persistée, convertie avec UUID/auteur/suspect/lieu/instant exacts ; noyau D2-B de deux avec saisie multi-lieux. Sélection D4 et état commun toujours en R2.",
+    "d3": "Jour UTC, slots 20/21/22 h et minutes ; réseau réel. D2-B cohérent sur deux instants, D3 refuse le trajet de 59 minutes.",
+    "d5": "Vraie analyse D5 calculée/persistée et encore consultable après ajout R3 seul ; contexte et révision D5 R2 inchangés. Consommation des noyaux D2-B non raccordée."
+  },
+  "adaptation_commune": {
+    "necessaire_pour_les_echanges_testes": false,
+    "code_commun_modifie": false,
+    "fichiers_autres_domaines_modifies": false
+  },
+  "preservation": {
+    "migrations_anciennes": 7,
+    "bases_personnelles": 3,
+    "tous_hashes_inchanges": true,
+    "fichiers_etape_api_inchanges": 15,
+    "sources_frontend_inchangees": 6
+  },
+  "checkstyle": {
+    "fichiers": 62,
+    "violations": 0
+  },
+  "liens_verifies": 47,
+  "sha256_modifications": {
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/demo/DemonstrationNoyauMinimal.java": "7f09f712885d95cbd61886132f1dcaa735cadf96059d16df8888bd3f7f3e0c94",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/RaccordementsD2BTest.java": "4c3f8a8ed6352109ccf1f09db788e2617b787f32ce6ba61d0e4f8711b68e2a2f",
+    "config/qualite/d2-sources.txt": "41795bee67d829501b37f2fb975a5c7e30840a1b37645b3fb0d244ddce3cf1f3",
+    "doc/membres/D2-yacine-ferdjallah/features/v0.2.0-F2-noyau-minimal.md": "9c24ccc3535449f0e9cca9536c0f686382352647b71d6ad5e1bfdd59edd831fe"
+  },
+  "sha256_contrats_inspectes_et_preserves": {
+    "backend/src/main/java/fr/miage/mindcrime/application/enquetecommune/ServicePartieLiee.java": "af5200b6dcf8bc511d41bfe0b3e2d0a9feb15ac20b7d2385380064112c38f608",
+    "backend/src/main/java/fr/miage/mindcrime/application/enquetecommune/EvaluationsPartieLiee.java": "5d6f0b4e59bc797e0851e27d54ceadffabc5ea351c8247dc9c04e2555a7ce86d",
+    "backend/src/main/java/fr/miage/mindcrime/application/enquetecommune/PartieLiee.java": "28c626682866df5d7919b813b8e0a374c2799040a2c4ac835062c1a88a53a13a",
+    "backend/src/main/java/fr/miage/mindcrime/application/enquetecommune/ScenarioPartieLiee.java": "e961d9fa66560aee59048f1598bc8e7963ad2374f59b11c84b066ea87e252f29",
+    "backend/src/main/java/fr/miage/mindcrime/application/enquetecommune/PortPartiesLiees.java": "74c835d85487ff304ae9e40c1dc238722d0aeb936ed718dcb0bf2f990078cb17",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/persistence/PartiesLieesJdbc.java": "21f0bcc3c173d098f5079decb0b5aae6ff45424c04e1be0ce0a571e21f43223f",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/ConfigurationPartieLiee.java": "08627cbba94481b5d0fa556d942b6b4ae9f2df719b148b1fd019782efe3b627d",
+    "backend/src/main/java/fr/miage/mindcrime/application/deduction/SourcePartieDeduction.java": "6052b6226a32834c351089385564e0dc7e8ab1a4186dc89537d94ebc576f06c6",
+    "backend/src/main/java/fr/miage/mindcrime/application/deduction/ServiceDeduction.java": "c84ef5c2b38782db822f3138f67c82182a058650bb21d3e3b1c2dc049c38af4f",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/generation/GenerateurEnqueteBacktracking.java": "bf1d2f97a6038f33c2b250d511749dad279642f5bf1a347174d08455110e3359",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/interrogatoire/SelecteurReponse.java": "d5b9eefe3fce46c07dfc9a6be666842d18dee293c9c6a391080ca82ec404b70c",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/chronologies/VerificateurDeplacement.java": "01e11ec960d8fe827dbfd452472e3a49a4deed69084b45339f8954ae21bfd7f1",
+    "backend/src/main/java/fr/miage/mindcrime/moteur/deduction/MoteurDeduction.java": "b7079c227938b8db6d54629157b8d4d8025d0cc307b6635fbaab967ed155de56"
+  },
+  "limites": [
+    "Essais application/JDBC, pas nouvel essai du parcours commun complet par HTTP/navigateur",
+    "Seule seed 42 testée ici ; données préparées CLI fictives, assemblage manuel des indices dans un test identifié",
+    "Serveur Spring global non testé après suppression des autres modules ; seule autonomie du calcul établie",
+    "Indices D1 non inclus automatiquement, sélection D4 et contexte/cache D5 en R2, action D2-B absente de l accueil commun",
+    "Pas de validation PostgreSQL, multijoueur, CI distante, benchmark ou Docker",
+    "Aucune revue humaine ni validation collective déduite des essais"
+  ]
+}

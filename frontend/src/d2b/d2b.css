@@ -1,0 +1,30 @@
+/* Extensions limitées aux éléments D2-B ; aucun sélecteur global ni style d'un autre parcours. */
+.d2b-form-fields { margin: 0; }
+.d2b-form-fields > label { margin-top: 19px; }
+.d2b-form-fields > label:first-child { margin-top: 0; }
+.d2b-nature-choice { grid-template-columns: 1fr 1fr; }
+.d2b-nature-choice button:last-child { grid-column: 1 / -1; }
+.d2b-places { display: grid; gap: 8px; margin-top: 20px; }
+.d2b-places label { display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 5px; }
+.d2b-places input { width: 18px; min-height: 18px; height: 18px; margin: 0; accent-color: #28485b; }
+.d2b-places p { color: var(--muted); font-size: .82rem; }
+.d2b-explain { margin: 20px 0; }
+.d2b-panel > p, .d2b-result p { font-size: .9rem; line-height: 1.65; }
+.d2b-result > h4 { margin: 8px 0 12px; }
+.d2b-result > p { margin: 12px 0; }
+.d2b-warning { padding: 12px 15px; background: #fff6e6; border: 1px solid #e8c889; border-radius: 6px; color: #74511e; margin: 12px 0; }
+.d2b-guarantee { background: #edf6f1; color: #245c4b; padding: 10px 12px; border-radius: 5px; font-weight: 600; }
+.d2b-old .d2b-guarantee { background: #f0f3f5; color: #4b5c68; }
+.d2b-core { padding-left: 24px; }
+.d2b-core li { padding: 12px 5px; border-bottom: 1px solid var(--line); }
+.d2b-core a { display: block; font-size: .76rem; overflow-wrap: anywhere; color: #435e70; margin-top: 7px; }
+.d2b-core p { font-size: .84rem; }
+.d2b-motif { font-weight: 600; color: #8f4f32; }
+.d2b-context { margin-top: 18px; font-size: .8rem; color: #4b5c68; }
+.d2b-context summary { cursor: pointer; }
+.d2b-context dd { margin: 3px 0 10px; overflow-wrap: anywhere; }
+.d2b-legacy { margin-top: 24px; }
+.d2b-legacy > summary { cursor: pointer; padding: 20px; font-weight: 600; }
+.d2b-history-ref { max-width: 230px; overflow-wrap: anywhere; }
+.d2b-legacy .analysis { border: 0; }
+@media (max-width: 600px) { .d2b-panel { padding: 20px; } .d2b-core { padding-left: 18px; } }

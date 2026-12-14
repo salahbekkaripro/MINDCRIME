@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-07",
+  "validation": "locale",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "branche": "yacine_ferdjallah",
+  "perimetre": "Parcours D2-B dans l écran existant, types, API frontend, rendu et états ; moteur Java inchangé",
+  "commandes": [
+    "node --version",
+    "npm.cmd --version",
+    "npm.cmd --prefix frontend run build",
+    ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml -DskipTests package",
+    "git diff --check",
+    "python .tools/preuve-interface-d2b.py"
+  ],
+  "environnement": {
+    "node": "22.13.1",
+    "npm": "10.9.2",
+    "typescript": "5.8.3",
+    "vite": "6.4.6",
+    "jdk": "23.0.2",
+    "cible_java": 21
+  },
+  "build_frontend": {
+    "resultat": "succès",
+    "typescript": true,
+    "modules": 55,
+    "entrees_html": 5
+  },
+  "package_backend": {
+    "resultat": "BUILD SUCCESS",
+    "tests_reexecutes": false,
+    "ressources_dist_identiques_au_jar": [
+      "chronologies.html",
+      "deductions.html",
+      "generation.html",
+      "index.html",
+      "temoignages.html",
+      "assets/chronologies-BMywp8KY.js",
+      "assets/chronologies-qdm81XZc.css",
+      "assets/client-Gb_jpEPx.js",
+      "assets/ClientApi-SgKzau-T.js",
+      "assets/deductions-CCN217Tk.js",
+      "assets/Deductions-DNQ_icaT.js",
+      "assets/generation-eLu4lWCT.js",
+      "assets/jeu-BAkIiZKt.js",
+      "assets/jeu-C1YXs6UH.css",
+      "assets/modules-B-MHqpPE.css",
+      "assets/styles-CgosDWf8.css",
+      "assets/temoignages-BtmOTHM4.css",
+      "assets/temoignages-DVsgxQ5M.js"
+    ],
+    "sha256_jar": "0e0a862c3f90769a14b2f3acb66cbfd8039a722861af0e4d757313bb78e37793"
+  },
+  "navigateur": {
+    "surface": "Navigateur intégré, contrôle CUA réel, lecture AX/DOM et captures inspectées",
+    "routes": [
+      "http://127.0.0.1:18082/temoignages.html",
+      "http://127.0.0.1:18083/temoignages.html",
+      "http://127.0.0.1:18084/temoignages.html"
+    ],
+    "bases": "H2 en mémoire explicite, distinctes des données personnelles",
+    "relais": "Fixture locale de test uniquement : retard d explication et panne 503 injectée ; Host conservé, CORS et CSRF inchangés",
+    "calcul_incomplet": "Vrai Java sur le serveur 18083 avec budget-appels=1 ; pas de résultat simulé",
+    "serveurs_temporaires_arretes": true
+  },
+  "observations": [
+    "Connexion et calcul en cours visibles, actions concurrentes désactivées",
+    "Ensemble vide : aucun noyau détecté",
+    "Une seule case : soumission multi-lieux désactivée ; deux cases : enregistrement réussi",
+    "Deux présences multi-lieux identiques, identités distinctes : aucun noyau",
+    "Ajout de l absence de Cuisine : aucun noyau",
+    "Ajout de l absence de Jardin : noyau de trois parmi quatre déclarations",
+    "Doublon supplémentaire d absence : résultat ancien affiché, recalcul avec cinq déclarations et noyau de trois",
+    "Ancien onglet après ajout indépendant de Bastien depuis un autre onglet : vraie erreur 409, rechargement et nouveau calcul",
+    "Budget d un appel sur triple : calcul incomplet, aucune minimalité garantie, aucun noyau provisoire",
+    "503 injecté : alerte ; dernier résultat et sa garantie explicitement identifiés comme précédents",
+    "Retrait de la panne : succès, alerte supprimée",
+    "Référence du noyau : ancre réelle de la déclaration dans l historique",
+    "Volet R2 préservé, explicitement limité aux présences et absences à un lieu",
+    "Pages génération/interrogatoire, déplacements, déductions et accueil chargées ; pas de validation exhaustive de leurs algorithmes"
+  ],
+  "replay_final": {
+    "declarations_visibles": 4,
+    "taille_noyau": 3,
+    "references_observees_navigateur": [
+      "0f82e0d9-fccb-469d-ae7f-3af994827a6f",
+      "9fdacfa1-ef0e-40a0-a3b9-04987bb346b1",
+      "bae4645e-8ca0-494f-bfdc-87c5e3f7e849"
+    ],
+    "comparaison_directe_java": {
+      "identique": true,
+      "revision": "21be7f17646b5625a9e8ca13e2a921469f40b38b1863472424afe595e8da08de",
+      "perimetre": "LECTEUR:00000000-0000-0000-0000-000000000003",
+      "statut": "NOYAU_TROUVE",
+      "minimalite": "GARANTIE"
+    }
+  },
+  "preservation": {
+    "migrations_anciennes": 7,
+    "bases_personnelles": 3,
+    "empreintes_inchangees": true,
+    "fichiers_backend_preuve_api_inchanges": 16,
+    "styles_partages_inchanges": [
+      "frontend/src/style.css",
+      "frontend/src/styles.css",
+      "frontend/src/modules.css",
+      "frontend/src/chronologies/chronologies.css",
+      "frontend/src/enquete/jeu.css"
+    ],
+    "composants_autres_domaines_modifies": false,
+    "seul_transport_commun_modifie": "Statut HTTP sur Error et message lisible si JSON invalide ; messages existants conservés"
+  },
+  "tests_java_precedents": {
+    "resultat": {
+      "tests": 277,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "nouvelle_execution": false,
+    "preuve": "api-20261207.json"
+  },
+  "liens_verifies": 45,
+  "sha256": {
+    "frontend/src/TemoignagesApp.tsx": "e792d5652819814d1b2409fe9fa81f803b5292a51cddf7be22786c6dcd7c26d6",
+    "frontend/src/api.ts": "3faab1fa81ba13052c3a7ffef69052fcd4a2a2072403b127c603679e405c13ef",
+    "frontend/src/http/ClientApi.ts": "dec537d2d716ed71f569d0e8ab69f9490953fc7a2ed23f47b78d81f47f09b138",
+    "frontend/src/d2b/d2b.css": "d6edf6bb4f376e2fa2190dea2d215479bcda2315bd2eeb755be7e7d66cefa907",
+    "frontend/src/d2b/NoyauMinimalPanel.tsx": "582c8d5352bfed6d9532a3714f50b02917d22924b981bcdfd815f3c63d4269e2",
+    "frontend/src/d2b/types.ts": "8d18c19caa02dad3b5fd64a0fd432fe8d198395d5c7e2439e496354f6a26e14f",
+    "doc/membres/D2-yacine-ferdjallah/api/parcours-D2-B.md": "90686e790d23ff6534054e08fe628248b71c3e309510686ea9bcb401abfdeb4b",
+    "doc/membres/D2-yacine-ferdjallah/features/v0.2.0-F2-noyau-minimal.md": "c8efba5a39dc4aaeb7ea29808750d1a2a9f7ce13406469a5d39e0986f5b5199d"
+  },
+  "limites": [
+    "Scénarios navigateur réels, pas de nouvelle suite JUnit/Vitest/Playwright déclarée",
+    "Pas de couverture frontend mesurée, de CI distante, de test PostgreSQL ni de démonstration Docker",
+    "NON_VERIFIABLE et données INCOMPLETE implémentés mais pas provoqués par une saisie SQL au navigateur",
+    "Pas de campagne exhaustive multiappareils ni de perte réseau pendant une sauvegarde",
+    "La fraîcheur après une écriture extérieure est vérifiée par Actualiser ou par le contrôle de révision, sans surveillance continue"
+  ]
+}

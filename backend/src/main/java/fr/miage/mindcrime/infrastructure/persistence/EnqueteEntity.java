@@ -39,6 +39,15 @@ public class EnqueteEntity {
     @Column(name = "statut_unicite", nullable = false, length = 32)
     private String statutUnicite;
 
+    @Column(name = "difficulte", nullable = false, length = 32)
+    private String difficulte;
+
+    @Column(name = "budget_indices_max", nullable = false)
+    private int budgetIndicesMax;
+
+    @Column(name = "score_difficulte", nullable = false)
+    private int scoreDifficulte;
+
     @OneToMany(mappedBy = "enquete", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<EnqueteSuspectEntity> suspects = new ArrayList<>();
 
@@ -58,6 +67,22 @@ public class EnqueteEntity {
             String coupableId,
             String statutUnicite
     ) {
+        this(id, partieId, seed, lieuCrime, creneauCrimeOrdre, creneauCrimeLibelle, coupableId, statutUnicite, "MOYEN", 5, 0);
+    }
+
+    public EnqueteEntity(
+            String id,
+            String partieId,
+            long seed,
+            String lieuCrime,
+            int creneauCrimeOrdre,
+            String creneauCrimeLibelle,
+            String coupableId,
+            String statutUnicite,
+            String difficulte,
+            int budgetIndicesMax,
+            int scoreDifficulte
+    ) {
         this.id = id;
         this.partieId = partieId;
         this.seed = seed;
@@ -66,6 +91,9 @@ public class EnqueteEntity {
         this.creneauCrimeLibelle = creneauCrimeLibelle;
         this.coupableId = coupableId;
         this.statutUnicite = statutUnicite;
+        this.difficulte = difficulte;
+        this.budgetIndicesMax = budgetIndicesMax;
+        this.scoreDifficulte = scoreDifficulte;
     }
 
     public String getId() {
@@ -98,6 +126,18 @@ public class EnqueteEntity {
 
     public String getStatutUnicite() {
         return statutUnicite;
+    }
+
+    public String getDifficulte() {
+        return difficulte;
+    }
+
+    public int getBudgetIndicesMax() {
+        return budgetIndicesMax;
+    }
+
+    public int getScoreDifficulte() {
+        return scoreDifficulte;
     }
 
     public List<EnqueteSuspectEntity> getSuspects() {

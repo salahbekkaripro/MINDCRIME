@@ -1,0 +1,83 @@
+{
+  "membre": {
+    "id": "D3",
+    "nom": "Melissa BENZIDANE",
+    "github": "mbenzidane17"
+  },
+  "version": "v0.2.0",
+  "feature": "F2 — Vérifier un emploi du temps complet (D3-B)",
+  "statut": "Estimations individuelles de la contribution de l'IA.",
+  "axes": [
+    {
+      "nom": "Code",
+      "ia": 40,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "J'ai principalement développé et organisé le code de la fonctionnalité, y compris l'intégration de l'algorithme de Dijkstra. J'ai utilisé l'IA pour relire l'ensemble du code, repérer les passages à optimiser et examiner des pistes de simplification. J'ai adapté les suggestions au projet, puis j'ai fait relire mon code par mes collègues."
+    },
+    {
+      "nom": "Tests",
+      "ia": 40,
+      "objectif": 50,
+      "plafond": 60,
+      "justification": "L'IA m'a aidée ponctuellement à rédiger des tests et à repérer des cas limites. J'ai choisi les scénarios à couvrir et vérifié les résultats."
+    },
+    {
+      "nom": "CI/CD",
+      "ia": 0,
+      "objectif": 60,
+      "plafond": 80,
+      "justification": "J'ai réalisé les commits, géré la branche et créé la pull request de manière autonome."
+    },
+    {
+      "nom": "Rédaction",
+      "ia": 40,
+      "objectif": 60,
+      "plafond": 70,
+      "justification": "J'ai rédigé la documentation à partir de mon travail et de mes choix techniques. J'ai utilisé l'IA pour clarifier certaines formulations et améliorer la structure du texte."
+    },
+    {
+      "nom": "Débogage",
+      "ia": 50,
+      "objectif": 50,
+      "plafond": 70,
+      "justification": "L'IA m'a aidée à comprendre l'origine de certaines erreurs et à explorer des pistes de résolution. J'ai examiné, adapté et vérifié les corrections."
+    },
+    {
+      "nom": "Validation",
+      "ia": 10,
+      "objectif": 10,
+      "plafond": 20,
+      "justification": "J'ai validé la fonctionnalité en vérifiant l'affichage dans le navigateur, en exécutant les commandes et en contrôlant les résultats."
+    },
+    {
+      "nom": "Algorithmique",
+      "ia": 30,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "L'IA m'a aidée à approfondir ma compréhension de l'algorithme de Dijkstra, à analyser la complexité des traitements et à repérer des pistes d'optimisation. J'ai choisi les adaptations pertinentes et je les ai intégrées au projet."
+    },
+    {
+      "nom": "Spécification",
+      "ia": 20,
+      "objectif": 20,
+      "plafond": 40,
+      "justification": "J'ai analysé les besoins et identifié les contraintes de la fonctionnalité à partir du plan de lancement de l'équipe. L'IA m'a aidée à clarifier certains points."
+    },
+    {
+      "nom": "Conception",
+      "ia": 20,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "J'ai utilisé l'IA pour explorer quelques options techniques. J'ai pris les décisions concernant la structure et l'organisation du code."
+    },
+    {
+      "nom": "Idéation",
+      "ia": 10,
+      "objectif": 20,
+      "plafond": 30,
+      "justification": "Les idées principales sont issues de ma réflexion et des échanges avec l'équipe. L'IA m'a aidée ponctuellement à explorer quelques pistes complémentaires."
+    }
+  ],
+  "methode": "J'ai estimé la contribution réelle de l'IA pour chaque axe. Son usage a été modéré et a surtout porté sur la relecture et l'optimisation du code, l'analyse de la complexité algorithmique et l'aide à la rédaction des tests. J'ai gardé la responsabilité des choix techniques, de l'intégration et de la validation de la fonctionnalité. Mes collègues ont également relu mon code."
+}

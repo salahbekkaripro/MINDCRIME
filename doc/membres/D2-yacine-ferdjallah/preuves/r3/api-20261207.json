@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-07",
+  "validation": "locale",
+  "base_git": "94c71d377e7db783c47148995f6c9423bce7c3b3",
+  "branche": "yacine_ferdjallah",
+  "perimetre": "API REST D2-B, DTO, sécurité des nouvelles routes et budgets applicatifs ; sans interface R3",
+  "commandes": [
+    ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml -Dtest=NoyauMinimalApiTest,NoyauMinimalInterrompuApiTest,ContratNoyauMinimalTest,TemoignagesApiTest clean test",
+    ".\\backend\\mvnw.cmd -B -ntp -f backend/pom.xml clean verify",
+    "python .tools/preuve-api-d2b.py",
+    "git diff --check"
+  ],
+  "environnement": {
+    "jdk": "23.0.2",
+    "cible_java": 21,
+    "maven": "3.9.11",
+    "h2": "2.4.240"
+  },
+  "build": "BUILD SUCCESS",
+  "passage_cible": {
+    "tests": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests_communs": {
+    "tests": 277,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites_ajoutees": [
+    {
+      "name": "fr.miage.mindcrime.d2b.ContratNoyauMinimalTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "fr.miage.mindcrime.d2b.NoyauMinimalApiTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "fr.miage.mindcrime.d2b.NoyauMinimalInterrompuApiTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests_ajoutes": 20,
+  "tests_d2b_total": 131,
+  "suite_http_r2": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests_http": {
+    "serveurs_reels": true,
+    "moteur_reel": true,
+    "ports_aleatoires": true,
+    "bases": [
+      "jdbc:h2:mem:d2b-api",
+      "jdbc:h2:mem:d2b-api-budget"
+    ],
+    "authentification": "HTTP Basic ; cookie CSRF et en-tête X-XSRF-TOKEN",
+    "interception": "Budget serveur de 1 appel : vrai statut INTERROMPUE sans noyau provisoire",
+    "prive": "Corps JSON complets et révision identiques avant/après changements privés ; cause et compteur inclus",
+    "erreurs_http": [
+      400,
+      401,
+      403,
+      404,
+      409,
+      422,
+      503
+    ],
+    "panne": "Renommage temporaire d une table dans la seule base H2 de test ; restauration et vérification du rollback"
+  },
+  "preservation": {
+    "migrations_anciennes": 7,
+    "bases_personnelles": 3,
+    "tous_hashes_inchanges": true,
+    "fichiers_moteur_et_tests_inchanges": 13,
+    "fichiers_etape_persistance_inchanges": 13,
+    "routes_et_dto_r2_inchanges": [
+      "api/rest/TemoignagesControleur.java",
+      "api/rest/ErreursApi.java",
+      "api/dto/NouveauTemoignage.java",
+      "api/dto/AnalyseReponse.java"
+    ]
+  },
+  "checkstyle": {
+    "fichiers": 61,
+    "violations": 0
+  },
+  "jacoco_sept_nouvelles_sources": {
+    "LINE": {
+      "covered": 45,
+      "missed": 0
+    },
+    "BRANCH": {
+      "covered": 4,
+      "missed": 0
+    }
+  },
+  "documentation": {
+    "liens_verifies": 39,
+    "exemples_json_valides": 5,
+    "note": "Exemples illustratifs explicitement distingués des UUID et révisions réellement générés"
+  },
+  "sha256": {
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/PresenceParmiRequete.java": "5f17a468835c4794724ded9f6d5da5ee98c1e18866e485824548fa1b7e414ce1",
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/DemandeNoyauMinimal.java": "0c9de5463e04914473a4b078b9c75cd65fe521ba49adb8605c4dceb033f98172",
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/DeclarationContrainteReponse.java": "ddcae53f62e0201b5df832b125c1bac289162a014df80fc6ae8a336f8861fbb6",
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/InstantaneContraintesReponse.java": "9acee6dbb695a493cecf7536b2a37c5c99e1bd15c75fec9f918cf54b3394f84d",
+    "backend/src/main/java/fr/miage/mindcrime/api/dto/NoyauMinimalReponse.java": "44ab6bf6cedd654c48ea9a4cdf730747010144fafbbf2ec1a409ae140f51ee97",
+    "backend/src/main/java/fr/miage/mindcrime/api/rest/ContraintesControleur.java": "14786096aa7433b8c17a309ca8ac983a51bf89e2b022bd23cb5766c71e55226f",
+    "backend/src/main/java/fr/miage/mindcrime/api/rest/ErreursContraintesApi.java": "f5c7f63828ab6e5ee0c2231fdd1d197b900cc2286553c918aaf61066368ed575",
+    "backend/pom.xml": "09dd33f16616c3e41f151d378da81fae76190112eeb6240470cd93c869dcbad2",
+    "backend/src/main/java/fr/miage/mindcrime/application/alibi/ExpliquerContradiction.java": "54c8ecd0dffad6e3cf3366d1afca9580e66dcf8540527f760f50ade3ff8ed4e8",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/ConfigurationApplication.java": "47b04eb5cf98e2cc153860496de72f5d2599574a7adefcad2b3d12fc5a6db17b",
+    "config/qualite/d2-sources.txt": "da920be09c3404efd0fa24d33b2e1ab56ab93aa313ed363625624a3fcc95ebbb",
+    "backend/src/main/java/fr/miage/mindcrime/infrastructure/configuration/ConfigurationSecurite.java": "778d1c1d0abec6bc098451b50f921262cace5de503801dbd51d5502d3e5a072b",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/NoyauMinimalApiTest.java": "d9c33c0707a8e50d51df604a6e4dade7624b7c6bbdbb997bc93a2d6d74da93b1",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/NoyauMinimalInterrompuApiTest.java": "6c67553217926e62dc05c3ae554d49cf7f577bf58483800ecc8ef201c0a03c35",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/ContratNoyauMinimalTest.java": "a65c4d8794dbcaaca46517c2e125541092c3d6ce880b62494b8730b18ee5c388",
+    "backend/src/test/java/fr/miage/mindcrime/d2b/SupportApiContraintes.java": "0b8c2a6e733979bab601c94f640e7f1ce278861746c02b72e515e1911909e2ab",
+    "doc/membres/D2-yacine-ferdjallah/api/v0.2.0-D2-B.md": "42e228f8ccd3634ccf1bbd36738185335068acff52984bfb76c124b1dd6aa1c7",
+    "doc/membres/D2-yacine-ferdjallah/features/v0.2.0-F2-noyau-minimal.md": "75210083a9187ec54d8d5fdd435748f04a0161f3d6464ca644a07ab9e5fd913d"
+  },
+  "limites": [
+    "Compte local actuel, pas de nouveau système multijoueur",
+    "H2 seulement pour ces tests API",
+    "NON_VERIFIABLE et entrées non exploitables testés au niveau contrat avec port de lecture de test explicite",
+    "Budgets d opérations, pas délai CPU ; déconnexion HTTP ne garantit pas annulation du thread",
+    "Pas de CI distante, de benchmark, de revue de coéquipier, d écran R3 ni de démonstration Docker"
+  ]
+}

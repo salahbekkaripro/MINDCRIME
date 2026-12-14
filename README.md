@@ -14,7 +14,7 @@ Paris Nanterre**.
 [![Documentation — main](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/salahbekkaripro/MINDCRIME/actions/workflows/pages.yml?query=branch%3Amain)
 
 [Site documentaire](https://salahbekkaripro.github.io/MINDCRIME/) ·
-[Dernier rapport — R2 (PDF)](doc/rendus/R2-premieres-fonctionnalites/rapport.pdf) ·
+[Dernier rapport — R3 (PDF)](doc/equipe/rapport-collectif-r3.pdf) ·
 [Téléchargements](https://github.com/salahbekkaripro/MINDCRIME/releases) ·
 [Toute la documentation](doc/README.md)
 
@@ -23,6 +23,11 @@ Paris Nanterre**.
 L’application s’ouvre sur **http://127.0.0.1:8080/**.
 Le compte de démonstration est **`demo` / `mindcrime-demo`**.
 Choisir l’une des méthodes suivantes.
+
+Le parcours commun propose deux modes : **Enquête** (détective) et **Alibi**
+(suspect). La difficulté et le budget viennent de D1 ; les déclarations, trajets,
+explications et recommandations utilisent la même partie. Les exemples autonomes
+restent accessibles en bas de l’écran. Voir le [raccordement R3](doc/equipe/INTEGRATION_R3.md).
 
 ### Sur votre poste, avec le script
 
@@ -75,14 +80,14 @@ Docker. Les [instructions Docker](doc/equipe/DOCKER.md) détaillent le fonctionn
 ### Avec le JAR d’une version publiée
 
 Avec Java 21 ou plus récent, télécharger `mindcrime.jar` depuis la
-[release R2](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.1.3),
+[release R3](https://github.com/salahbekkaripro/MINDCRIME/releases/tag/v0.2.0),
 puis lancer dans le dossier du fichier :
 
 ```bash
 java -jar mindcrime.jar --spring.profiles.active=demo
 ```
 
-Cette méthode exécute la version livrée dans R2. Les changements ultérieurs de
+Cette méthode exécute la version livrée dans R3. Les changements ultérieurs de
 `develop` sont disponibles dans les sources de la branche.
 
 ## Une première enquête
@@ -153,15 +158,13 @@ et la [documentation d’architecture](doc/equipe/ARCHITECTURE.md).
 
 ## Rapport et archives
 
-Le lien **Dernier rapport** en haut de cette page ouvre le rapport collectif R2 :
-les cinq contributions, leurs captures et bilans IA, le raccordement et les limites.
-Il comprend 22 pages principales et sept pages de diagrammes en annexe.
+Le **rapport collectif R3** présente six fonctionnalités portées par les cinq membres, avec leurs captures et bilans IA. Il compte 32 pages. Les cinq PDF individuels sont joints au rapport.
 
 Les anciens rendus restent dans les [archives documentaires](doc/rendus/README.md).
 Chaque rendu possède une release et un PDF collectif ; les correctifs ne créent
 pas de nouveau rendu. Le PDF du dépôt peut être plus récent que celui de la
 release publiée. Le JAR et l’archive contenant `lancer.sh` sont disponibles dans
-la release R2.
+la release R3.
 
 Le [sommaire documentaire](doc/README.md) rassemble les annexes, les fiches
 individuelles et les [prochaines livraisons](doc/equipe/RELEASES.md).
