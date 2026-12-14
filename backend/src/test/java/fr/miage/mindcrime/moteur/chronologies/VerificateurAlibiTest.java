@@ -142,6 +142,18 @@ class VerificateurAlibiTest {
                 avecIdx.add(pos, lieuScene);
                 passagePossible = realisable(avec, avecIdx, dist, infini);
             }
+            for (int i = 0; i < k && !passagePossible; i++) {
+                EtapeEmploiDuTemps e = etapes.get(i);
+                if (idx.get(i) != lieuScene) continue;
+                for (int t = e.ouvertureMinutes(); t <= e.fermetureMinutes() && !passagePossible; t++) {
+                    if (t <= heureScene && heureScene <= t + e.dureeSurPlaceMinutes()) {
+                        var horaire = LocalTime.ofSecondOfDay(t * 60L);
+                        var fixes = new ArrayList<>(etapes);
+                        fixes.set(i, new EtapeEmploiDuTemps(e.lieuId(), horaire, horaire, e.dureeSurPlaceMinutes()));
+                        passagePossible = realisable(fixes, idx, dist, infini);
+                    }
+                }
+            }
             StatutAlibi attendu = !declareRealisable || passagePossible ? StatutAlibi.COUPABLE_POSSIBLE : StatutAlibi.SOLIDE;
             assertThat(resultat.statut()).as("essai %d", essai).isEqualTo(attendu);
         }

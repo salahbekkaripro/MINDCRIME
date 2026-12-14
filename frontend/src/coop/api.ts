@@ -1,6 +1,6 @@
 import { EtatCoop, Inscription } from "./types";
 
-const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+const API_BASE = import.meta.env.VITE_API_URL ?? "";
 const BASE = `${API_BASE}/api/v1/coop/parties`;
 const JETON = "X-Joueur-Coop";
 
@@ -38,16 +38,18 @@ export async function etat(jeton: string): Promise<EtatCoop> {
   return lire(await fetch(`${BASE}/moi`, { headers: { [JETON]: jeton } }));
 }
 
-async function action(jeton: string, chemin: string, suspect?: string): Promise<EtatCoop> {
+async function action(jeton: string, chemin: string, suspect?: string, contexte: Record<string, string> = {}): Promise<EtatCoop> {
   return lire(
     await fetch(`${BASE}/moi/${chemin}`, {
       method: "POST",
-      headers: suspect ? { ...json, [JETON]: jeton } : { [JETON]: jeton },
+      headers: { ...(suspect ? json : {}), ...contexte, [JETON]: jeton },
       body: suspect ? JSON.stringify({ suspect }) : undefined
     })
   );
 }
 
-export const chapitreSuivant = (jeton: string) => action(jeton, "chapitre-suivant");
-export const appeler = (jeton: string, suspect: string) => action(jeton, "appels", suspect);
+export const chapitreSuivant = (jeton: string, chapitre: number) =>
+  action(jeton, "chapitre-suivant", undefined, { "X-Chapitre": String(chapitre) });
+export const appeler = (jeton: string, suspect: string, chapitre: number, appels: number) =>
+  action(jeton, "appels", suspect, { "X-Chapitre": String(chapitre), "X-Appels-Restants": String(appels) });
 export const accuser = (jeton: string, suspect: string) => action(jeton, "accusations", suspect);

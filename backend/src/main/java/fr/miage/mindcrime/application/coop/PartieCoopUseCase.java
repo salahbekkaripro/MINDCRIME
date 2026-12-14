@@ -4,6 +4,8 @@ import fr.miage.mindcrime.application.chronologies.ReseauIntrouvableException;
 import fr.miage.mindcrime.application.port.chronologies.ReseauLieuxPort;
 import fr.miage.mindcrime.moteur.chronologies.ReseauLieux;
 
+import org.springframework.transaction.annotation.Transactional;
+
 import java.security.SecureRandom;
 import java.util.List;
 import java.util.UUID;
@@ -73,8 +75,9 @@ public class PartieCoopUseCase {
         return new Vue(partie, joueur, affaire, reseau, analyse);
     }
 
-    public Vue chapitreSuivant(String jeton) {
-        PartieCoop partie = enCours(jeton);
+    @Transactional
+    public Vue chapitreSuivant(String jeton, Integer chapitreAttendu) {
+        PartieCoop partie = enCours(jeton, chapitreAttendu);
         AffaireCooperative affaire = affaire(partie.affaireId());
         if (partie.chapitre() >= affaire.chapitres()) {
             throw new ErreursCoop.EtatInvalide("Toutes les pieces sont deja revelees.");
@@ -84,12 +87,16 @@ public class PartieCoopUseCase {
     }
 
     /** Coup de fil : transmet au partenaire la conclusion actuelle de l'appelant sur un suspect. */
-    public Vue appeler(String jeton, String suspect) {
-        PartieCoop partie = enCours(jeton);
+    @Transactional
+    public Vue appeler(String jeton, String suspect, Integer chapitreAttendu, Integer appelsAttendus) {
+        PartieCoop partie = enCours(jeton, chapitreAttendu);
         PartieCoop.Joueur joueur = joueur(jeton);
         AffaireCooperative affaire = affaire(partie.affaireId());
         if (!affaire.contientSuspect(suspect)) {
             throw new IllegalArgumentException("Suspect inconnu : " + suspect);
+        }
+        if (appelsAttendus != null && appelsAttendus != partie.appelsRestants()) {
+            throw new ErreursCoop.EtatInvalide("Le nombre d’appels disponibles a changé.");
         }
         ConclusionSuspect conclusion = analyse(joueur.role(), affaire, reseau(affaire), partie.chapitre()).stream()
                 .filter(c -> c.suspect().equals(suspect)).findFirst().orElseThrow();
@@ -105,8 +112,9 @@ public class PartieCoopUseCase {
      * Chaque enquêteur propose un suspect. Quand les deux propositions concordent, le serveur juge l'accusation,
      * sans révéler la solution en cas d'erreur ; tant qu'elles diffèrent, chacun peut changer d'avis.
      */
+    @Transactional
     public Vue accuser(String jeton, String suspect) {
-        PartieCoop partie = enCours(jeton);
+        PartieCoop partie = enCours(jeton, null);
         PartieCoop.Joueur joueur = joueur(jeton);
         AffaireCooperative affaire = affaire(partie.affaireId());
         if (!affaire.contientSuspect(suspect)) {
@@ -127,11 +135,16 @@ public class PartieCoopUseCase {
         return role == RoleCoop.HOLMES ? holmes.analyser(affaire, reseau, chapitre) : watson.analyser(affaire, chapitre);
     }
 
-    private PartieCoop enCours(String jeton) {
-        PartieCoop partie = parties.charger(joueur(jeton).code()).orElseThrow();
+    private PartieCoop enCours(String jeton, Integer chapitreAttendu) {
+        String code = joueur(jeton).code();
+        parties.verrouiller(code);
+        PartieCoop partie = parties.charger(code).orElseThrow();
         if (partie.statut() != PartieCoop.Statut.EN_COURS) {
             throw new ErreursCoop.EtatInvalide(partie.statut() == PartieCoop.Statut.EN_ATTENTE
                     ? "En attente du second enqueteur." : "La partie est terminee.");
+        }
+        if (chapitreAttendu != null && chapitreAttendu != partie.chapitre()) {
+            throw new ErreursCoop.EtatInvalide("Le chapitre a déjà changé.");
         }
         return partie;
     }

@@ -20,6 +20,8 @@ public interface PartieCoopPort {
 
     Optional<PartieCoop.Joueur> joueur(String jeton);
 
+    void verrouiller(String code);
+
     boolean codeExiste(String code);
 
     void changerChapitre(String code, int chapitre);

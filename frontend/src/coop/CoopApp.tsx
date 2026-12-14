@@ -149,7 +149,7 @@ export function CoopApp() {
           Scène du crime : {vue.affaire.sceneLieuNom} à {vue.affaire.sceneHeure} · Chapitre {vue.chapitre}/{vue.chapitres} ·
           Coups de fil restants : {vue.appelsRestants}
         </p>
-        <button type="button" disabled={!enCours || vue.chapitre >= vue.chapitres} onClick={() => executer(() => chapitreSuivant(jeton))}>
+        <button type="button" disabled={!enCours || vue.chapitre >= vue.chapitres} onClick={() => executer(() => chapitreSuivant(jeton, vue.chapitre))}>
           Chapitre suivant
         </button>
       </section>
@@ -207,7 +207,7 @@ export function CoopApp() {
                 </td>
                 <td className="note">{c.motif}</td>
                 <td>
-                  <button type="button" className="secondary" disabled={!enCours || vue.appelsRestants === 0} onClick={() => executer(() => appeler(jeton, c.suspect))}>
+                  <button type="button" className="secondary" disabled={!enCours || vue.appelsRestants === 0} onClick={() => executer(() => appeler(jeton, c.suspect, vue.chapitre, vue.appelsRestants))}>
                     Appeler mon partenaire
                   </button>
                 </td>

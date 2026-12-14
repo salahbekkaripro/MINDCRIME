@@ -144,6 +144,11 @@ public class PartiesCoopJdbc implements PartieCoopPort {
     }
 
     @Override
+    public void verrouiller(String code) {
+        jdbc.queryForObject("SELECT code FROM coop_partie WHERE code = ? FOR UPDATE", String.class, code);
+    }
+
+    @Override
     public boolean codeExiste(String code) {
         Integer n = jdbc.queryForObject("SELECT COUNT(*) FROM coop_partie WHERE code = ?", Integer.class, code);
         return n != null && n > 0;

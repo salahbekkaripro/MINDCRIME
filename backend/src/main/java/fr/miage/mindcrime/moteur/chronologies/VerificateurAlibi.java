@@ -33,10 +33,6 @@ public class VerificateurAlibi {
         if (!reseau.contient(scene.lieuId())) {
             throw new LieuInconnuException(reseau.id(), scene.lieuId());
         }
-        if (declare.etapes().size() >= EmploiDuTemps.ETAPES_MAX) {
-            throw new IllegalArgumentException("Emploi du temps trop long pour y inserer la scene du crime");
-        }
-
         VerificationEmploiDuTemps seul = verificateur.verifier(reseau, declare);
         if (seul.statut() == StatutDeplacement.INCOMPATIBLE) {
             return new ResultatAlibi(StatutAlibi.COUPABLE_POSSIBLE, null,
@@ -49,7 +45,7 @@ public class VerificateurAlibi {
         for (int position = 0; position <= etapes.size(); position++) {
             List<EtapeEmploiDuTemps> avecScene = new ArrayList<>(etapes);
             avecScene.add(position, scene.commeEtape());
-            VerificationEmploiDuTemps resultat = verificateur.verifier(reseau, new EmploiDuTemps(avecScene));
+            VerificationEmploiDuTemps resultat = verificateur.verifierEtapes(reseau, avecScene);
             if (resultat.statut() == StatutDeplacement.COMPATIBLE) {
                 return new ResultatAlibi(StatutAlibi.COUPABLE_POSSIBLE, position,
                         "Un passage par " + scene.lieuId() + " a " + scene.heure()
@@ -57,6 +53,24 @@ public class VerificateurAlibi {
                                 + ").");
             }
             incertain |= resultat.statut() == StatutDeplacement.NON_VERIFIABLE;
+        }
+        // L’insertion entre deux étapes ne couvre pas un crime commis pendant un séjour.
+        int crime = scene.heure().toSecondOfDay() / 60;
+        for (int i = 0; i < etapes.size(); i++) {
+            var e = etapes.get(i);
+            if (!e.lieuId().equals(scene.lieuId())) continue;
+            int debut = Math.max(e.ouvertureMinutes(), crime - e.dureeSurPlaceMinutes());
+            int fin = Math.min(e.fermetureMinutes(), crime);
+            if (debut > fin) continue;
+            var surPlace = new ArrayList<>(etapes);
+            surPlace.set(i, new EtapeEmploiDuTemps(e.lieuId(), java.time.LocalTime.ofSecondOfDay(debut * 60L),
+                    java.time.LocalTime.ofSecondOfDay(fin * 60L), e.dureeSurPlaceMinutes()));
+            var statut = verificateur.verifierEtapes(reseau, surPlace).statut();
+            if (statut == StatutDeplacement.COMPATIBLE) {
+                return new ResultatAlibi(StatutAlibi.COUPABLE_POSSIBLE, i,
+                        "Le suspect peut être sur place pendant le séjour de l’étape " + (i + 1) + ".");
+            }
+            incertain |= statut == StatutDeplacement.NON_VERIFIABLE;
         }
         if (incertain) {
             return new ResultatAlibi(StatutAlibi.NON_VERIFIABLE, null,

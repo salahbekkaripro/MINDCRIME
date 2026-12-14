@@ -121,3 +121,7 @@ figurent dans [les preuves collectives](preuves/r3/README.md).
 ## Emplois du temps de Mélissa (PR 37)
 
 Dans les modes Enquête et Alibi, l’onglet Déplacements permet de vérifier de 1 à 20 étapes sur le réseau de la partie. Le serveur rattache chaque résultat au suspect et au dossier du joueur connecté. La lecture du dossier restitue les étapes et leur verdict. Vérifier un récit hypothétique ne crée aucune observation D2. L’affaire autonome du manoir reste accessible depuis l’accueil.
+
+## Enquête à deux (PR 38)
+
+Depuis l’accueil, Holmes crée une partie et Watson la rejoint avec son code. Leurs jetons donnent accès à des pièces différentes de l’affaire du manoir. Les deux rôles partagent l’avancement des chapitres, trois appels et une accusation commune. Le serveur enregistre chaque action sous verrou de partie. L’interface transmet le chapitre et, lors d’un appel, le nombre d’appels affiché pour détecter les doubles envois. L’affaire utilise D3 pour les alibis et D2 pour les témoignages. La génération d’affaires coopératives par D1 reste une évolution.

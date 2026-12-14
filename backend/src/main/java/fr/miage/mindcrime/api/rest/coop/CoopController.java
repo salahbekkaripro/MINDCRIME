@@ -31,6 +31,11 @@ public class CoopController {
         this.coop = coop;
     }
 
+    @org.springframework.web.bind.annotation.ModelAttribute
+    void cachePrive(jakarta.servlet.http.HttpServletResponse response) {
+        response.setHeader("Cache-Control", "no-store");
+    }
+
     @PostMapping
     public ResponseEntity<RequetesCoop.Inscription> creer(@Valid @RequestBody(required = false) RequetesCoop.Joueur r) {
         return inscription(coop.creer(r == null ? null : r.nom()));
@@ -48,14 +53,17 @@ public class CoopController {
     }
 
     @PostMapping("/moi/chapitre-suivant")
-    public EtatCoopDto chapitreSuivant(@RequestHeader(JETON) String jeton) {
-        return EtatCoopDto.depuis(coop.chapitreSuivant(jeton));
+    public EtatCoopDto chapitreSuivant(@RequestHeader(JETON) String jeton,
+            @RequestHeader(value = "X-Chapitre", required = false) Integer chapitre) {
+        return EtatCoopDto.depuis(coop.chapitreSuivant(jeton, chapitre));
     }
 
     @PostMapping("/moi/appels")
     public ResponseEntity<EtatCoopDto> appeler(@RequestHeader(JETON) String jeton,
+            @RequestHeader(value = "X-Chapitre", required = false) Integer chapitre,
+            @RequestHeader(value = "X-Appels-Restants", required = false) Integer appels,
                                                @Valid @RequestBody RequetesCoop.Suspect r) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(EtatCoopDto.depuis(coop.appeler(jeton, r.suspect())));
+        return ResponseEntity.status(HttpStatus.CREATED).body(EtatCoopDto.depuis(coop.appeler(jeton, r.suspect(), chapitre, appels)));
     }
 
     @PostMapping("/moi/accusations")
