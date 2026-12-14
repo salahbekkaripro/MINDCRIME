@@ -11,6 +11,7 @@ export default defineConfig({
         generation: 'generation.html',
         chronologies: 'chronologies.html',
         emploisDuTemps: 'emplois-du-temps.html',
+        enqueteADeux: 'enquete-a-deux.html',
         deductions: 'deductions.html',
         alibi: 'alibi.html',
       },

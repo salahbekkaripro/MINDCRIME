@@ -2,11 +2,14 @@
 
 Adapté du script de D4 (doc/membres/D4-mohamet-thiam/outils/araignee_r3.py) pour garder la même présentation.
 
-Usage : python3 doc/membres/D3-melissa-benzidane/outils/araignee_r3.py
-Produit part-ia-r3.svg et part-ia-r3.png à côté de part-ia-r3.json (matplotlib requis).
+Usage : python3 doc/membres/D3-melissa-benzidane/outils/araignee_r3.py [r3|f3]   (r3 par défaut)
+  r3 : D3-B (part-ia-r3.json) comparée à D3-A (part-ia.json) ;
+  f3 : feature complémentaire Holmes & Watson (part-ia-f3.json) comparée à D3-B (part-ia-r3.json).
+Produit part-ia-<rendu>.svg et .png à côté du fichier JSON (matplotlib requis).
 """
 import json
 import math
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -21,8 +24,17 @@ def charger(nom):
     return json.loads((DOSSIER / nom).read_text(encoding="utf-8"))["axes"]
 
 
+RENDUS = {
+    "r3": ("part-ia-r3.json", "part-ia.json", "D3-B, v0.2.0", "D3-A, v0.1.0 (rappel)", "R3"),
+    "f3": ("part-ia-f3.json", "part-ia-r3.json", "F3 Holmes & Watson, v0.2.0", "D3-B, v0.2.0 (rappel)",
+           "R3 · feature complémentaire"),
+}
+
+
 def main():
-    r3, r2 = charger("part-ia-r3.json"), charger("part-ia.json")
+    rendu = sys.argv[1] if len(sys.argv) > 1 else "r3"
+    fichier, precedent, legende_courante, legende_rappel, titre = RENDUS[rendu]
+    r3, r2 = charger(fichier), charger(precedent)
     noms = [a["nom"] for a in r3]
     assert noms == [a["nom"] for a in r2], "les dix axes doivent être identiques"
     for a in r3:
@@ -52,8 +64,8 @@ def main():
 
     # D3-A (v0.1.0) en rappel, D3-B (v0.2.0) en avant ; les axes N/A interrompent le tracé.
     for axes_, couleur, largeur, style, legende, marqueur in (
-            (r2, GRIS, 1.2, ":", "D3-A, v0.1.0 (rappel)", False),
-            (r3, JAUNE, 2.2, "-", "D3-B, v0.2.0", True)):
+            (r2, GRIS, 1.2, ":", legende_rappel, False),
+            (r3, JAUNE, 2.2, "-", legende_courante, True)):
         valeurs = [a["ia"] for a in axes_]
         premier = True
         for i in range(n):
@@ -68,14 +80,14 @@ def main():
                        edgecolors="white", linewidths=0.8, zorder=5)
 
     ax.set_ylim(0, 100)
-    ax.set_title("D3 — Melissa BENZIDANE : part de l'IA par compétence (R3)", fontsize=10,
+    ax.set_title(f"D3 — Melissa BENZIDANE : part de l'IA par compétence ({titre})", fontsize=10,
                  color=ENCRE, fontweight="bold", pad=26)
     fig.legend(loc="lower center", bbox_to_anchor=(0.5, 0.045), ncol=3, fontsize=7.5, frameon=False)
     fig.text(0.5, 0.02, "Échelle 0 à 100 % · N/A = sans objet, pas 0 %", ha="center", fontsize=6.5, color="#738397")
     fig.subplots_adjust(top=0.82, bottom=0.16)
     for ext in ("svg", "png"):
-        fig.savefig(DOSSIER / f"part-ia-r3.{ext}", facecolor="white")
-    print("part-ia-r3.svg et part-ia-r3.png générés dans", DOSSIER)
+        fig.savefig(DOSSIER / f"part-ia-{rendu}.{ext}", facecolor="white")
+    print(f"part-ia-{rendu}.svg et part-ia-{rendu}.png générés dans", DOSSIER)
 
 
 if __name__ == "__main__":

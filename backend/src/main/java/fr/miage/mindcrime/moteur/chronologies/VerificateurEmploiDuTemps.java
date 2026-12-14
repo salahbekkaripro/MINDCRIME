@@ -29,7 +29,11 @@ public class VerificateurEmploiDuTemps {
     public VerificationEmploiDuTemps verifier(ReseauLieux reseau, EmploiDuTemps emploiDuTemps) {
         Objects.requireNonNull(reseau, "reseau ne peut pas etre null");
         Objects.requireNonNull(emploiDuTemps, "emploiDuTemps ne peut pas etre null");
-        List<EtapeEmploiDuTemps> etapes = emploiDuTemps.etapes();
+        return verifierEtapes(reseau, emploiDuTemps.etapes());
+    }
+
+    // Une scène insérée par le moteur peut s’ajouter aux vingt étapes saisies par le joueur.
+    VerificationEmploiDuTemps verifierEtapes(ReseauLieux reseau, List<EtapeEmploiDuTemps> etapes) {
         for (EtapeEmploiDuTemps etape : etapes) {
             if (!reseau.contient(etape.lieuId())) {
                 throw new LieuInconnuException(reseau.id(), etape.lieuId());
