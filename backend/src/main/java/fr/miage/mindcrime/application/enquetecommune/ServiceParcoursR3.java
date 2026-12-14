@@ -3,6 +3,9 @@ package fr.miage.mindcrime.application.enquetecommune;
 import fr.miage.mindcrime.application.alibi.*;
 import fr.miage.mindcrime.application.deduction.*;
 import fr.miage.mindcrime.application.chronologies.VerifierDeplacementUseCase;
+import fr.miage.mindcrime.application.chronologies.VerifierEmploiDuTempsUseCase;
+import fr.miage.mindcrime.application.chronologies.EmploiDuTempsVerifie;
+import fr.miage.mindcrime.moteur.chronologies.EmploiDuTemps;
 import fr.miage.mindcrime.application.enqueteur.*;
 import fr.miage.mindcrime.application.interrogatoire.*;
 import fr.miage.mindcrime.application.port.*;
@@ -21,7 +24,8 @@ public class ServiceParcoursR3 {
     public record Piece(String id,String titre,boolean revelee) { }
     public record Etat(ServicePartieLiee.Etat dossier, Enquete metadonnees, PortParcoursR3.Mode mode,
                        InstantaneContraintes contraintes, ConseilR3 conseil, List<Piece> pieces,
-                       List<PortParcoursR3.Examen> examens, PartieAlibi alibi, ScenarioInterrogatoire scenarioAlibi) { }
+                       List<PortParcoursR3.Examen> examens, PartieAlibi alibi, ScenarioInterrogatoire scenarioAlibi,
+                       List<EmploiDuTempsVerifie> emploisDuTemps) { }
     private final ServicePartieLiee commun;
     private final PortPartiesLiees parties;
     private final PortParcoursR3 parcours;
@@ -33,13 +37,15 @@ public class ServiceParcoursR3 {
     private final ReseauLieuxPort reseaux;
     private final ServiceDeduction deductions;
     private final VerifierDeplacementUseCase deplacements;
+    private final VerifierEmploiDuTempsUseCase emploisDuTemps;
     private final PartieAlibiRepositoryPort alibis;
     private final AccuserSuspectUseCase accusations;
     public ServiceParcoursR3(ServicePartieLiee commun,PortPartiesLiees parties,PortParcoursR3 parcours,
         EnqueteRepositoryPort enquetes,PortDossierTemoignages dossiers,ConsulterContraintes contraintes,
         SoumettreContrainte soumettre,ExpliquerContradiction expliquer,ReseauLieuxPort reseaux,
         ServiceDeduction deductions,VerifierDeplacementUseCase deplacements,PartieAlibiRepositoryPort alibis,
-        AccuserSuspectUseCase accusations) {
+        AccuserSuspectUseCase accusations, VerifierEmploiDuTempsUseCase emploisDuTemps) {
+        this.emploisDuTemps = emploisDuTemps;
         this.commun=commun;this.parties=parties;this.parcours=parcours;this.enquetes=enquetes;
         this.dossiers=dossiers;this.contraintes=contraintes;this.soumettre=soumettre;this.expliquer=expliquer;
         this.reseaux=reseaux;this.deductions=deductions;this.deplacements=deplacements;this.alibis=alibis;this.accusations=accusations;
@@ -85,7 +91,7 @@ public class ServiceParcoursR3 {
         return new Etat(classique,metadata(p),mode,f,mode==PortParcoursR3.Mode.ENQUETE?parcours.conseil(p.uuid(),f.revision()).orElse(null):null,
                 mode==PortParcoursR3.Mode.ENQUETE?pieces:List.of(),parcours.examens(p.uuid()),
                 mode==PortParcoursR3.Mode.ALIBI?alibis.trouver(p.id()).orElseThrow():null,
-                mode==PortParcoursR3.Mode.ALIBI?new ScenarioPartieLiee().construire(p,classique.reseau()):null);
+                mode==PortParcoursR3.Mode.ALIBI?new ScenarioPartieLiee().construire(p,classique.reseau()):null, emploisDuTemps.historique(p.id()));
     }
     private int depenses(PartieLiee p) { return parcours.examens(p.uuid()).size()+parcours.indices(p.uuid()).size(); }
     private void budget(PartieLiee p) { if(!parcours.estLiee(p.uuid()))throw new Conflit("Créez une nouvelle partie pour les examens R3 ; les données R2 restent consultables."); if(depenses(p)>=metadata(p).budgetIndicesMax()) throw new Conflit("Le budget d’examens est épuisé."); }
@@ -179,5 +185,15 @@ public class ServiceParcoursR3 {
             return deplacements.executer(p.id(),p.reseauId(),suspect,new fr.miage.mindcrime.moteur.chronologies.DeplacementDeclare(depart,h1,arrivee,h2));
         });
     }
+    public Etat verifierEmploiDuTemps(UUID id, UUID lecteur, String suspect, EmploiDuTemps emploi) {
+        return transaction(id, lecteur, partie -> {
+            if (partie.suspects().stream().noneMatch(s -> s.id().equals(suspect))) {
+                throw new IllegalArgumentException("Suspect inconnu");
+            }
+            emploisDuTemps.executer(partie.id(), partie.reseauId(), suspect, emploi);
+            return etat(partie, lecteur);
+        });
+    }
+
     public ResultatAccusation accuser(UUID id,UUID lecteur,String suspect) { return transaction(id,lecteur,p->{enquete(p);return accusations.executer(p.id(),p.enqueteId(),suspect);}); }
 }

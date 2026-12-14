@@ -114,6 +114,10 @@ rapports et preuves des rendus précédents restent historiques.
 
 Le compte unique de démonstration est conservé. Le mode par partie fixe une vue
 détective ou suspect ; il ne constitue pas un système multijoueur authentifié.
-D3 reste sa contribution R2, aucune PR R3 n’étant ouverte. Aucun nouveau tag,
+L’intégration du 10 décembre utilisait D3-A. Aucun nouveau tag,
 release ou déploiement de main n’est demandé. Les résultats d’exécution et captures
 figurent dans [les preuves collectives](preuves/r3/README.md).
+
+## Emplois du temps de Mélissa (PR 37)
+
+Dans les modes Enquête et Alibi, l’onglet Déplacements permet de vérifier de 1 à 20 étapes sur le réseau de la partie. Le serveur rattache chaque résultat au suspect et au dossier du joueur connecté. La lecture du dossier restitue les étapes et leur verdict. Vérifier un récit hypothétique ne crée aucune observation D2. L’affaire autonome du manoir reste accessible depuis l’accueil.
