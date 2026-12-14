@@ -10,6 +10,7 @@ export default defineConfig({
         temoignages: 'temoignages.html',
         generation: 'generation.html',
         chronologies: 'chronologies.html',
+        emploisDuTemps: 'emplois-du-temps.html',
         deductions: 'deductions.html',
         alibi: 'alibi.html',
       },

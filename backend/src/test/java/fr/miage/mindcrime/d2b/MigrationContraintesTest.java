@@ -32,7 +32,8 @@ class MigrationContraintesTest {
         try (var apres = new BaseContraintesTest(url, null)) {
             assertEquals(ancien, apres.r2.chargerAccessibles(PARTIE, AUTEUR));
             assertEquals(historique, historique(apres).subList(0, historique.size()));
-            assertEquals(12, historique(apres).size());
+            // 13 : la migration D3-B V2026121201 (emplois du temps) s'ajoute à l'historique.
+            assertEquals(13, historique(apres).size());
             var reprise = apres.depot.chargerAccessibles(PARTIE, AUTEUR);
             assertEquals(List.of(DeclarationContrainte.depuis(ancien.declarations().getFirst())), reprise.declarations());
             apres.enregistrer(apres.declaration(21, ABSENCE, JARDIN));

@@ -44,3 +44,58 @@ export interface VerificationDeplacementDto {
   borneInferieureMinutes: number | null;
   motif: string;
 }
+
+// ---------------------------------------------------------------- D3-B
+
+export interface EtapeEmploiDuTempsDto {
+  lieuId: string;
+  arriveeAuPlusTot: string;
+  arriveeAuPlusTard: string;
+  dureeSurPlaceMinutes: number;
+}
+
+export interface SuspectAffaireDto {
+  code: string;
+  nom: string;
+  etapes: EtapeEmploiDuTempsDto[];
+}
+
+export interface AffaireChronometreeDto {
+  id: string;
+  nom: string;
+  description: string;
+  reseauId: string;
+  suspects: SuspectAffaireDto[];
+}
+
+export interface EtapeVerifieeDto {
+  ordre: number;
+  etape: EtapeEmploiDuTempsDto;
+  lieuNom: string;
+  statut: StatutDeplacement;
+  trajet: { etapes: LieuDto[]; dureeMinutes: number } | null;
+  arriveeProuvee: string | null;
+  arriveeMinimale: string | null;
+  attenteMinutes: number | null;
+  motif: string;
+}
+
+export interface VerificationEmploiDuTempsDto {
+  id: number;
+  partieId: string;
+  reseauId: string;
+  suspect: string | null;
+  statut: StatutDeplacement;
+  etapeDecisive: number | null;
+  etapesNonEvaluees: number;
+  motif: string;
+  etapes: EtapeVerifieeDto[];
+}
+
+export interface AccusationDto {
+  id: number;
+  affaireId: string;
+  suspectCode: string;
+  correct: boolean;
+  message: string;
+}
